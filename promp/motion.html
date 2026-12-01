@@ -190,7 +190,10 @@ mark.ph{background:#fff1a8;color:#3a2e00;border-radius:3px;padding:0 2px}
 .psub{padding-top:22px}
 .subh{display:flex;align-items:baseline;gap:8px;margin:0 0 12px;font-size:19px;font-weight:900}
 .subh span{color:var(--acc);font-size:15px}.subh small{font-size:13px;color:var(--mut);font-weight:500}
-.nav a.sub{min-height:36px;padding-left:26px;font-size:14px;font-weight:400;color:var(--mut)}
+.nav a.sub{display:none;min-height:36px;padding-left:26px;font-size:14px;font-weight:400;color:var(--mut)}
+.nav a.sub.show{display:flex}
+.nav a.has-sub span::after{content:" ▸";font-size:11px}
+.nav a.has-sub[aria-expanded=true] span::after{content:" ▾"}
 .nav a.sub.on{color:#fff}
 .psel{flex:none;min-height:44px;padding:0 18px;border-radius:12px;border:2px solid var(--acc);background:var(--accbg);color:var(--acc);font-size:15px;font-weight:900;cursor:pointer;white-space:nowrap;transition:transform .15s,box-shadow .15s}
 .psel:hover{background:var(--acc);color:#fff;transform:translateY(-1px);box-shadow:0 6px 16px color-mix(in srgb,var(--acc) 35%,transparent)}
@@ -216,6 +219,7 @@ mark.ph{background:#fff1a8;color:#3a2e00;border-radius:3px;padding:0 2px}
 body.has-tray main{padding-bottom:300px}
 body.has-tray .toast{bottom:auto;top:20px}
 @media(max-width:900px){.nav a.sub{display:none}}
+.mgdl{margin:0;font-size:13.5px;display:grid;grid-template-columns:auto 1fr;gap:4px 10px}.mgdl dt{color:var(--mut)}.mgdl dd{margin:0}
 .rules{margin-top:18px}.rules h3{margin:0;font-size:17px}.rules ul{margin:0;padding-left:20px;font-size:15px;display:grid;gap:4px}
 @media(max-width:900px){.wrap{grid-template-columns:1fr}aside{position:sticky;z-index:5;height:auto;flex-direction:row;align-items:center;padding:10px 12px;border-right:0;border-bottom:1px solid var(--line);background:var(--bg);overflow-x:auto}.brand{margin:0 8px 0 0;font-size:0;gap:0}.nav-h,.side-note{display:none}.nav{display:flex;gap:4px}.nav a{flex:none;gap:8px;white-space:nowrap}html{scroll-padding-top:76px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.mq>div,.sh,.gl::before,.gl::after{animation-duration:30s}}
@@ -233,7 +237,7 @@ body.has-tray .toast{bottom:auto;top:20px}
   <div class="top">
     <div>
       <h1>UI·UX·슬라이드·모션 레퍼런스</h1>
-      <p class="lead">UI·UX 디자인 스타일, 슬라이드 PPT 프롬프트, 텍스트 모션, 입력 컨트롤, 커서 인터랙션, 무료 폰트를 직접 보고 움직여 본 뒤, 프롬프트나 코드를 그대로 복사해 쓰는 사전입니다.</p>
+      <p class="lead">UI·UX 디자인 스타일, 슬라이드 PPT 프롬프트, 모션그래픽, 텍스트 모션, 입력 컨트롤, 커서 인터랙션, 무료 폰트를 직접 보고 움직여 본 뒤, 프롬프트나 코드를 그대로 복사해 쓰는 사전입니다.</p>
       <input class="search" id="q" type="search" placeholder="효과 이름으로 찾기 (예: 마스크, 토글)" aria-label="효과 검색">
   </div>
   </div>
@@ -257,7 +261,12 @@ body.has-tray .toast{bottom:auto;top:20px}
       </ul>
     </div>
   </section>
-<div id="sections"></div>
+<section id="motion">
+    <h2>모션그래픽 <small>17</small></h2>
+    <p class="sdesc">영상 제작에 쓰는 모션그래픽 종류를 4가지로 묶었습니다. 카드마다 활용 예, 난이도와 권장 길이, 제작 도구, 예시 영상 검색 링크, AI 영상 생성용 프롬프트를 담았습니다. AI 영상은 한글 글자가 깨지기 쉬우니 글자는 비워 두고 편집 도구에서 얹는 것이 좋습니다.</p>
+    <div id="mggrid"></div>
+  </section>
+  <div id="sections"></div>
   <section id="combos">
     <h2>조합 예시 <small>04</small></h2>
     <p class="sdesc">효과 여러 개를 한 번에 요청할 때 쓰는 프롬프트입니다.</p>
@@ -535,8 +544,12 @@ async function copy(t,label){
 }
 
 /* 내비게이션 */
-const navItems=[['uiux','UI·UX 디자인',13],['ppt','슬라이드 PPT',22],['ppt-intro','도입·기획',4,1],['ppt-report','보고·구조화',5,1],['ppt-pitch','정책·사업 계획',4,1],['ppt-data','데이터·차트',3,1],['ppt-layout','레이아웃·분량',3,1],['ppt-close','마무리',3,1]].concat(CATS.map(c=>[c.id,c.name,FX.filter(f=>f.c===c.id).length]).concat([['combos','조합 예시',COMBOS.length],['fonts','무료 폰트',FONTS.length]]));
-$('#nav').innerHTML=navItems.map(([id,n,k,sub])=>'<a'+(sub?' class="sub"':'')+' href="#'+id+'" data-id="'+id+'">'+n+'<span>'+String(k).padStart(2,'0')+'</span></a>').join('');
+const navItems=[['uiux','UI·UX 디자인',13],['ppt','슬라이드 PPT',22],['ppt-intro','도입·기획',4,1],['ppt-report','보고·구조화',5,1],['ppt-pitch','정책·사업 계획',4,1],['ppt-data','데이터·차트',3,1],['ppt-layout','레이아웃·분량',3,1],['ppt-close','마무리',3,1],['motion','모션그래픽',17],['mg-type','타이포·그래픽',4,1],['mg-explain','설명 영상',4,1],['mg-depth','입체·질감',4,1],['mg-parts','영상 요소',5,1]].concat(CATS.map(c=>[c.id,c.name,FX.filter(f=>f.c===c.id).length]).concat([['combos','조합 예시',COMBOS.length],['fonts','무료 폰트',FONTS.length]]));
+let navPar='';
+$('#nav').innerHTML=navItems.map(([id,n,k,sub])=>{if(!sub)navPar=id;const has=!sub&&navItems.some(x=>x[3]&&x[0].startsWith(id==='ppt'?'ppt-':id==='motion'?'mg-':'#'));
+  return '<a'+(sub?' class="sub" data-par="'+navPar+'"':has?' class="has-sub" aria-expanded="false"':'')+' href="#'+id+'" data-id="'+id+'">'+n+'<span>'+String(k).padStart(2,'0')+'</span></a>'}).join('');
+$('#nav').addEventListener('click',e=>{const a=e.target.closest('a.has-sub');if(!a)return;const open=a.getAttribute('aria-expanded')!=='true';a.setAttribute('aria-expanded',open);
+  document.querySelectorAll('.nav a.sub[data-par="'+a.dataset.id+'"]').forEach(x=>x.classList.toggle('show',open))});
 
 /* 효과 카드 */
 $('#sections').innerHTML=CATS.map(c=>{
@@ -793,6 +806,56 @@ $('#ptray').addEventListener('click',e=>{
 });
 
 
+/* 모션그래픽 */
+const MGG=['타이포·그래픽','설명 영상','입체·질감','영상 요소'];
+const MGS=['mg-type','mg-explain','mg-depth','mg-parts'];
+const MG=[
+[0,'키네틱 타이포그래피','Kinetic Typography','글자 자체가 주인공이 되어 움직이며 메시지를 전달합니다. 가장 쉽고 저렴하게 만들 수 있는 모션그래픽입니다.','정책 슬로건 영상, 캠페인 숏폼, 행사 오프닝 문구','낮음','15~60초','Canva, CapCut, Premiere Pro 그래픽 템플릿, After Effects','kinetic typography motion graphics',
+'Kinetic typography motion graphics video. Bold sans-serif words appear one by one in rhythm, scaling, sliding and masking in from below, with quick snappy easing. Clean solid background in deep navy with one bright accent color, words change size to stress key phrases, smooth camera push between lines, minimal geometric shapes framing the text. 16:9, 15 seconds, upbeat pacing.'],
+[0,'인포그래픽 모션','Infographic / Data Motion','차트, 아이콘, 숫자가 순서대로 자라나며 통계를 쉽게 보여 줍니다.','성과 보고 영상, 예산·통계 안내, 연말 결산 콘텐츠','보통','30~90초','After Effects, Canva, Flourish(차트), PowerPoint 애니메이션','infographic motion graphics animation',
+'Infographic motion graphics animation. Flat 2D icons pop in, bar charts grow from the baseline, a large number counts up, line graph draws itself from left to right, pie chart segments rotate into place. Clean white background, navy and teal palette with one orange highlight, consistent stroke icons, smooth ease-in-out transitions between data scenes. 16:9, 20 seconds, no readable text.'],
+[0,'로고 애니메이션','Logo Animation / Reveal','기관 로고가 조각이 모이거나 선이 그려지며 나타나는 짧은 영상입니다.','교육청 CI 오프닝·엔딩, 행사 영상 인트로, 유튜브 채널 첫 화면','보통','3~7초','After Effects, Canva 로고 애니메이션, Premiere Pro','logo reveal animation',
+'Elegant logo reveal animation. Thin lines draw the outline of an abstract emblem, geometric fragments fly in and assemble into the shape, a soft light sweep passes across it, then it settles with a gentle bounce. Clean white background with subtle particles, brand blue and green palette, centered composition, smooth easing. 16:9, 5 seconds.'],
+[0,'미니멀 플랫 모션','Minimal Flat / Geometric','원·사각형·선 같은 단순 도형만으로 리듬감 있게 움직입니다.','공지 숏폼, 안내 화면, 영상 사이 장면 전환','낮음','10~30초','Canva, CapCut, After Effects 셰이프 레이어','minimal geometric motion graphics',
+'Minimal flat geometric motion graphics. Simple circles, squares and lines bounce, morph and slide in a synchronized rhythm, shapes transform into one another, generous negative space. Flat pastel background with three solid colors, no gradients, no textures, crisp vector edges, satisfying looping movement. 16:9, 10 seconds, seamless loop.'],
+[1,'화이트보드 애니메이션','Whiteboard Animation','손이 흰 칠판에 그림을 그려 가며 설명합니다. 교육·연수용으로 많이 쓰고 비용이 낮은 편입니다.','제도·절차 안내, 교원 연수, 학부모 안내 영상','낮음','1~3분','VideoScribe, Doodly, Canva(손그림 소스)','whiteboard animation explainer',
+'Whiteboard animation explainer. A realistic hand holding a black marker draws simple line illustrations on a clean white board: a school building, students, arrows and icons connected step by step, with occasional color fills in blue and orange. Top-down flat view, steady pacing, clear sequential storytelling. 16:9, 30 seconds, no readable text.'],
+[1,'2D 캐릭터 익스플레이너','2D Character Explainer','단순한 캐릭터가 상황을 연기하며 정책이나 서비스를 설명합니다.','정책 설명 영상, 민원 처리 절차 안내, 학생 대상 캠페인','보통~높음','60~120초','Vyond, Adobe Animate, After Effects, Canva 캐릭터','2D character explainer animation',
+'2D character explainer animation. Friendly flat-style characters, a teacher and students, move through simple scenes in a bright classroom, gesturing and reacting with expressive faces, props pop in to explain each step. Flat vector style with soft shadows, warm friendly palette, smooth character rigging, clear storytelling. 16:9, 20 seconds, no readable text.'],
+[1,'스크린캐스트 + 강조 그래픽','Screencast with Callouts','실제 화면 녹화 위에 확대, 원, 화살표 같은 강조 그래픽을 얹어 사용법을 알려 줍니다.','업무 시스템 사용 안내, 온라인 신청 방법 안내, 내부 교육 영상','낮음','1~5분','OBS Studio, Camtasia, Vrew, CapCut','screencast tutorial zoom callouts',
+'Screen recording tutorial style motion graphics. A clean web application interface on a laptop screen, the cursor moves and clicks, the camera smoothly zooms into the active area, animated highlight circles, arrows and step number badges appear over buttons, soft dim on the rest of the screen. Modern light UI, blue accent, 16:9, 15 seconds, no readable text.'],
+[1,'아이소메트릭 애니메이션','Isometric Animation','비스듬히 내려다본 입체 블록이 이어지며 구조와 흐름을 보여 줍니다.','추진 체계도, 시스템 구성 설명, 학교·기관 연계 구조','보통','20~60초','After Effects, Blender, Spline','isometric animation motion graphics',
+'Isometric animation motion graphics. A miniature isometric world of connected platforms: a school, an education office building and a data center rise from the ground, glowing lines and small packets travel between them to show the flow, tiny vehicles and people move along paths. Soft pastel palette with blue accents, clean 3D render, ambient occlusion, slow orbiting camera. 16:9, 15 seconds.'],
+[2,'3D 모션그래픽','3D Motion Graphics','깊이감 있는 입체 공간과 물체로 고급스럽고 몰입감 있게 보여 줍니다.','미래 교실·공간 소개, 비전 선포 영상, 대형 행사 오프닝','높음','15~60초','Blender, Cinema 4D, Spline','3D motion graphics abstract',
+'Premium 3D motion graphics. Smooth glossy and frosted glass shapes float and rotate in a soft studio space, spheres and rounded blocks rearrange into an abstract classroom of the future, gentle depth of field, soft global illumination, subtle reflections. Calm blue and white palette with a warm accent light, slow dolly camera move. 16:9, 10 seconds, cinematic.'],
+[2,'2.5D 패럴랙스 사진','2.5D Parallax Photo','사진을 여러 층으로 나눠 카메라가 움직이는 듯한 깊이감을 줍니다.','학교 역사·기념 영상, 개교기념 콘텐츠, 인물 소개','보통','5~20초','After Effects, CapCut 3D 줌, Premiere Pro','2.5D parallax photo animation',
+'2.5D parallax photo animation. A still photograph of a historic school building is separated into foreground trees, the building and the sky, layers drift at different speeds as the camera slowly pushes in, subtle floating dust particles and soft light leaks, gentle film grain. Warm nostalgic color grade, 16:9, 8 seconds.'],
+[2,'컷아웃·콜라주 애니메이션','Cutout / Collage Animation','사진 조각, 종이 질감, 도형을 오려 붙인 듯 겹쳐 움직입니다.','캠페인 영상, 트렌드 리포트, 청소년 대상 홍보','보통','15~45초','After Effects, Canva, CapCut','cutout collage animation',
+'Cutout collage animation. Paper-cut photo pieces, torn paper shapes, halftone textures and bold geometric blocks slide, pop and stack on each other in a playful stop-motion rhythm, slight jitter between frames, drop shadows like real paper. Off-white background, red, blue and yellow accents, editorial magazine style. 16:9, 10 seconds, no readable text.'],
+[2,'스톱모션·클레이','Stop-motion / Claymation','점토 인형이나 실물 소품을 한 프레임씩 찍어 손맛 있는 움직임을 만듭니다.','학생 참여형 콘텐츠, 안전교육 영상, 동아리 작품','높음','15~60초','Stop Motion Studio, Dragonframe, CapCut','claymation stop motion',
+'Claymation stop-motion animation. Cute clay characters with visible fingerprint textures walk across a handmade miniature classroom set, props move frame by frame with a charming slightly choppy 12 fps feel, soft studio lighting, shallow depth of field, pastel colors. 16:9, 10 seconds.'],
+[3,'로어서드(이름 자막)','Lower Thirds','화면 아래쪽에 이름·직함·장소를 보여 주는 자막 그래픽입니다.','교육감 인터뷰, 행사 스케치, 현장 취재 영상','낮음','3~5초','Premiere Pro 그래픽 템플릿, CapCut, Vrew, Canva','lower thirds animation',
+'Clean lower third title animation template. A slim colored bar slides in from the left at the bottom-left of the frame, a white panel unfolds behind it for two lines of text, a small accent line draws underneath, then everything slides out smoothly. Transparent or soft blurred video background, navy and teal palette, modern minimal style, 16:9, 5 seconds, placeholder text blocks only.'],
+[3,'타이틀 시퀀스','Title Sequence / Opener','영상 시작 부분에서 제목과 분위기를 잡아 주는 오프닝입니다.','행사 오프닝 영상, 유튜브 시리즈 인트로, 사업 소개 영상 시작','보통','5~15초','After Effects, Premiere Pro, Canva','title sequence opener motion graphics',
+'Cinematic title sequence opener. Abstract light streaks and geometric lines sweep across a dark background, shapes assemble into a frame at the center where a title area is reserved, subtle particles and lens flare, dramatic build-up timed to music, ending on a clean hold. Deep blue and gold palette, 16:9, 10 seconds, title area left empty for text.'],
+[3,'트랜지션(장면 전환)','Transitions / Shape Morph','장면과 장면 사이를 도형, 와이프, 줌으로 자연스럽게 잇습니다.','발표 영상 장면 연결, 숏폼 구간 전환, 사례 영상 편집','낮음','0.5~1.5초','Premiere Pro, CapCut, Canva, Final Cut Pro','motion graphics transitions shape',
+'Set of smooth motion graphics transitions. Colorful circles expand to fill the frame and reveal the next scene, diagonal wipes with layered color bands, a shape morph from square to circle, a quick zoom blur transition. Flat brand colors blue, teal and yellow, crisp vector edges, snappy easing. 16:9, 4 seconds total.'],
+[3,'루프·시네마그래프','Loop / Cinemagraph','사진은 멈춰 있고 일부만 끝없이 움직이는 반복 영상입니다.','홈페이지 배너, SNS 게시물, 행사장 대기 화면','낮음~보통','3~10초 반복','Photoshop 타임라인, After Effects, CapCut','cinemagraph loop',
+'Cinemagraph seamless loop. A calm school library scene that stays still except for one moving element: curtains gently swaying in the breeze from an open window, soft sunlight flickering through leaves on the floor. Natural warm light, realistic photography, subtle and calming. 16:9, 6 seconds, perfectly seamless loop.'],
+[3,'UI 모션','UI Motion / Micro-interaction','앱·웹 화면의 전환, 버튼 반응, 로딩을 보여 주는 움직임입니다.','앱·시스템 소개 영상, 서비스 시연, 개선 전후 비교','보통','10~30초','Figma 스마트 애니메이트, After Effects, Rive, Lottie','UI motion micro interaction animation',
+'UI motion design showcase. A smartphone app interface floats in front of a soft gradient background, cards slide up with spring physics, a button press ripples, a toggle switches, a progress ring fills and a checkmark draws itself, the camera slowly rotates around the phone. Clean modern UI, blue accent, soft shadows, 16:9, 12 seconds, no readable text.']
+].map(([g,n,e,d,use,lv,len,tool,q,p],i)=>({g,n,e,d,use,lv,len,tool,q,p,no:String(i+1).padStart(2,'0')}));
+const mgLinks=x=>{const q=encodeURIComponent(x.q),nq=encodeURIComponent(x.n.replace(/\(.*?\)/g,'').trim()+' 모션그래픽 예시');return '<div class="exl"><span>예시 보기</span><a href="https://www.pinterest.com/search/pins/?q='+q+'" target="_blank" rel="noopener">Pinterest ↗</a><a href="https://search.naver.com/search.naver?query='+nq+'" target="_blank" rel="noopener">네이버 ↗</a></div>'};
+$('#mggrid').innerHTML=MGG.map((g,gi)=>{const list=MG.filter(x=>x.g===gi);
+  return '<section class="psub" id="'+MGS[gi]+'"><h3 class="subh"><span>'+String(gi+1).padStart(2,'0')+'</span>'+g+' <small>'+list.length+'</small></h3><div class="uxgrid">'+list.map(x=>{const i=MG.indexOf(x);
+    return '<article class="ux"><div><span class="cat">'+x.no+' · '+g+'</span><h3>'+x.n+'<em>'+x.e+'</em></h3></div><p class="d">'+x.d+'</p>'+
+    '<dl class="mgdl"><dt>활용 예</dt><dd>'+x.use+'</dd><dt>난이도</dt><dd>'+x.lv+' · 권장 길이 '+x.len+'</dd><dt>제작 도구</dt><dd>'+x.tool+'</dd></dl>'+mgLinks(x)+
+    '<button class="en" aria-expanded="false" title="눌러서 전체 보기">'+esc(x.p)+'</button>'+
+    '<div class="acts"><button class="pc" data-mg="'+i+'">AI 영상 PROMPT COPY</button></div></article>'}).join('')+'</div></section>'}).join('');
+$('#mggrid').addEventListener('click',e=>{
+  const en=e.target.closest('.en');if(en){en.setAttribute('aria-expanded',en.getAttribute('aria-expanded')!=='true');return}
+  const c=e.target.closest('[data-mg]');if(c)copy(MG[+c.dataset.mg].p,'영상 프롬프트를')});
+
 /* 데모 초기화 */
 const rel=(e,el)=>{const r=el.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top,w:r.width,h:r.height}};
 const DEPTS=['총무과','기획예산과','정책기획과','교육혁신과','유초등교육과','중등교육과','학생교육복지과','재정과','시설과','감사관실'];
@@ -859,8 +922,8 @@ $('#q').addEventListener('input',e=>{const q=e.target.value.trim().toLowerCase()
   document.querySelectorAll('#sections section').forEach(s=>s.hidden=!!q&&!s.querySelector('.card:not([hidden])'))});
 
 /* 목차 활성화 */
-const secIO=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)document.querySelectorAll('.nav a').forEach(a=>a.classList.toggle('on',a.dataset.id===e.target.id))}),{rootMargin:'-30% 0px -60% 0px'});
-document.querySelectorAll('main section:not(#ppt)').forEach(s=>secIO.observe(s));window.__obs=secIO;
+const secIO=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;let t=e.target.id;const sb=document.querySelector('.nav a.sub[data-id="'+t+'"]');if(sb&&!sb.classList.contains('show'))t=sb.dataset.par;document.querySelectorAll('.nav a').forEach(a=>a.classList.toggle('on',a.dataset.id===t))}),{rootMargin:'-30% 0px -60% 0px'});
+document.querySelectorAll('main section:not(#ppt):not(#motion)').forEach(s=>secIO.observe(s));window.__obs=secIO;
 
 /* 폰트 */
 const KINDS=['전체','눈누','공유마당','고딕','명조·궁서','손글씨','제목용','기타','즐겨찾기'];let kind='전체';
