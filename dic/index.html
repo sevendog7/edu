@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>전남광주교육 행정용어 사전</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: 미래형 실무 콘솔. 정확하고 빠른 조회, 장식은 빛과 선으로만.
+IDEA: 법령 데이터 위를 흐르는 홀로그램 색인. 초성 레일과 분야 칩으로 522개 용어를 즉시 찾는다.
+PICTURE: 깊은 남색 우주 바탕의 격자, 유리 패널 위 시안·보라 빛선. 라이트 모드는 서리 유리.
+COLOUR and TYPE: 시안 #22D3EE, 보라 #A78BFA, 바탕 #060A16. IBM Plex Sans KR 본문, JetBrains Mono 숫자·코드.
+LAYOUT: 상단 콘솔(검색·통계) → 고정 도구줄(보기·필터·분야·초성) → 초성 또는 분야별 그룹 목록.
+*/
+:root{color-scheme:light dark;
+ --bg:light-dark(#EEF3FA,#060A16);--bg2:light-dark(#E2EAF6,#0A1124);
+ --glass:light-dark(rgba(255,255,255,.72),rgba(17,26,51,.62));--glass2:light-dark(rgba(255,255,255,.9),rgba(22,33,64,.78));
+ --ink:light-dark(#0B1222,#E8EEFA);--muted:light-dark(#46536B,#9DABC6);--line:light-dark(rgba(15,23,42,.12),rgba(148,178,255,.16));
+ --cy:light-dark(#0E7490,#22D3EE);--vi:light-dark(#6D28D9,#A78BFA);--cy-weak:light-dark(rgba(14,116,144,.1),rgba(34,211,238,.12));
+ --vi-weak:light-dark(rgba(109,40,217,.09),rgba(167,139,250,.14));
+ --ok:light-dark(#047857,#5EEAD4);--ok-weak:light-dark(rgba(4,120,87,.1),rgba(94,234,212,.12));
+ --warn:light-dark(#9A3412,#FDBA74);--warn-weak:light-dark(rgba(154,52,18,.08),rgba(253,186,116,.12));
+ --glow:light-dark(0 6px 24px rgba(14,116,144,.12),0 0 0 1px rgba(34,211,238,.05),0 10px 40px rgba(0,0,0,.35));
+ --focus:#F59E0B;--r:16px}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:200px;-webkit-text-size-adjust:100%}
+body{margin:0;color:var(--ink);font:16px/1.65 "IBM Plex Sans KR","Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all;overflow-x:clip;
+ background:radial-gradient(1200px 600px at 85% -10%,var(--vi-weak),transparent 60%),radial-gradient(900px 500px at -10% 10%,var(--cy-weak),transparent 60%),var(--bg);min-height:100vh}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;opacity:.5;
+ background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:44px 44px;
+ mask-image:radial-gradient(ellipse at 50% 0%,#000 30%,transparent 75%)}
+a{color:var(--cy)}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px;border-radius:8px}
+.skip{position:absolute;left:-9999px}.skip:focus{left:8px;top:8px;z-index:50;background:var(--glass2);padding:8px 12px}
+.mono{font-family:"JetBrains Mono",ui-monospace,monospace}
+.wrap{max-width:1120px;margin:0 auto;padding:0 max(4vw,14px)}
+
+/* console header */
+header.top{padding:clamp(22px,4vw,44px) 0 18px}
+.brand{display:flex;align-items:center;gap:12px;color:var(--muted);font-size:13px;letter-spacing:.04em}
+.orb{width:12px;height:12px;border-radius:50%;background:var(--cy);box-shadow:0 0 0 4px var(--cy-weak),0 0 18px var(--cy)}
+h1{margin:10px 0 6px;font-size:clamp(28px,4.6vw,46px);line-height:1.12;font-weight:700;letter-spacing:-.01em;text-wrap:balance}
+h1 .grad{background:linear-gradient(90deg,var(--cy),var(--vi));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{margin:0;color:var(--muted);max-width:66ch;font-size:15px}
+.hud{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:18px 0 16px}
+.hud div{background:var(--glass);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:14px;padding:10px 14px}
+.hud b{display:block;font:600 22px/1.2 "JetBrains Mono",monospace;color:var(--cy)}
+.hud span{font-size:12.5px;color:var(--muted)}
+.searchbox{margin-top:16px;position:relative;display:flex;align-items:center;background:var(--glass2);border:1px solid var(--line);border-radius:18px;box-shadow:var(--glow);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+.searchbox:focus-within{border-color:var(--cy);box-shadow:0 0 0 4px var(--cy-weak),var(--glow)}
+.searchbox svg{width:22px;height:22px;margin-left:16px;color:var(--cy);flex:none}
+#q{flex:1;border:0;background:transparent;color:var(--ink);font:inherit;font-size:17px;padding:16px 12px;min-height:56px}
+#q:focus{outline:none}
+.kbd{font:500 12px "JetBrains Mono",monospace;color:var(--muted);border:1px solid var(--line);border-radius:6px;padding:2px 7px;margin-right:12px;white-space:nowrap}
+.tbtn{border:1px solid var(--line);background:var(--glass);color:var(--ink);border-radius:12px;min-height:44px;min-width:44px;padding:0 12px;font:inherit;font-size:14px;cursor:pointer}
+.tbtn:hover{border-color:var(--cy)}
+.toprow{display:flex;justify-content:space-between;align-items:center;gap:10px}
+
+/* sticky toolbar */
+.bar{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.bar .wrap{display:grid;gap:8px;padding-top:10px;padding-bottom:10px}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--glass)}
+.seg button{border:0;background:transparent;color:var(--muted);font:inherit;font-size:14px;padding:0 14px;min-height:40px;cursor:pointer}
+.seg button[aria-pressed=true]{background:linear-gradient(90deg,var(--cy-weak),var(--vi-weak));color:var(--ink);font-weight:600}
+.chk{display:inline-flex;align-items:center;gap:6px;font-size:14px;color:var(--muted);border:1px solid var(--line);border-radius:12px;padding:0 12px;min-height:40px;background:var(--glass);cursor:pointer}
+.chk input{accent-color:var(--cy);width:16px;height:16px}
+.count{margin-left:auto;font-size:13px;color:var(--muted)}
+.chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:thin;padding-bottom:2px}
+.chip{flex:none;border:1px solid var(--line);background:var(--glass);color:var(--muted);border-radius:999px;padding:0 12px;min-height:36px;font:inherit;font-size:13.5px;cursor:pointer;white-space:nowrap}
+.chip[aria-pressed=true]{border-color:var(--cy);color:var(--ink);background:var(--cy-weak);box-shadow:0 0 14px -4px var(--cy)}
+.chip small{color:var(--muted);font-family:"JetBrains Mono",monospace;margin-left:4px}
+.rail{display:flex;gap:4px;flex-wrap:wrap}
+.rail button{width:36px;height:36px;border-radius:10px;border:1px solid var(--line);background:var(--glass);color:var(--ink);font:600 15px "IBM Plex Sans KR",sans-serif;cursor:pointer}
+.rail button:disabled{opacity:.3;cursor:default}
+.rail button:not(:disabled):hover{border-color:var(--cy);color:var(--cy);box-shadow:0 0 12px -3px var(--cy)}
+
+/* list */
+main{padding:18px 0 60px}
+.grp{margin:22px 0 8px;display:flex;align-items:center;gap:12px}
+.grp h2{margin:0;font-size:22px;font-weight:700;min-width:36px;height:44px;padding:0 12px;display:grid;place-items:center;border-radius:12px;background:linear-gradient(135deg,var(--cy-weak),var(--vi-weak));border:1px solid var(--line);color:var(--cy)}
+.grp::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--line),transparent)}
+.grp span{font-size:13px;color:var(--muted)}
+.cards{display:grid;gap:8px}
+.card{background:var(--glass);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid var(--line);border-radius:var(--r);transition:border-color .2s,box-shadow .2s}
+.card:hover{border-color:color-mix(in srgb,var(--cy) 45%,var(--line))}
+.card.open{border-color:var(--cy);box-shadow:0 0 0 1px var(--cy-weak),var(--glow)}
+.head{all:unset;box-sizing:border-box;display:grid;grid-template-columns:1fr auto;gap:4px 12px;width:100%;padding:14px 16px;cursor:pointer;border-radius:var(--r)}
+.head:focus-visible{outline:3px solid var(--focus)}
+.nm{font-size:17.5px;font-weight:700;line-height:1.35}
+.aka{font-size:13px;color:var(--muted);font-weight:400;margin-left:6px}
+.sh{grid-column:1/-1;font-size:14.5px;color:var(--muted);line-height:1.55}
+.tags{display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+.tag{font-size:12px;line-height:1;padding:5px 8px;border-radius:999px;border:1px solid var(--line);color:var(--muted);white-space:nowrap}
+.tag.nb{color:var(--ok);background:var(--ok-weak);border-color:transparent;font-weight:600}
+.tag.lw{color:var(--cy);background:var(--cy-weak);border-color:transparent}
+.tag.dm{color:var(--vi);background:var(--vi-weak);border-color:transparent}
+.chev{width:18px;height:18px;transition:transform .2s;color:var(--muted)}
+.open .chev{transform:rotate(90deg);color:var(--cy)}
+.body{padding:0 16px 18px;display:grid;gap:14px}
+@media(min-width:900px){.body{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);align-items:start}.body .full{grid-column:1/-1}}
+.easy{border-radius:14px;padding:12px 14px;background:linear-gradient(135deg,var(--ok-weak),var(--cy-weak));border:1px solid var(--line)}
+.easy b{font-size:12.5px;color:var(--ok);display:block;margin-bottom:2px;letter-spacing:.02em}
+.sec h3{margin:0 0 6px;font-size:12.5px;letter-spacing:.06em;color:var(--cy);font-weight:600}
+.sec p{margin:0}
+.sec ul{margin:0;padding-left:18px}
+.ex{display:flex;gap:8px;align-items:flex-start;background:var(--bg2);border:1px dashed var(--line);border-radius:12px;padding:10px 12px;font-size:14.5px}
+.ex span{flex:1}
+.ib{border:1px solid var(--line);background:var(--glass);color:var(--muted);border-radius:10px;min-width:44px;min-height:44px;display:grid;place-items:center;cursor:pointer}
+.ib:hover{color:var(--cy);border-color:var(--cy)}
+.warn{background:var(--warn-weak);border-radius:12px;padding:10px 12px;font-size:14.5px}
+.warn b{color:var(--warn)}
+.std{margin-top:12px;border:1px solid color-mix(in srgb,var(--ok) 40%,var(--line));background:linear-gradient(135deg,var(--ok-weak),transparent);border-radius:14px;padding:12px 14px}.std h3{margin:0 0 8px;font-size:12.5px;letter-spacing:.06em;color:var(--ok);font-weight:700}.sg+.sg{margin-top:10px;padding-top:10px;border-top:1px dashed var(--line)}.ss{font-size:13px;font-weight:700;color:var(--ok);margin-bottom:4px}.std ul{margin:0;padding-left:18px}.std li{margin:3px 0;line-height:1.6}.sn{margin:6px 0 0;font-size:13px;color:var(--muted)}
+.pit{border:1px solid color-mix(in srgb,var(--warn) 35%,var(--line));background:linear-gradient(135deg,var(--warn-weak),transparent);border-radius:14px;padding:12px 14px}
+.pit h3{margin:0 0 6px;font-size:12.5px;letter-spacing:.06em;color:var(--warn);font-weight:700}
+.pit ul{margin:0;padding-left:18px;display:grid;gap:4px;font-size:14.5px}
+.tag.pt{color:var(--warn);background:var(--warn-weak);border-color:transparent}
+.laws{display:grid;gap:6px}
+.law{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;text-decoration:none;color:var(--ink);border:1px solid var(--line);background:var(--glass2);border-radius:12px;padding:9px 12px;min-height:48px}
+.law:hover{border-color:var(--cy);box-shadow:0 0 16px -6px var(--cy)}
+.law .k{font-size:11.5px;color:var(--vi);background:var(--vi-weak);border-radius:6px;padding:3px 6px;white-space:nowrap}
+.law .k.ord{color:var(--ok);background:var(--ok-weak)}
+.law .n{font-size:14px;line-height:1.4}
+.law .n em{font-style:normal;color:var(--cy);font-weight:600;margin-left:4px}
+.law .n small{display:block;color:var(--muted);font-size:12.5px}
+.law svg{width:16px;height:16px;color:var(--muted)}
+.rel{display:flex;flex-wrap:wrap;gap:6px}
+.rel button,.rel a{border:1px solid var(--line);background:var(--glass2);color:var(--ink);border-radius:999px;padding:0 12px;min-height:36px;font:inherit;font-size:13.5px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:4px}
+.rel button:hover,.rel a:hover{border-color:var(--cy);color:var(--cy)}
+.meta{font-size:12.5px;color:var(--muted)}
+mark{background:color-mix(in srgb,var(--cy) 30%,transparent);color:inherit;border-radius:3px;padding:0 1px}
+.empty,.err{text-align:center;padding:40px 16px;color:var(--muted);border:1px dashed var(--line);border-radius:var(--r);background:var(--glass)}
+.skel{height:64px;border-radius:var(--r);background:linear-gradient(90deg,var(--glass),var(--glass2),var(--glass));background-size:200% 100%;animation:sh 1.4s infinite}
+@keyframes sh{to{background-position:-200% 0}}
+
+/* hero picture */
+.hero{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(12px,3vw,36px);align-items:center}
+.heroart{width:100%;height:auto;max-height:300px;display:block}
+@media(max-width:760px){.hero{grid-template-columns:1fr}.heroart{max-height:170px;order:-1}}
+.hud div{display:grid;grid-template-columns:auto 1fr;column-gap:10px;align-items:center}
+.hud i{grid-row:span 2;width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(135deg,var(--cy-weak),var(--vi-weak));color:var(--cy)}
+.hud i svg{width:22px;height:22px}
+/* domain icon tiles */
+.di{--h:200;flex:none;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;color:light-dark(hsl(var(--h) 70% 32%),hsl(var(--h) 85% 74%));background:light-dark(hsl(var(--h) 80% 94%),hsl(var(--h) 60% 22% / .55));border:1px solid light-dark(hsl(var(--h) 60% 82%),hsl(var(--h) 70% 50% / .35));position:relative;overflow:hidden}
+.di::after{content:"";position:absolute;width:26px;height:26px;border-radius:50%;right:-9px;bottom:-9px;background:currentColor;opacity:.13}
+.di svg{width:22px;height:22px;position:relative}
+.di.sm{width:22px;height:22px;border-radius:7px;border:0}.di.sm svg{width:14px;height:14px}.di.sm::after{display:none}
+.di.lg{width:52px;height:52px;border-radius:16px}.di.lg svg{width:28px;height:28px}
+.head{grid-template-columns:auto 1fr auto}
+.head>.di{grid-row:span 2;align-self:start;margin-top:2px}
+.sh{grid-column:2/-1}
+@media(max-width:560px){.head>.di{display:none}.head{grid-template-columns:1fr}.sh{grid-column:1/-1}.tags{justify-content:flex-start}}
+.chip{display:inline-flex;align-items:center;gap:6px;padding-left:6px}
+.chip .di.sm{background:transparent}
+.grp .di{margin-right:2px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin:6px 0 10px}
+.tile{all:unset;box-sizing:border-box;display:flex;gap:10px;align-items:center;padding:10px 12px;border-radius:14px;border:1px solid var(--line);background:var(--glass);cursor:pointer;min-height:56px}
+.tile:hover{border-color:var(--cy);box-shadow:0 0 16px -6px var(--cy)}
+.tile:focus-visible{outline:3px solid var(--focus)}
+.tile b{display:block;font-size:13.5px;line-height:1.3}.tile small{color:var(--muted);font:12px "JetBrains Mono",monospace}
+/* section icons */
+.sec h3,.pit h3,.std h3{display:flex;align-items:center;gap:6px}
+.sec h3 svg,.pit h3 svg,.std h3 svg,.easy b svg{width:16px;height:16px;flex:none}
+.easy b{display:flex!important;align-items:center;gap:6px}
+.warn{display:flex;gap:8px;align-items:flex-start}.warn svg{width:18px;height:18px;flex:none;margin-top:3px;color:var(--warn)}
+/* org box */
+.orgbox{border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:linear-gradient(135deg,var(--vi-weak),transparent 70%)}
+.orgbox h3{margin:0 0 10px;font-size:12.5px;letter-spacing:.06em;color:var(--vi);font-weight:700;display:flex;align-items:center;gap:6px}.orgbox h3 svg{width:16px;height:16px}
+.orgg{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.orgc{background:var(--glass2);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.orgc b{display:flex;align-items:center;gap:6px;font-size:12.5px;color:var(--muted);margin-bottom:6px}.orgc b svg{width:16px;height:16px;color:var(--vi)}
+.orgc ul{list-style:none;margin:0;padding:0;display:grid;gap:5px;font-size:14px}
+.orgc li em{font-style:normal;font-weight:600}.orgc li small{color:var(--muted);font-size:12.5px;margin-left:4px}
+.orgc .site{display:inline-block;font-size:11px;padding:1px 6px;border-radius:6px;background:var(--vi-weak);color:var(--vi);margin-right:5px;vertical-align:1px}
+.orgnote{margin:8px 0 0;font-size:12px;color:var(--muted)}
+.tag.og{color:var(--vi);border-color:color-mix(in srgb,var(--vi) 35%,var(--line));display:inline-flex;align-items:center;gap:3px}.tag.og svg{width:12px;height:12px}
+/* flow diagram */
+.full{display:grid;gap:12px}.full>.std{margin-top:0}
+.flowbox{border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:linear-gradient(135deg,var(--cy-weak),transparent 70%)}
+.flowbox h3{margin:0 0 10px;font-size:12.5px;letter-spacing:.06em;color:var(--cy);font-weight:600;display:flex;align-items:center;gap:6px}.flowbox h3 svg{width:16px;height:16px}
+.flow{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:10px 6px;counter-reset:fl}
+.flow li{counter-increment:fl;display:flex;align-items:center;gap:6px;font-size:13.5px;line-height:1.35}
+.flow li span{display:inline-flex;align-items:center;gap:7px;background:var(--glass2);border:1px solid var(--line);border-radius:999px;padding:5px 11px 5px 5px}
+.flow li span::before{content:counter(fl);width:22px;height:22px;flex:none;border-radius:50%;display:grid;place-items:center;font:600 11.5px "JetBrains Mono",monospace;color:#fff;background:linear-gradient(135deg,var(--cy),var(--vi))}
+.flow li:not(:last-child)::after{content:"";width:16px;height:10px;flex:none;background:var(--cy);opacity:.7;clip-path:polygon(0 35%,60% 35%,60% 0,100% 50%,60% 100%,60% 65%,0 65%)}
+.flow li:last-child span{border-color:var(--cy);box-shadow:0 0 12px -4px var(--cy)}
+footer{border-top:1px solid var(--line);padding:24px 0 40px;color:var(--muted);font-size:13.5px}
+footer p{margin:4px 0}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);opacity:0;background:var(--glass2);border:1px solid var(--cy);color:var(--ink);padding:10px 16px;border-radius:12px;transition:.25s;pointer-events:none;z-index:40}
+.toast.on{opacity:1;transform:translateX(-50%)}
+.totop{position:fixed;right:16px;bottom:16px;z-index:30}
+@media(max-width:640px){.rail{flex-wrap:nowrap;overflow-x:auto}.rail button{flex:none}.chk{min-height:36px;padding:0 10px;font-size:13px}.seg button{min-height:36px}.hud{grid-template-columns:repeat(2,minmax(0,1fr))}.kbd{display:none}.rail button{width:32px;height:36px}.count{width:100%;margin-left:0}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#list">본문 바로가기</a>
+<header class="top">
+ <div class="wrap">
+  <div class="toprow">
+   <div class="brand"><span class="orb" aria-hidden="true"></span>전남광주통합특별시교육청 지방교육행정직 실무 지원</div>
+   <button class="tbtn" id="theme" type="button" aria-label="화면 밝기 전환">밝기</button>
+  </div>
+  <div class="hero"><div>
+  <h1><span class="grad">행정용어 사전</span> 신규직원부터 실무자까지</h1>
+  </div><svg class="heroart" viewBox="0 0 420 280" role="img" aria-label="법령 책과 자치법규 문서, 의회 건물이 빛선으로 연결된 그림">
+ <defs>
+  <linearGradient id="hg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="var(--cy)"/><stop offset="1" stop-color="var(--vi)"/></linearGradient>
+  <linearGradient id="hg2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--glass2)"/><stop offset="1" stop-color="var(--glass)"/></linearGradient>
+  <radialGradient id="hg3" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="var(--cy)" stop-opacity=".35"/><stop offset="1" stop-color="var(--cy)" stop-opacity="0"/></radialGradient>
+ </defs>
+ <circle cx="210" cy="150" r="130" fill="url(#hg3)"/>
+ <ellipse cx="210" cy="160" rx="170" ry="54" fill="none" stroke="var(--line)" stroke-width="1.5"/>
+ <ellipse cx="210" cy="160" rx="130" ry="38" fill="none" stroke="url(#hg1)" stroke-width="1.5" stroke-dasharray="4 7" opacity=".7"/>
+ <g>
+  <rect x="34" y="70" width="92" height="118" rx="12" fill="url(#hg2)" stroke="var(--line)"/>
+  <rect x="48" y="86" width="40" height="8" rx="4" fill="var(--cy)" opacity=".8"/>
+  <rect x="48" y="104" width="64" height="6" rx="3" fill="var(--muted)" opacity=".35"/>
+  <rect x="48" y="118" width="58" height="6" rx="3" fill="var(--muted)" opacity=".35"/>
+  <rect x="48" y="132" width="64" height="6" rx="3" fill="var(--muted)" opacity=".35"/>
+  <text x="80" y="172" text-anchor="middle" font-size="26" font-weight="700" fill="var(--vi)" font-family="JetBrains Mono,monospace">§</text>
+ </g>
+ <g>
+  <path d="M150 196 L210 180 L270 196 L270 106 L210 90 L150 106 Z" fill="url(#hg2)" stroke="var(--line)"/>
+  <path d="M210 90 L210 180" stroke="var(--line)"/>
+  <path d="M150 106 L210 90 L270 106" fill="none" stroke="url(#hg1)" stroke-width="3" stroke-linecap="round"/>
+  <path d="M164 122h34M164 136h30M164 150h34M222 122h34M226 136h30M222 150h34" stroke="var(--muted)" stroke-opacity=".4" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="210" cy="60" r="16" fill="url(#hg1)"/>
+  <path d="M203 60l5 5 9-10" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+ </g>
+ <g>
+  <path d="M296 104 L346 82 L396 104 Z" fill="url(#hg1)" opacity=".85"/>
+  <rect x="300" y="104" width="92" height="8" rx="2" fill="var(--vi)" opacity=".5"/>
+  <path d="M310 116v52M326 116v52M342 116v52M358 116v52M374 116v52" stroke="var(--cy)" stroke-width="7" stroke-linecap="round" opacity=".55"/>
+  <rect x="294" y="170" width="104" height="12" rx="3" fill="url(#hg2)" stroke="var(--line)"/>
+ </g>
+ <path d="M126 128 C140 128 140 140 150 140" fill="none" stroke="var(--cy)" stroke-width="2"/>
+ <path d="M270 140 C284 140 284 130 296 130" fill="none" stroke="var(--vi)" stroke-width="2"/>
+ <circle cx="126" cy="128" r="4" fill="var(--cy)"/><circle cx="150" cy="140" r="4" fill="var(--cy)"/>
+ <circle cx="270" cy="140" r="4" fill="var(--vi)"/><circle cx="296" cy="130" r="4" fill="var(--vi)"/>
+ <circle cx="60" cy="226" r="5" fill="var(--cy)" opacity=".6"/><circle cx="360" cy="222" r="5" fill="var(--vi)" opacity=".6"/><circle cx="210" cy="232" r="6" fill="url(#hg1)"/>
+ <path d="M60 226 Q135 250 210 232 Q285 250 360 222" fill="none" stroke="var(--line)" stroke-width="1.5"/>
+</svg></div>
+  <div class="searchbox" role="search">
+   <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+   <label for="q" class="skip">용어 검색</label>
+   <input id="q" type="search" placeholder="용어, 별칭, 법령명으로 검색 (예: 추경, 2030교실, 공약 21, 강사수당)" autocomplete="off">
+   <span class="kbd" aria-hidden="true">Ctrl K</span>
+  </div>
+ </div>
+</header>
+
+<nav class="bar" aria-label="보기와 필터">
+ <div class="wrap">
+  <div class="row">
+   <div class="seg" role="group" aria-label="정렬 방식">
+    <button type="button" data-view="abc" aria-pressed="true">가나다순</button>
+    <button type="button" data-view="dom" aria-pressed="false">분야별</button>
+   </div>
+   <label class="chk"><input type="checkbox" id="fNb">신규 필수만</label>
+   <label class="chk"><input type="checkbox" id="fLaw">조문 연결만</label>
+   <span class="count" id="count" aria-live="polite"></span>
+  </div>
+  <div class="chips" id="chips" role="group" aria-label="업무 분야"></div>
+  <div class="rail" id="rail" aria-label="초성 바로가기"></div>
+ </div>
+</nav>
+
+<main class="wrap" id="list" tabindex="-1">
+ <div class="cards"><div class="skel"></div><div class="skel"></div><div class="skel"></div></div>
+</main>
+
+<footer>
+ <div class="wrap">
+  <p>기준일 <span id="base">2026. 11. 28.(토)</span>. 조문 번호는 국가법령정보센터 원문으로 확인한 것만 적었고, 확인하지 않은 항목은 법령 전체로 연결합니다.</p>
+  <p>자치법규(조례·교육규칙·훈령) 링크는 해당 자치법규 전문으로 연결되며, 조문은 화면에 따로 표시했습니다. 시행예정 개정이 있는 법령은 시행일을 함께 확인하세요.</p>
+  <p>2027 주요업무·공약 용어는 「2027 전남광주교육 주요업무계획」과 「교육감 공약사업 실천계획(안)」(2026. 11.)의 정의를 옮긴 것입니다. 실천계획은 (안) 단계 내부 자료이므로 외부 공유 전 확정본과 공개 범위를 확인하세요. 교육부 정책 수치는 2025. 12. 12. 업무보고 기준, 예산 단가는 2027년도 예산편성 기본지침 기준입니다.</p>
+  <p>자치법규 입법·지방의회 용어는 「지방자치법」(2026. 10. 15. 시행본), 「지방교육자치에 관한 법률」, 「전남광주통합특별시 교육자치법규 입법에 관한 조례」·「…법제사무처리 규칙」(2026. 7. 1. 시행) 원문을, 통합특별법 용어는 「전남광주통합특별시 설치를 위한 특별법」(2026. 11. 13. 시행본) 원문을 2026. 11. 28. 확인해 정리했습니다.</p>
+  <p>급식·보건·특수교육·평가·학적 용어는 「학교급식법」·「학교보건법」·「장애인 등에 대한 특수교육법」과 각 시행규칙(별표 포함), 「학교생활기록 작성 및 관리지침」(교육부훈령, 2026. 3. 1. 시행), 「교원의 학생생활지도에 관한 고시」 원문을 2026. 11. 28. 확인해 정리했습니다. 교육부 훈령·고시 링크는 국가법령정보센터 행정규칙으로 연결됩니다.</p>
+  <p>옛 광주광역시교육청·전라남도교육청 규정은 「전남광주통합특별시교육청 출범에 따른 종전의 훈령 등의 적용에 관한 규정」에 따라 적용 여부를 확인해야 합니다.</p>
+ </div>
+</footer>
+<button class="tbtn totop" type="button" id="totop" aria-label="맨 위로">위로</button>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+const ORD=new Set(["조례","교육규칙","훈령"]);const ADM=new Set(["교육부훈령","교육부고시","고시","예규"]);
+const CHO="ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ";
+const BASE={"ㄲ":"ㄱ","ㄸ":"ㄷ","ㅃ":"ㅂ","ㅆ":"ㅅ","ㅉ":"ㅈ"};
+const RAIL=["ㄱ","ㄴ","ㄷ","ㄹ","ㅁ","ㅂ","ㅅ","ㅇ","ㅈ","ㅊ","ㅋ","ㅌ","ㅍ","ㅎ","A"];
+const DOM_ORDER=["신규직원 기본","공문서 실무용어","문서·정보","정보보호·보안","민원·행정절차","조직·재정","예산·결산","지출·회계","학교회계","계약","재산·물품","보수·연금","복무","인사·교육훈련","공무원 의무·청렴","감사","자치법규 입법","지방의회","통합특별법","교육자치·협력","시설안전·산업안전","교육공무직·노동","학교운영","학사·학생","교수·학습·평가","학생생활·학적","교원·교육전문직","급식·영양","보건","특수교육","교육복지·학생지원","2027 주요업무","교육감 공약","교육청 정책","교육부 정책"];
+let T=[],byId={};
+const st={q:"",dom:"전체",view:"abc",nb:false,law:false,open:new Set()};
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function initial(name){
+  const c=name.trim().charCodeAt(0);
+  if(c>=0xAC00&&c<=0xD7A3){const ch=CHO[Math.floor((c-0xAC00)/588)];return BASE[ch]||ch}
+  return "A";
+}
+function lawUrl(l){
+  if(ORD.has(l.k)) return "https://www.law.go.kr/"+encodeURI("자치법규/"+l.n);
+  if(ADM.has(l.k)) return "https://www.law.go.kr/"+encodeURI("행정규칙/"+l.n);
+  const jo=/^제\d/.test(l.jo||"")?l.jo:"";
+  return "https://www.law.go.kr/"+encodeURI("법령/"+l.n+(jo?"/"+jo:""));
+}
+const IC={
+ chev:'<svg class="chev" viewBox="0 0 20 20" aria-hidden="true"><path d="M7 4l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+ ext:'<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M11 3h6v6M17 3l-8 8M8 5H4v11h11v-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+ copy:'<svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M13 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>',
+ link:'<svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M8 12l4-4M7 9l-2 2a3 3 0 0 0 4 4l2-2M13 11l2-2a3 3 0 0 0-4-4L9 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>'
+};
+
+const P=(d)=>`<path d="${d}"/>`,Cc=(x,y,r)=>`<circle cx="${x}" cy="${y}" r="${r}"/>`;
+const DI={
+"신규직원 기본":P("M12 21v-8")+P("M12 13c0-4 3-7 8-7 0 4-3 7-8 7z")+P("M12 13c0-3-2-6-7-6 0 3 2 6 7 6z"),
+"공문서 실무용어":P("M6 3h9l4 4v14H6z")+P("M15 3v4h4M9 12h7M9 16h7"),
+"문서·정보":P("M3 7h6l2 2h10v10H3z")+P("M3 12h18"),
+"정보보호·보안":P("M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z")+P("M9.5 12.5h5v4h-5zM10.5 12.5V11a1.5 1.5 0 0 1 3 0v1.5"),
+"민원·행정절차":P("M4 5h16v11H9l-5 4z")+P("M8 9h8M8 12h5"),
+"조직·재정":P("M10 3h4v4h-4zM4 17h4v4H4zM16 17h4v4h-4zM12 7v5M6 17v-5h12v5"),
+"예산·결산":P("M12 3v9h9A9 9 0 1 1 12 3z")+P("M15 3.5A9 9 0 0 1 20.5 9H15z"),
+"지출·회계":P("M6 3h12v18l-3-2-3 2-3-2-3 2z")+P("M9 8h6M9 12h6M9 16h3"),
+"학교회계":P("M3 10l9-6 9 6M5 10v10h14V10M10 20v-5h4v5"),
+"계약":P("M4 20h16M6 16l9-9 3 3-9 9H6z")+P("M13 9l3 3"),
+"재산·물품":P("M3 7l9-4 9 4v10l-9 4-9-4z")+P("M3 7l9 4 9-4M12 11v10"),
+"보수·연금":P("M3 7h16v12H3z")+P("M3 7l12-3v3M15 13h4"),
+"복무":Cc(12,12,9)+P("M12 7v5l3 2"),
+"인사·교육훈련":Cc(12,7,4)+P("M4 21c1-4 4-6 8-6s7 2 8 6"),
+"공무원 의무·청렴":P("M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z")+P("M8.5 12l2.5 2.5 4.5-5"),
+"감사":Cc(10.5,10.5,6.5)+P("M20 20l-4.5-4.5M8 10.5l2 2 3.5-4"),
+"자치법규 입법":P("M7 3h8l4 4v14H7z")+P("M15 3v4h4")+P("M10 12h6M10 16h4")+P("M4 7v14"),
+"지방의회":P("M3 21h18M5 21V11M9 21V11M15 21V11M19 21V11M3 11h18M12 3l9 6H3z"),
+"통합특별법":Cc(9,12,6)+Cc(15,12,6),
+"교육자치·협력":P("M8 12h8M9 8H6a4 4 0 0 0 0 8h3M15 8h3a4 4 0 0 1 0 8h-3"),
+"시설안전·산업안전":P("M3 18h18M5 18v-3a7 7 0 0 1 14 0v3M10 8V5h4v3"),
+"교육공무직·노동":P("M4 8h16v11H4zM9 8V5h6v3M4 13h16"),
+"학교운영":P("M4 21V9l8-5 8 5v12M9 21v-6h6v6M12 4V2")+Cc(12,10,1.5),
+"학사·학생":P("M2 9l10-5 10 5-10 5z")+P("M6 11v5c3 2 9 2 12 0v-5M22 9v6"),
+"교원·교육전문직":P("M3 4h18v12H3zM8 20l4-4 4 4M7 9h6M7 12h4"),
+"교수·학습·평가":P("M4 19.5V5a2 2 0 0 1 2-2h14v14H6a2 2 0 0 0-2 2.5z")+P("M9 8l2 2 4-4M9 13h6"),
+"학생생활·학적":P("M3 5h18v14H3z")+Cc(9,11,2.5)+P("M5.5 17c.6-2 2-3 3.5-3s2.9 1 3.5 3M14 9h4M14 13h4"),
+"급식·영양":P("M5 3v8a3 3 0 0 0 6 0V3M8 3v18M16 3c-2 2-2 6 0 8v10M16 3c2 2 2 6 0 8"),
+"보건":P("M10 3h4v7h7v4h-7v7h-4v-7H3v-4h7z"),
+"특수교육":Cc(12,4.5,2)+P("M12 7v6M8 9h8M12 13l-3 7M12 13l3 7")+P("M18 14a6 6 0 1 1-11 3"),
+"교육복지·학생지원":P("M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"),
+"2027 주요업무":Cc(12,12,9)+Cc(12,12,5)+Cc(12,12,1.5),
+"교육감 공약":P("M5 21V4M5 4h11l-2 4 2 4H5"),
+"교육청 정책":P("M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.8.8 1 1.5 1 2.5h6c0-1 .2-1.7 1-2.5A6 6 0 0 0 12 3z"),
+"교육부 정책":P("M4 21h16M6 21V10h12v11M9 14h2M13 14h2M12 10V4l4 1.5L12 7")
+};
+const domHue=d=>{const i=DOM_ORDER.indexOf(d);return i<0?210:Math.round((i*137.5)%360)};
+const dIcon=(d,cls="")=>`<span class="di ${cls}" style="--h:${domHue(d)}" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${DI[d]||Cc(12,12,4)}</svg></span>`;
+const si=d=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+const SI={
+ easy:si(P("M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.8.8 1 1.5 1 2.5h6c0-1 .2-1.7 1-2.5A6 6 0 0 0 12 3z")),
+ def:si(P("M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zM4 19V5")),
+ use:si(Cc(12,12,8)+Cc(12,12,3)),
+ ex:si(P("M7 7h4v4c0 3-2 5-4 6M15 7h4v4c0 3-2 5-4 6")),
+ pit:si(P("M12 3l10 18H2z")+P("M12 10v5M12 18h.01")),
+ std:si(P("M4 21V8l8-5 8 5v13M4 21h16M9 21v-6h6v6")),
+ law:si(P("M12 3v18M5 21h14M6 7h12M6 7l-3 7a3 3 0 0 0 6 0zM18 7l-3 7a3 3 0 0 0 6 0z")),
+ rel:si(P("M8 12h8M9 8H6a4 4 0 0 0 0 8h3M15 8h3a4 4 0 0 1 0 8h-3")),
+ flow:si(Cc(5,12,2)+Cc(19,12,2)+Cc(12,12,2)+P("M7 12h3M14 12h3")),
+ bldg:si(P("M3 21h18M5 21V7l7-4 7 4v14M9 21v-5h6v5M9 10h.01M15 10h.01M9 13h.01M15 13h.01")),
+ office:si(P("M4 21V5h10v16M14 9h6v12M7 9h4M7 13h4M7 17h4")),
+ inst:si(P("M3 10l9-6 9 6M5 10v9M19 10v9M9 10v9M15 10v9M3 21h18")),
+ info:si(Cc(12,12,9)+P("M12 11v6M12 7.5h.01"))
+};
+function hl(text){
+  const s=esc(text),q=st.q.trim(); if(!q) return s;
+  const e=esc(q).replace(/[.*+?^${}()|[\]\\]/g,"\\$&");
+  try{return s.replace(new RegExp(e,"gi"),m=>"<mark>"+m+"</mark>")}catch(_){return s}
+}
+function match(t){
+  if(st.dom!=="전체"&&t.dom!==st.dom) return false;
+  if(st.nb&&!t.nb) return false;
+  if(st.law&&!t.laws.some(l=>l.jo)) return false;
+  const q=st.q.trim().toLowerCase(); if(!q) return true;
+  return t._s.includes(q);
+}
+function headHTML(t){
+  const jo=t.laws.filter(l=>l.jo).length;
+  return `<button class="head" type="button" aria-expanded="${st.open.has(t.id)}" aria-controls="b-${t.id}">
+   ${dIcon(t.dom)}<span><span class="nm">${hl(t.name)}</span>${t.aka.length?`<span class="aka">${hl(t.aka.slice(0,3).join(" · "))}</span>`:""}</span>
+   <span class="tags">${t.nb?'<span class="tag nb">신규 필수</span>':""}${st.view==="abc"?`<span class="tag dm">${esc(t.dom)}</span>`:`<span class="tag">${esc(t.cat)}</span>`}${jo?`<span class="tag lw">조문 ${jo}</span>`:""}${orgTag(t)}${IC.chev}</span>
+   <span class="sh">${hl(t.short)}</span></button>`;
+}
+function orgTag(t){const o=t.org;if(!o)return "";let d="",more=false;
+  if(o.b&&o.b.length){d=o.b[0].d;more=o.b.length>1}else if(o.p){const a=o.p.replace(/(무안|광주)청사 /g,"").split(/,\s*|\s\/\s/);d=a[0];more=a.length>1}
+  return d?`<span class="tag og">${SI.bldg}${esc(d)}${more?" 외":""}</span>`:""}
+function orgHTML(t){
+  const o=t.org;if(!o)return "";
+  const li=b=>`<li>${b.s?`<span class="site">${esc(b.s)}</span>`:""}<em>${hl(b.d)}</em>${b.t?`<small>${hl(b.t)}</small>`:""}</li>`;
+  const cols=[];
+  if(o.b&&o.b.length)cols.push(`<div class="orgc"><b>${SI.bldg}본청 소관과</b><ul>${o.b.map(li).join("")}</ul></div>`);
+  if(o.p)cols.push(`<div class="orgc"><b>${SI.bldg}2027 주요업무계획 담당</b><ul><li>${hl(o.p)}</li></ul></div>`);
+  if(o.o&&o.o.length)cols.push(`<div class="orgc"><b>${SI.office}교육지원청</b><ul>${o.o.map(x=>`<li>${hl(x)}</li>`).join("")}</ul></div>`);
+  if(o.i&&o.i.length)cols.push(`<div class="orgc"><b>${SI.inst}직속기관</b><ul>${o.i.map(x=>`<li>${hl(x)}</li>`).join("")}</ul></div>`);
+  return `<div class="orgbox"><h3>${SI.bldg}담당 기관·부서</h3><div class="orgg">${cols.join("")}</div><p class="orgnote">사업 용어에만 표시합니다. 공약은 실천계획(안), 2027 주요업무는 계획서 표기 부서, 그 밖의 사업은 2026. 11. 사무분장 기준입니다.</p></div>`;
+}
+function bodyHTML(t){
+  const laws=t.laws.length?`<div class="sec"><h3>${SI.law}근거 법령·자치법규</h3><div class="laws">${t.laws.map(l=>`<a class="law" href="${lawUrl(l)}" target="_blank" rel="noopener"><span class="k ${ORD.has(l.k)?"ord":""}">${esc(l.k)}</span><span class="n">「${esc(l.n)}」${l.jo?`<em>${esc(l.jo)}</em>`:""}${l.note?`<small>${esc(l.note)}</small>`:(ORD.has(l.k)&&!l.jo?"<small>자치법규 전문으로 연결</small>":(!l.jo?"<small>법령 전체로 연결, 세부 조문은 추가 확인 필요</small>":""))}</span>${IC.ext}</a>`).join("")}</div></div>`:"";
+  const rel=t.related.filter(r=>byId[r]);
+  return `<div class="body" id="b-${t.id}">
+   <div class="full">${orgHTML(t)}${t.flow&&t.flow.length?`<div class="flowbox"><h3>${SI.flow}절차 흐름</h3><ol class="flow">${t.flow.map(f=>`<li><span>${hl(f)}</span></li>`).join("")}</ol></div>`:""}${t.easy?`<div class="easy"><b>${SI.easy}쉽게 말하면</b>${hl(t.easy)}</div>`:""}${(t.std&&t.std.length)?`<div class="std"><h3>${SI.std}교육청 기준·지침</h3>${t.std.map(g=>`<div class="sg"><div class="ss">${esc(g.s)}</div><ul>${g.i.map(i=>`<li>${hl(i)}</li>`).join("")}</ul>${g.n?`<p class="sn">${hl(g.n)}</p>`:""}</div>`).join("")}</div>`:""}</div>
+   <div style="display:grid;gap:14px">
+    <div class="sec"><h3>${SI.def}정의</h3><p>${hl(t.def)}</p></div>
+    ${t.usage.length?`<div class="sec"><h3>${SI.use}어디에 쓰나</h3><ul>${t.usage.map(u=>`<li>${hl(u)}</li>`).join("")}</ul></div>`:""}
+    ${t.examples.length?`<div class="sec"><h3>${SI.ex}실무 문장 예시</h3>${t.examples.map(x=>`<div class="ex"><span>${esc(x)}</span><button class="ib" type="button" data-copy="${esc(x)}" aria-label="예시 문장 복사">${IC.copy}</button></div>`).join("")}</div>`:""}
+    ${(t.pit&&t.pit.length)?`<div class="pit"><h3>${SI.pit}실무에서 놓치기 쉬운 점</h3><ul>${t.pit.map(p=>`<li>${hl(p)}</li>`).join("")}</ul></div>`:""}
+    ${t.caution?`<div class="warn">${SI.info}<span><b>참고</b> ${esc(t.caution)}</span></div>`:""}
+    ${t.plan?`<div class="meta">계획·정책 출처: ${esc(t.plan)}</div>`:""}
+   </div>
+   <div style="display:grid;gap:14px">
+    ${laws}
+    ${(rel.length||t.nw)?`<div class="sec"><h3>${SI.rel}함께 보면 좋은 용어</h3><div class="rel">${rel.map(r=>`<button type="button" data-go="${r}">${esc(byId[r].name)}</button>`).join("")}${t.nw?`<a href="https://namu.wiki/w/${encodeURIComponent(t.nw)}" target="_blank" rel="noopener">나무위키: ${esc(t.nw)} ${IC.ext.replace('viewBox','width="14" height="14" viewBox')}</a>`:""}</div></div>`:""}
+    <div class="row"><button class="ib" type="button" data-link="${t.id}" aria-label="이 용어 링크 복사">${IC.link}</button><span class="meta">${esc(t.dom)} · ${esc(t.cat)}${t.src?" · "+esc(t.src):""}</span></div>
+   </div></div>`;
+}
+function cardHTML(t){const o=st.open.has(t.id);return `<article class="card${o?" open":""}" id="t-${t.id}" data-id="${t.id}">${headHTML(t)}${o?bodyHTML(t):""}</article>`}
+function render(){
+  const list=T.filter(match);
+  $("#count").textContent=`${list.length}개 표시 / 전체 ${T.length}개`;
+  const groups=new Map();
+  if(st.view==="abc"){for(const k of RAIL)groups.set(k,[]);list.forEach(t=>groups.get(t._i).push(t))}
+  else{for(const d of DOM_ORDER)groups.set(d,[]);list.forEach(t=>{if(!groups.has(t.dom))groups.set(t.dom,[]);groups.get(t.dom).push(t)})}
+  let h="";
+  if(st.view==="dom"&&!st.q.trim()&&st.dom==="전체"){h+=`<div class="tiles">${[...groups].filter(([,a])=>a.length).map(([k,a])=>`<button class="tile" type="button" data-tile="${esc(k)}">${dIcon(k)}<span><b>${esc(k)}</b><small>${a.length}개</small></span></button>`).join("")}</div>`}
+  for(const [k,arr] of groups){if(!arr.length)continue;
+    h+=`<div class="grp" id="g-${esc(k)}">${st.view==="dom"?dIcon(k):""}<h2>${k==="A"?"A·1":esc(k)}</h2><span>${arr.length}개</span></div><div class="cards">${arr.map(cardHTML).join("")}</div>`}
+  $("#list").innerHTML=h||`<div class="empty">찾는 용어가 없습니다. 다른 표현(예: 추경 → 추가경정예산)이나 법령명으로 검색해 보세요.</div>`;
+  renderRail(list);
+}
+function renderRail(list){
+  const has=new Set(list.map(t=>t._i));
+  $("#rail").style.display=st.view==="abc"?"flex":"none";
+  $("#rail").innerHTML=RAIL.map(k=>`<button type="button" data-jump="${k}" ${has.has(k)?"":"disabled"} aria-label="${k==="A"?"영문·숫자":k} 그룹으로 이동">${k==="A"?"A":k}</button>`).join("");
+}
+function renderChips(){
+  const cnt={};T.forEach(t=>cnt[t.dom]=(cnt[t.dom]||0)+1);
+  const doms=["전체",...DOM_ORDER.filter(d=>cnt[d]),...Object.keys(cnt).filter(d=>!DOM_ORDER.includes(d))];
+  $("#chips").innerHTML=doms.map(d=>`<button class="chip" type="button" data-dom="${esc(d)}" aria-pressed="${st.dom===d}">${d==="전체"?"":dIcon(d,"sm")}${esc(d)}<small>${d==="전체"?T.length:cnt[d]}</small></button>`).join("");
+}
+function toggle(id,force){
+  const open=force??!st.open.has(id);
+  open?st.open.add(id):st.open.delete(id);
+  const el=document.getElementById("t-"+id); if(!el) return;
+  el.outerHTML=cardHTML(byId[id]);
+}
+function goTo(id){
+  const t=byId[id]; if(!t) return;
+  if(!match(t)){st.q="";$("#q").value="";st.dom="전체";st.nb=st.law=false;$("#fNb").checked=$("#fLaw").checked=false;renderChips()}
+  st.open.add(id); render();
+  const el=document.getElementById("t-"+id);
+  if(el){el.scrollIntoView({block:"start"});el.querySelector(".head").focus({preventScroll:true})}
+  history.replaceState(null,"","#"+id);
+}
+let tt;function toast(m){const e=$("#toast");e.textContent=m;e.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>e.classList.remove("on"),1600)}
+async function copy(text){try{await navigator.clipboard.writeText(text);toast("복사했습니다")}catch(_){const a=document.createElement("textarea");a.value=text;document.body.appendChild(a);a.select();try{document.execCommand("copy");toast("복사했습니다")}catch(e){toast("복사하지 못했습니다")}a.remove()}}
+
+document.addEventListener("click",e=>{
+  const h=e.target.closest(".head"); if(h){const id=h.closest(".card").dataset.id;toggle(id);const nh=document.querySelector(`#t-${id} .head`);nh&&nh.focus();if(st.open.has(id))history.replaceState(null,"","#"+id);return}
+  const c=e.target.closest("[data-copy]"); if(c){copy(c.dataset.copy);return}
+  const l=e.target.closest("[data-link]"); if(l){copy(location.href.split("#")[0]+"#"+l.dataset.link);return}
+  const g=e.target.closest("[data-go]"); if(g){goTo(g.dataset.go);return}
+  const tl=e.target.closest("[data-tile]"); if(tl){const el=document.getElementById("g-"+tl.dataset.tile);el&&el.scrollIntoView({block:"start"});return}
+  const d=e.target.closest("[data-dom]"); if(d){st.dom=d.dataset.dom;renderChips();render();return}
+  const j=e.target.closest("[data-jump]"); if(j){const el=document.getElementById("g-"+j.dataset.jump);el&&el.scrollIntoView({block:"start"});return}
+  const v=e.target.closest("[data-view]"); if(v){st.view=v.dataset.view;document.querySelectorAll("[data-view]").forEach(b=>b.setAttribute("aria-pressed",b===v));render()}
+});
+let qt;$("#q").addEventListener("input",e=>{clearTimeout(qt);qt=setTimeout(()=>{st.q=e.target.value;render()},120)});
+$("#fNb").addEventListener("change",e=>{st.nb=e.target.checked;render()});
+$("#fLaw").addEventListener("change",e=>{st.law=e.target.checked;render()});
+document.addEventListener("keydown",e=>{
+  if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="k"){e.preventDefault();$("#q").focus();$("#q").select()}
+  else if(e.key==="/"&&document.activeElement!==$("#q")&&!/INPUT|TEXTAREA/.test(document.activeElement.tagName)){e.preventDefault();$("#q").focus()}
+  else if(e.key==="Escape"&&document.activeElement===$("#q")){$("#q").value="";st.q="";render()}
+});
+$("#totop").addEventListener("click",()=>{window.scrollTo({top:0});$("#q").focus({preventScroll:true})});
+(function(){const r=document.documentElement;let m=null;try{m=localStorage.getItem("gl-theme")}catch(_){}if(m)r.dataset.theme=m;
+ $("#theme").addEventListener("click",()=>{const cur=r.dataset.theme||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");const n=cur==="dark"?"light":"dark";r.dataset.theme=n;try{localStorage.setItem("gl-theme",n)}catch(_){}})})();
+
+async function load(){
+  try{
+    const meta=await (await fetch("data/meta.json")).json();
+    const parts=await Promise.all(meta.files.map(f=>fetch(f).then(r=>{if(!r.ok)throw new Error(f);return r.json()})));
+    T=parts.flat().sort((a,b)=>a.name.localeCompare(b.name,"ko"));
+    T.forEach(t=>{t._i=initial(t.name);t._s=[t.name,...t.aka,t.short,t.easy,t.def,t.cat,t.dom,...(t.pit||[]),...(t.flow||[]),...(t.org?[...(t.org.b||[]).map(b=>b.d+" "+b.t),...(t.org.o||[]),...(t.org.i||[]),t.org.p||""]:[]),...(t.std||[]).flatMap(g=>[g.s,...g.i]),...t.laws.map(l=>l.n+" "+l.jo)].join(" ").toLowerCase();byId[t.id]=t});
+    if(meta.base)$("#base").textContent=meta.base;
+        renderChips();
+    const h=decodeURIComponent(location.hash.slice(1));
+    if(h&&byId[h]) goTo(h); else render();
+  }catch(err){
+    $("#list").innerHTML=`<div class="err">용어 데이터를 불러오지 못했습니다. 새로고침해 주세요. (${esc(err.message)})</div>`;
+  }
+}
+load();
+</script>
+</body>
+</html>

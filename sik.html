@@ -1,5 +1,5 @@
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
-<title>광주청사 11월 식단표</title>
+<title>광주청사 12월 식단표</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -184,13 +184,13 @@ footer{font-size:12.5px;color:var(--faint);display:flex;flex-wrap:wrap;gap:4px 1
     <div class="logo" aria-hidden="true"><i></i></div>
     <div>
       <h1>구내식당 식단표</h1>
-      <div class="sub mono">전남광주통합특별시교육청 광주청사 · 2026. 10. 26. ~ 11. 30. 중식</div>
+      <div class="sub mono">전남광주통합특별시교육청 광주청사 · 2026. 11. 30. ~ 12. 31. 중식</div>
     </div>
   </div>
 
   <label class="search" for="q">
     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-    <input id="q" type="search" autocomplete="off" placeholder="메뉴·날짜 검색 (예: 돈까스, 미역국, 과일, 11.2, 30일)">
+    <input id="q" type="search" autocomplete="off" placeholder="메뉴·날짜 검색 (예: 돈까스, 떡국, 과일, 12.24, 31일)">
     <button class="clear" id="clear" type="button" hidden>지우기</button>
   </label>
 
@@ -211,7 +211,7 @@ footer{font-size:12.5px;color:var(--faint);display:flex;flex-wrap:wrap;gap:4px 1
       <section>
         <div class="eyebrow mono" id="eyebrow">NOVEMBER LUNCH MENU</div>
         <h2>점심, 언제 무엇이 나오는지</h2>
-        <p class="lead">광주청사 구내식당의 10월 마지막 주부터 11월 말까지 중식 식단을 주차별로 이어서 모았습니다. 메뉴 이름이나 날짜로 검색하거나 왼쪽 목록에서 날짜를 누르면 해당 식단으로 이동합니다. 초록색 굵은 글씨가 그날의 주요리입니다.</p>
+        <p class="lead">광주청사 구내식당의 11월 마지막 주부터 12월 말까지 중식 식단을 주차별로 이어서 모았습니다. 메뉴 이름이나 날짜로 검색하거나 왼쪽 목록에서 날짜를 누르면 해당 식단으로 이동합니다. 초록색 굵은 글씨가 그날의 주요리입니다.</p>
       </section>
 
       <div class="stats" id="stats"></div>
@@ -243,7 +243,7 @@ footer{font-size:12.5px;color:var(--faint);display:flex;flex-wrap:wrap;gap:4px 1
   <footer>
     <span>급식없는 날: 매월 셋째 주 금요일</span>
     <span>‘+’ 뒤 작은 글씨는 곁들임 소스·양념입니다.</span>
-    <span>자료: 2026년 10월 식단표(배포용), 11월 식단표(배부용) · 식단은 시장 물가변동과 교육청 사정(행사)에 따라 변경될 수 있습니다.</span>
+    <span>자료: 2026년 11월 식단표(배부용), 12월 식단표 · 식단은 시장 물가변동과 교육청 사정(행사)에 따라 변경될 수 있습니다.</span>
   </footer>
 </div>
 
@@ -251,40 +251,37 @@ footer{font-size:12.5px;color:var(--faint);display:flex;flex-wrap:wrap;gap:4px 1
 const DOW=["월","화","수","목","금"];
 /* 키 = 월*100+일 (예: 1026 = 10월 26일) */
 const D={
-  1026:{m:["강황보리쌀밥","황태콩나물국","도라지오리불고기","피망감자채볶음","상추부추무침","배추김치"]},
-  1027:{m:["귀리쌀밥","청국장찌개","돈육찹스테이크","다시마/브로컬리초회","갓김치","과일(바나나)"]},
-  1028:{m:["검정쌀밥","소고기무국","순살코다리강정","숙주나물무침","그린샐러드*드레싱","배추김치"]},
-  1029:{m:["혼합잡곡밥","애호박고추장찌개","소불고기퀘사디아","쥐어채볶음","솎음배추겉절이","석박지"]},
-  1030:{m:["발아현미밥","홍합살미역국","제육볶음","청포묵김무침","모둠쌈채소*쌈장","배추김치"]},
-  1102:{tag:"채식의 날",veg:true,m:["팥찰밥*도시락김","황태달걀국","두부양념조림","우엉강정","유채겉절이","배추김치"]},
-  1103:{m:["검정쌀밥","근대된장국","찜닭","볼어묵볶음","무생채","갓김치"]},
-  1104:{m:["혼합잡곡밥","콩비지찌개","매생이달걀말이","굴소스가지볶음","돌나물*초고추장","석박지"]},
-  1105:{m:["귀리쌀밥","동태지리탕","제육볶음","쌈채소*쌈장","으깬단호박샐러드","배추김치"]},
-  1106:{m:["강황찰현미밥","감자호박된장국","오징어초무침","너비아니구이","파래자반볶음","배추김치"],main:[2,3]},
-  1109:{m:["차수수밥","아욱된장국","자반고등어구이","메추리알카레조림","취나물무침","배추김치"]},
-  1110:{m:["발아현미밥","콩나물무국","돈육김치찜","시금치프리타타","적채부추겉절이","깍두기"]},
-  1111:{tag:"농업인의 날",m:["귀리쌀밥","들깨미역국","치킨까스&떡꼬치","그린샐러드*드레싱","꽈리멸치볶음","배추김치"]},
-  1112:{m:["검정쌀밥","시래기된장국","훈제오리찜","알감자조림","쫄면야채무침","열무김치"]},
-  1113:{m:["혼합잡곡밥","육개장","돈육파채불고기","연두부*양념장","비트양배추피클","배추김치"]},
-  1116:{m:["검정쌀밥","장어탕","햄야채달걀찜","잡채","단감오이무침","갓김치"]},
-  1117:{m:["강황귀리쌀밥","황태미역국","오리불고기","쌈채소*쌈장","건새우무나물","배추김치"]},
-  1118:{m:["혼합잡곡밥","소고기굴떡국","순살가자미튀김","햇땅콩연근조림","솎음열무겉절이","배추김치"]},
-  1119:{m:["건취나물밥*양념장","팽이두부된장국","수제떡갈비","진미채야채무침","석박지","과일(바나나)"]},
-  1120:{m:["찰기장밥","아욱된장국","코다리무조림","고기동그랑땡전","솎음배추겉절이","열무김치"]},
-  1123:{m:["귀리쌀밥","건홍합미역국","치즈달걀말이","누들떡고추잡채","콩나물무침","배추김치"]},
-  1124:{m:["발아현미밥","청국장찌개","소불고기","깻잎상추무침","한입메밀전병","배추김치"]},
-  1125:{m:["검정쌀밥","참치김치찌개","수제등심탕수육","도토리묵*양념장","시금치나물","깍두기"]},
-  1126:{m:["혼합잡곡밥","어묵국","닭볶음탕","파프리카두부무침","애호박나물","배추김치","붕어빵"]},
-  1127:{nomeal:"급식없는 날",sub:"매월 셋째 주 금요일"},
-  1130:{m:["강황차수수밥","소고기버섯찌개","돈육달걀장조림","온두부*볶음김치","참나물유자청무침","갓김치"]}
+  1130:{m:["강황차수수밥","소고기버섯찌개","돈육달걀장조림","온두부*볶음김치","참나물유자청무침","갓김치"]},
+  1201:{tag:"채식의 날",veg:true,m:["표고버섯톳밥","열무된장국","꽁치무조림","피망감자채볶음","봄동겉절이","배추김치","감귤"]},
+  1202:{m:["혼합잡곡밥","황태무국","꿀마늘보쌈","알배기배추*쌈장","미역줄기볶음","보쌈김치"]},
+  1203:{m:["귀리쌀현미밥","뼈없는감자탕","크래미달걀찜","쥐어채볶음","유채나물","배추김치"]},
+  1204:{m:["검정쌀현미밥","아욱된장국","두부까스*브라운S","뮤즐리멸치볶음","비타민치커리무침","배추김치"]},
+  1207:{m:["차조밥","콩비지찌개","수제닭강정","양배추샐러드*유자D","깍두기","과일(바나나)"]},
+  1208:{m:["혼합잡곡밥","들깨미역국","제육볶음","쌈채소*쌈장","꽃맛살샐러드","배추김치"]},
+  1209:{m:["마파두부면","추가밥(귀리쌀밥)","시금치된장국","만두유린기","배추김치","단무지무침","유산균음료"],main:[0,3]},
+  1210:{m:["검정쌀현미밥","동태찌개","햄야채달걀말이","곤약콩조림","파프리카부추무침","배추김치"]},
+  1211:{m:["찰보리밥","감자달걀국","떡갈비구이","배오이무침","열무김치","고구마단호박채전"]},
+  1214:{m:["혼합잡곡밥","소고기미역국","가자미구이","고추잡채*밀또띠아","치커리상추겉절이","배추김치"]},
+  1215:{m:["귀리쌀현미밥","냉이얼갈이된장국","찜닭","꽈리고추멸치볶음","느타리버섯초무침","배추김치"]},
+  1216:{m:["검정쌀현미밥","어묵국","고구마치즈돈까스","그린샐러드*드레싱","햇땅콩우엉조림","배추김치"]},
+  1217:{m:["차수수밥","장어탕","두부구이*달래양념장","메추리알카레조림","무말랭이무침","배추김치"]},
+  1218:{nomeal:"급식없는 날",sub:"매월 셋째 주 금요일"},
+  1221:{m:["귀리쌀밥","참치김치찌개","시금치프리타타","굴소스가지볶음","유채겉절이","석박지"]},
+  1222:{tag:"동지",m:["차조밥","동지새알팥죽","바싹불고기","민물새우무조림","콩나물무침","배추김치","요구르트"]},
+  1223:{m:["검정쌀현미밥","황태미역국","닭볶음탕","브로컬리두부무침","애호박나물","열무김치"]},
+  1224:{m:["혼합잡곡밥","근대된장국","돈육찹스테이크","알리오올리오파스타","배추김치","모둠피클","블루베리와플"],main:[2,3]},
+  1225:{off:"성탄절"},
+  1228:{m:["검정쌀현미밥","닭곰탕","두부양념조림","볼어묵볶음","파래자반무침","배추김치"]},
+  1229:{m:["혼합잡곡밥","유채된장국","코다리강정","봄동시저샐러드","들깨무나물","배추김치"]},
+  1230:{m:["귀리쌀현미밥","청국장찌개","매운돼지갈비찜","햇땅콩연근조림","참나물겉절이","갓김치"]},
+  1231:{m:["오색쌀밥","매생이굴떡국","오리불고기","양파부추무침","카프레제샐러드","배추김치","주스"]}
 };
 const WEEKS=[
-  {label:"10월 5주차",short:"10월 5주",days:[1026,1027,1028,1029,1030]},
-  {label:"11월 1주차",short:"11월 1주",days:[1102,1103,1104,1105,1106]},
-  {label:"11월 2주차",short:"11월 2주",days:[1109,1110,1111,1112,1113]},
-  {label:"11월 3주차",short:"11월 3주",days:[1116,1117,1118,1119,1120]},
-  {label:"11월 4주차",short:"11월 4주",days:[1123,1124,1125,1126,1127]},
-  {label:"11월 5주차",short:"11월 5주",days:[1130]}
+  {label:"12월 1주차",short:"12월 1주",days:[1130,1201,1202,1203,1204]},
+  {label:"12월 2주차",short:"12월 2주",days:[1207,1208,1209,1210,1211]},
+  {label:"12월 3주차",short:"12월 3주",days:[1214,1215,1216,1217,1218]},
+  {label:"12월 4주차",short:"12월 4주",days:[1221,1222,1223,1224,1225]},
+  {label:"12월 5주차",short:"12월 5주",days:[1228,1229,1230,1231]}
 ];
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -334,7 +331,7 @@ const isToday=next&&next===todayKey;
 
 $("#eyebrow").textContent=`LUNCH MENU · ${md(served[0])} – ${md(served[served.length-1])} · ${served.length} SERVING DAYS`;
 $("#stats").innerHTML=`
-  <div class="stat"><b>${served.length}</b><span>급식 운영일</span><small>10월 ${served.filter(k=>mo(k)===10).length}일 · 11월 ${served.filter(k=>mo(k)===11).length}일</small></div>
+  <div class="stat"><b>${served.length}</b><span>급식 운영일</span><small>${[...new Set(served.map(mo))].map(m=>`${m}월 ${served.filter(k=>mo(k)===m).length}일`).join(" · ")}</small></div>
   <div class="stat"><b>${offs+nomeals}</b><span>휴무일</span><small>공휴일 ${offs} · 급식없는 날 ${nomeals}</small></div>
   <div class="stat"><b>${fruitList.length}</b><span>과일 나오는 날</span><small>${fruitList.join(" · ")||"없음"}</small></div>
   <div class="stat hl"><b>${next?`${md(next)} (${dw(next)})`:"일정 종료"}</b><span>${isToday?"오늘 급식":"다음 급식"}</span><small>${next?esc(mainName(D[next])):"식단 일정 종료"}</small></div>`;
@@ -385,13 +382,13 @@ function renderWeeks(){
       if(dq) match=dd(k)===dq.d&&(dq.m===null||mo(k)===dq.m);
       else if(textQ){const hay=isOff?(d.off||d.nomeal):d.m.join(" ")+" "+(d.tag||"");match=hay.toLowerCase().includes(textQ.toLowerCase())}
       if(match&&(dq||textQ)&&!hidden) hit++;
-      const top=`<div class="top"><span class="num"><b>${dd(k)}</b>${dw(k)}</span>${isNow?'<span class="tag now">오늘</span>':""}${d.tag?`<span class="tag ${d.veg?"veg":"event"}">${hl(d.tag,textQ)}</span>`:""}</div>`;
+      const top=`<div class="top"><span class="num"><b>${dd(k)}</b>${dw(k)}${mo(k)!==mo(w.days[w.days.length-1])?` · ${mo(k)}월`:""}</span>${isNow?'<span class="tag now">오늘</span>':""}${d.tag?`<span class="tag ${d.veg?"veg":"event"}">${hl(d.tag,textQ)}</span>`:""}</div>`;
       const c=`card ${isOff?"off":""} ${d.nomeal?"nomeal":""} ${isNow?"is-now":""} ${match?"":"dim"} ${k<todayKey&&!isNow?"past":""}`;
       if(isOff) return `<article class="${c}" id="d${k}">${top}<div><div class="reason">${hl(d.off||d.nomeal,textQ)}</div><div class="sub">${d.sub||"공휴일 · 급식 없음"}</div></div></article>`;
       return `<article class="${c}" id="d${k}">${top}<ul class="menu">${d.m.map((t,i)=>`<li class="${cls(i,t,d)}">${itemHTML(t,textQ)}</li>`).join("")}</ul></article>`;
     }).join("");
     const showLead=state.kind==="all"?lead:"";
-    const monthBreak=wi>0&&mo(w.days[0])!==mo(WEEKS[wi-1].days[0]);
+    const monthBreak=wi>0&&mo(w.days[w.days.length-1])!==mo(WEEKS[wi-1].days[WEEKS[wi-1].days.length-1]);
     return `${monthBreak?`<div class="month-break mono">${mo(w.days[0])}월</div>`:""}<section class="week" ${hidden?"hidden":""}><div class="week-h"><strong>${w.label}</strong><span class="mono">${weekRange(w)}</span></div><div class="grid">${showLead}${cards}</div></section>`;
   }).join("");
   $("#result").innerHTML=(dq||textQ)?`검색 결과 <b>${hit}</b>일 · “${esc(q)}”`:"";

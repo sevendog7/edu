@@ -47,6 +47,10 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .logo i{width:14px;height:14px;border-radius:50%;border:2.5px solid var(--accent)}
 .brand h1{margin:0;font-size:20px;font-weight:700;letter-spacing:-.01em;line-height:1.25}
 .brand p{margin:2px 0 0;font-family:var(--f-mono);font-size:11.5px;letter-spacing:.06em;color:var(--fg-3)}
+.xlink{margin-left:auto;flex:none;display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border:1px solid var(--accent);border-radius:10px;color:var(--accent);background:var(--accent-soft);font-weight:600;font-size:14px;text-decoration:none;white-space:nowrap;transition:background .15s,color .15s}
+.xlink:hover{background:var(--accent);color:var(--accent-ink)}
+.xlink svg{width:15px;height:15px;flex:none}
+@media (max-width:560px){.brand{flex-wrap:wrap}.xlink{margin-left:0;width:100%;justify-content:center;font-size:15.5px;padding:11px 16px}}
 .search{position:relative;display:flex;align-items:center;background:var(--panel);border:1px solid var(--line-2);border-radius:12px;transition:border-color .15s, box-shadow .15s}
 .search:focus-within{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
 .search svg{position:absolute;left:18px;width:18px;height:18px;color:var(--accent);pointer-events:none}
@@ -305,6 +309,7 @@ body[data-fs="3"] #content, body[data-fs="3"] #intro{zoom:1.25}
         <h1>예산편성 기준 검색</h1>
         <p>전남광주통합특별시교육청 · 2027년도 예산편성 기본지침 Ⅲ·Ⅳ장</p>
       </div>
+      <a class="xlink" href="https://claude.ai/artifact/5RcPMEWA7B7KtV9pFFzgBk" target="_blank" rel="noopener" title="학교회계 예산편성 지침 페이지를 새 창으로 엽니다">학교회계 예산편성 지침<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a>
     </div>
     <label class="search" for="q">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>
@@ -2056,5 +2061,6 @@ body[data-fs="3"] #content, body[data-fs="3"] #intro{zoom:1.25}
   apply();
 })();
 </script>
+
 
 </body></html>

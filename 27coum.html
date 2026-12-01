@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2027 의회운영 일정</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 차분한 업무 조회 화면, 의사국 벽걸이 일정표의 정확함
+   IDEA: 원본 한글 문서의 하늘색 회기 음영 + 본회의 원문자를 그대로 살린 연간 의사일정 달력
+   PICTURE: 1년을 한 줄로 펼친 회기 타임라인 + 12개월 달력, 클릭하면 회기 상세
+   COLOUR and TYPE: 흰 바탕, 짙은 청색(정례회)·하늘색(임시회), 주황(본회의)·보라(시정질문) 강조 / IBM Plex Sans KR
+   LAYOUT: 상단 요약 → 타임라인 → 달력(좌)+상세(우, 고정) → 회기 목록 */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0e1420);--ink:light-dark(#141a24,#e7ecf4);--mut:light-dark(#566173,#9aa6b8);
+--line:light-dark(#e3e8ef,#243042);--soft:light-dark(#f4f7fb,#152031);
+--reg:light-dark(#1f4fbf,#7aa2ff);--regbg:light-dark(#d6e2ff,#1d3266);
+--tmp:light-dark(#0e7fb8,#5cc4f2);--tmpbg:light-dark(#c7e9fc,#123a52);
+--plen:light-dark(#d9480f,#ff8a4c);--q:light-dark(#7b3fbf,#c39bff);--hol:light-dark(#d1242f,#ff7b7b);--sat:light-dark(#1d5fd1,#7fb0ff);--ev:light-dark(#0f8a5f,#4fd1a0)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans KR",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,48px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(28px,4.2vw,44px);line-height:1.1;margin:0 0 8px;text-wrap:balance;letter-spacing:-.01em}
+h2{font-size:20px;margin:0 0 14px}
+.sub{color:var(--mut);margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--reg);outline-offset:2px;border-radius:6px}
+.head{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px;align-items:end}
+.kpis{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:18px}
+.kpi b{display:block;font-size:30px;line-height:1.1;font-variant-numeric:tabular-nums}
+.kpi span{color:var(--mut);font-size:14px}
+.next{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+.next small{color:var(--mut);font-size:13px}
+.next .dd{font-size:clamp(30px,4vw,40px);font-weight:700;color:var(--reg);line-height:1.1;margin:4px 0}
+.next p{margin:0;font-size:15px}
+/* timeline */
+.tl{margin-top:28px}
+.track{position:relative;height:74px;border-radius:10px;background:var(--soft);border:1px solid var(--line)}
+.mon{position:absolute;top:0;bottom:0;border-left:1px solid var(--line);font-size:12px;color:var(--mut);padding:4px 0 0 4px;white-space:nowrap}
+.bar{position:absolute;top:30px;height:30px;border:0;border-radius:6px;padding:0;display:grid;place-items:center;font-size:13px;font-weight:700;transition:transform .15s,opacity .15s}
+.bar.r{background:var(--reg);color:#fff}.bar.t{background:var(--tmp);color:#fff}
+.bar:hover,.bar.on{transform:translateY(-3px);box-shadow:0 0 0 3px var(--bg),0 0 0 5px var(--ink)}
+.dim{opacity:.22}
+.today{position:absolute;top:22px;bottom:6px;width:2px;background:var(--plen)}
+/* controls */
+.ctl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin:26px 0 16px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--bg);font-size:15px}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--mut)}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin-right:5px}
+.lg-r{background:var(--regbg)}.lg-t{background:var(--tmpbg)}
+.lg-p{border:2px solid var(--plen);border-radius:50%!important}.lg-q{border:2px solid var(--q);border-radius:50%!important}
+.lg-h{background:none;color:var(--hol);font-style:normal;font-weight:700;width:auto!important}
+.lg-e{width:6px!important;height:6px!important;border-radius:50%!important;background:var(--ev);vertical-align:2px!important}
+/* main grid */
+.main{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:24px;align-items:start}
+.months{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.month{border:1px solid var(--line);border-radius:12px;padding:12px 12px 10px}
+.month h3{margin:0 0 6px;font-size:16px;display:flex;justify-content:space-between;align-items:baseline}
+.month h3 span{font-size:12px;font-weight:500;color:var(--mut)}
+.grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px;text-align:center}
+.wd{font-size:12px;color:var(--mut);padding:2px 0}.wd:first-child{color:var(--hol)}.wd:last-child{color:var(--sat)}
+.d{position:relative;height:32px;border:0;background:none;border-radius:6px;font-size:13px;font-variant-numeric:tabular-nums;padding:0}
+.d.sun,.d.hol{color:var(--hol);font-weight:600}.d.sat{color:var(--sat)}
+.d.ins.r{background:var(--regbg)}.d.ins.t{background:var(--tmpbg)}
+.d.ins:first-of-type{border-radius:6px}
+.d.pl::after,.d.qq::after{content:"";position:absolute;inset:3px;margin:auto;width:26px;height:26px;border-radius:50%;border:2px solid var(--plen)}
+.d.qq::after{border-color:var(--q)}
+.d.pl,.d.qq{font-weight:700}
+.d.ev::before{content:"";position:absolute;left:50%;bottom:2px;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:var(--ev)}
+.d:hover{outline:1px solid var(--mut)}
+.d.sel{box-shadow:inset 0 0 0 2px var(--ink)}
+.d.dim{opacity:.3}
+/* panel */
+.panel{position:sticky;top:16px;border:1px solid var(--line);border-radius:14px;padding:18px;background:var(--bg)}
+.tag{display:inline-block;font-size:12px;font-weight:600;padding:2px 9px;border-radius:999px;color:#fff}
+.tag.r{background:var(--reg)}.tag.t{background:var(--tmp)}
+.panel h2{margin:8px 0 2px;font-size:22px}
+.period{color:var(--mut);margin:0 0 12px;font-variant-numeric:tabular-nums}
+.panel h4{font-size:13px;color:var(--mut);margin:14px 0 6px;font-weight:600}
+.panel ul{margin:0;padding-left:18px}.panel li{margin:3px 0}
+.plist li::marker{color:var(--plen)}
+.dayinfo{background:var(--soft);border-radius:10px;padding:10px 12px;font-size:15px;margin-bottom:12px}
+.dayinfo b{font-variant-numeric:tabular-nums}
+.nav2{display:flex;gap:8px;margin-top:16px}
+.nav2 button{flex:1;min-height:44px;border:1px solid var(--line);border-radius:10px;background:var(--bg)}
+.empty{color:var(--mut);font-size:15px}
+/* monthly bars */
+.mb{display:grid;gap:6px}
+.mbr{display:grid;grid-template-columns:34px minmax(0,1fr) 34px;gap:8px;align-items:center;font-size:13px}
+.mbr .tr{height:12px;background:var(--soft);border-radius:4px;overflow:hidden}
+.mbr .tr i{display:block;height:100%;background:var(--tmp);border-radius:4px}
+.mbr b{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+/* table */
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:10px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--mut);font-weight:600;border-bottom:2px solid var(--ink)}
+td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+td.p{white-space:nowrap;font-variant-numeric:tabular-nums}
+tbody tr{cursor:pointer}tbody tr:hover{background:var(--soft)}
+tr.tot td{font-weight:700;border-bottom:2px solid var(--ink);cursor:default}
+td ul{margin:0;padding-left:16px}
+.note{font-size:13px;color:var(--mut);margin-top:14px}
+@media(max-width:960px){.main{grid-template-columns:minmax(0,1fr)}.panel{position:static;order:-1}.head{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.bar{font-size:10px;letter-spacing:-.04em;overflow:visible}.kpi b{font-size:24px}.mon{font-size:10px;padding-left:2px}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:6.5em;text-align:start;white-space:normal}.stack td::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6.5em;color:var(--mut);font-size:12px}.stack td:empty{display:none}.stack tr.tot{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media print{.ctl .chips,.nav2{display:none}.panel{position:static}.band{padding:12px}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="band" style="padding-bottom:0">
+ <div class="wrap">
+  <div class="head">
+   <div>
+    <h1>2027년도 의회운영 기본일정</h1>
+    <p class="sub">연간 회의 일수 120일 이상(정례회 60일 이내) 기준으로 편성한 9개 회기</p>
+    <div class="kpis">
+     <div class="kpi"><b>9회 128일</b><span>전체 회기</span></div>
+     <div class="kpi"><b style="color:var(--reg)">2회 56일</b><span>정례회</span></div>
+     <div class="kpi"><b style="color:var(--tmp)">7회 72일</b><span>임시회</span></div>
+    </div>
+   </div>
+   <div class="next" id="next" aria-live="polite"></div>
+  </div>
+  <div class="tl">
+   <div class="track" id="track" role="group" aria-label="연간 회기 타임라인"></div>
+  </div>
+ </div>
+</header>
+
+<main class="band">
+ <div class="wrap">
+  <div class="ctl">
+   <div class="chips" role="group" aria-label="회기 구분 필터">
+    <button class="chip" data-f="all" aria-pressed="true">전체</button>
+    <button class="chip" data-f="r" aria-pressed="false">정례회</button>
+    <button class="chip" data-f="t" aria-pressed="false">임시회</button>
+   </div>
+   <div class="legend">
+    <span><i class="lg-r"></i>정례회</span><span><i class="lg-t"></i>임시회</span>
+    <span><i class="lg-p"></i>본회의</span><span><i class="lg-q"></i>시정·교육행정 질문</span>
+    <span><i class="lg-h">12</i>공휴일</span><span><i class="lg-e"></i>주요 행사</span>
+   </div>
+  </div>
+  <div class="main">
+   <section class="months" id="months" aria-label="2027년 달력"></section>
+   <aside class="panel" id="panel" aria-live="polite"></aside>
+  </div>
+ </div>
+</main>
+
+<section class="band" style="padding-top:0">
+ <div class="wrap">
+  <h2>회기별 주요 활동</h2>
+  <table class="stack" id="tbl">
+   <thead><tr><th>회기</th><th>기간</th><th>일수</th><th>주요 활동 내용</th><th>비고</th></tr></thead>
+   <tbody></tbody>
+  </table>
+  <p class="note">원본: 「2027년도 의회운영 기본일정」(한글 문서). 공휴일은 원본 달력의 빨간 날짜 표시를 따름. 일정은 의회 사정에 따라 변경될 수 있음.</p>
+ </div>
+</section>
+
+<script>
+{
+const Y=2027;
+const S=[
+ {id:6,name:'제6회 임시회',k:'t',s:'02-11',e:'02-22',acts:['상반기 업무보고','안건처리, 상임위 활동'],notes:['설 연휴(2.6.~2.8.)','대체공휴일(2.9.)'],pl:{'02-11':'개회','02-22':'폐회'}},
+ {id:7,name:'제7회 임시회',k:'t',s:'03-11',e:'03-19',acts:['안건처리, 상임위 활동'],notes:[],pl:{'03-11':'개회','03-19':'폐회'}},
+ {id:8,name:'제8회 임시회',k:'t',s:'04-08',e:'04-16',acts:['시정 및 교육행정 질문·답변(4.12.~4.15.)','안건처리, 상임위 활동'],notes:[],pl:{'04-08':'개회','04-16':'폐회'},q:['04-12','04-15']},
+ {id:9,name:'제9회 임시회',k:'t',s:'05-11',e:'05-21',acts:['안건처리, 상임위 활동'],notes:['부처님오신날(5.13.)','5·18 기념식(5.18.)'],pl:{'05-11':'개회','05-21':'폐회'}},
+ {id:10,name:'제10회 제1차 정례회',k:'r',s:'06-01',e:'06-11',acts:['2026회계연도 결산 및 예비비 지출 승인','안건처리, 상임위 활동'],notes:['현충일(6.6.)'],pl:{'06-01':'개회','06-11':'폐회'}},
+ {id:11,name:'제11회 임시회',k:'t',s:'07-05',e:'07-15',acts:['하반기 업무보고','안건처리, 상임위원회 활동'],notes:[],pl:{'07-05':'개회','07-15':'폐회'}},
+ {id:12,name:'제12회 임시회',k:'t',s:'09-21',e:'10-01',acts:['안건처리, 상임위원회 활동','시정 및 교육행정 질문·답변(9.27.~9.30.)'],notes:['추석 연휴(9.14.~9.16.)'],pl:{'09-21':'개회','10-01':'폐회'},q:['09-27','09-30']},
+ {id:13,name:'제13회 임시회',k:'t',s:'10-14',e:'10-22',acts:['안건처리, 상임위원회 활동'],notes:['여순 희생자 추념행사(10.19.)'],pl:{'10-14':'개회','10-22':'폐회'}},
+ {id:14,name:'제14회 제2차 정례회',k:'r',s:'11-01',e:'12-15',acts:['2027년 행정사무감사(11.1.~11.14.)','2027년 추경예산 제안설명 및 2028년 예산안 제출에 따른 시정연설(11.15.)','2027년도 추가경정예산안 의결(12.7.)','2028년도 예산안 의결(12.15.)'],notes:['수능일(11.18.)'],pl:{'11-01':'개회','11-15':'시정연설','12-07':'추경예산안 의결','12-15':'예산안 의결·폐회'}}
+];
+const HOL={'01-01':'신정','02-06':'설 연휴','02-07':'설날','02-08':'설 연휴','02-09':'대체공휴일','03-01':'삼일절','05-01':'노동절','05-05':'어린이날','05-13':'부처님오신날','06-06':'현충일','07-17':'제헌절','07-19':'대체공휴일','08-15':'광복절','08-16':'대체공휴일','09-14':'추석 연휴','09-15':'추석','09-16':'추석 연휴','10-03':'개천절','10-04':'대체공휴일','10-09':'한글날','10-11':'대체공휴일','12-25':'성탄절','12-27':'대체공휴일'};
+const EV={'05-18':'5·18 기념식','10-19':'여순 희생자 추념행사','11-18':'수능일'};
+const WD='일월화수목금토';
+const dt=md=>new Date(Y,+md.slice(0,2)-1,+md.slice(3));
+const key=d=>String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const fmt=md=>{const d=dt(md);return `${d.getMonth()+1}. ${d.getDate()}.(${WD[d.getDay()]})`};
+const doy=d=>Math.round((d-new Date(Y,0,1))/864e5);
+const DAY=new Map();
+S.forEach(s=>{
+ s.days=Math.round((dt(s.e)-dt(s.s))/864e5)+1;
+ const qs=s.q?dt(s.q[0]):null,qe=s.q?dt(s.q[1]):null;
+ for(let d=dt(s.s);d<=dt(s.e);d.setDate(d.getDate()+1)){
+  const k=key(d);DAY.set(k,{s,pl:s.pl[k],q:qs&&d>=qs&&d<=qe});
+ }
+});
+let filt='all',selS=null,selD=null;
+const $=id=>document.getElementById(id);
+const match=s=>filt==='all'||s.k===filt;
+
+/* timeline */
+const tr=$('track');
+let h='';
+for(let m=0;m<12;m++){h+=`<span class="mon" style="left:${doy(new Date(Y,m,1))/365*100}%">${m+1}월</span>`}
+S.forEach(s=>{
+ const l=doy(dt(s.s))/365*100,w=Math.max(s.days/365*100,1.6);
+ h+=`<button class="bar ${s.k}" data-s="${s.id}" style="left:${l}%;width:${w}%" aria-label="${s.name}, ${fmt(s.s)}부터 ${fmt(s.e)}까지 ${s.days}일">${s.id}</button>`;
+});
+const now=new Date();
+if(now.getFullYear()===Y)h+=`<span class="today" style="left:${doy(now)/365*100}%" title="오늘"></span>`;
+tr.innerHTML=h;
+
+/* next session */
+const today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+const cur=S.find(s=>today>=dt(s.s)&&today<=dt(s.e));
+const nx=S.find(s=>dt(s.s)>today);
+const nb=$('next');
+if(cur)nb.innerHTML=`<small>진행 중인 회기</small><div class="dd">${cur.name}</div><p>${fmt(cur.s)} ~ ${fmt(cur.e)} · 폐회까지 ${Math.round((dt(cur.e)-today)/864e5)}일</p>`;
+else if(nx)nb.innerHTML=`<small>다음 회기까지</small><div class="dd">D-${Math.round((dt(nx.s)-today)/864e5)}</div><p><b>${nx.name}</b> ${fmt(nx.s)} ~ ${fmt(nx.e)} (${nx.days}일)</p>`;
+else nb.innerHTML=`<small>2027년 회기</small><div class="dd">모두 종료</div><p>9회 128일 운영</p>`;
+
+/* months */
+const cnt=Array(12).fill(0);DAY.forEach((v,k)=>cnt[+k.slice(0,2)-1]++);
+let mh='';
+for(let m=0;m<12;m++){
+ const first=new Date(Y,m,1).getDay(),last=new Date(Y,m+1,0).getDate();
+ let g=[...WD].map(w=>`<span class="wd">${w}</span>`).join('')+'<span></span>'.repeat(first);
+ for(let d=1;d<=last;d++){
+  const D=new Date(Y,m,d),k=key(D),i=DAY.get(k),w=D.getDay();
+  const c=['d'];if(w===0)c.push('sun');if(w===6)c.push('sat');if(HOL[k])c.push('hol');
+  if(i){c.push('ins',i.s.k);if(i.pl)c.push('pl');else if(i.q)c.push('qq')}
+  if(EV[k])c.push('ev');
+  const lab=[`${m+1}월 ${d}일 ${WD[w]}요일`,HOL[k],i&&i.s.name,i&&i.pl&&('본회의 '+i.pl),i&&i.q&&'시정·교육행정 질문',EV[k]].filter(Boolean).join(', ');
+  g+=`<button class="${c.join(' ')}" data-d="${k}" ${i?`data-s="${i.s.id}"`:''} aria-label="${lab}" title="${lab}">${d}</button>`;
+ }
+ mh+=`<article class="month"><h3>${m+1}월<span>${cnt[m]?'회의 '+cnt[m]+'일':''}</span></h3><div class="grid">${g}</div></article>`;
+}
+$('months').innerHTML=mh;
+
+/* table */
+$('tbl').tBodies[0].innerHTML=S.map(s=>`<tr data-s="${s.id}" tabindex="0"><td><span class="tag ${s.k}">${s.k==='r'?'정례회':'임시회'}</span><br>${s.name}</td><td class="p">${fmt(s.s)} ~<br>${fmt(s.e)}</td><td class="n">${s.days}일</td><td><ul>${s.acts.map(a=>`<li>${a}</li>`).join('')}</ul></td><td>${s.notes.join('<br>')}</td></tr>`).join('')
+ +`<tr class="tot"><td>계</td><td>9회</td><td class="n">128일</td><td>정례회 2회 56일, 임시회 7회 72일</td><td></td></tr>`;
+
+/* panel */
+const mbars=()=>{const mx=Math.max(...cnt);return `<h4>월별 회의 일수</h4><div class="mb">${cnt.map((c,m)=>`<div class="mbr"><span>${m+1}월</span><span class="tr"><i style="width:${c/mx*100}%"></i></span><b>${c||'-'}</b></div>`).join('')}</div>`};
+function panel(){
+ const p=$('panel');
+ let di='';
+ if(selD){const d=dt(selD),i=DAY.get(selD);
+  const bits=[HOL[selD]&&`<span style="color:var(--hol)">${HOL[selD]}</span>`,i&&i.pl&&`<span style="color:var(--plen)">본회의 · ${i.pl}</span>`,i&&i.q&&`<span style="color:var(--q)">시정·교육행정 질문</span>`,EV[selD]&&`<span style="color:var(--ev)">${EV[selD]}</span>`].filter(Boolean);
+  di=`<div class="dayinfo"><b>${d.getMonth()+1}. ${d.getDate()}.(${WD[d.getDay()]})</b> ${i?'회기 '+(Math.round((d-dt(i.s.s))/864e5)+1)+'일차':'회기 없음'}${bits.length?'<br>'+bits.join(' · '):''}</div>`}
+ if(!selS){p.innerHTML=di+`<p class="empty">타임라인 막대나 달력 날짜를 누르면 회기 상세가 표시됩니다.</p>`+mbars();return}
+ const s=selS,ix=S.indexOf(s);
+ p.innerHTML=di+`<span class="tag ${s.k}">${s.k==='r'?'정례회':'임시회'}</span><h2>${s.name}</h2><p class="period">${fmt(s.s)} ~ ${fmt(s.e)} · ${s.days}일</p>
+ <h4>주요 활동</h4><ul>${s.acts.map(a=>`<li>${a}</li>`).join('')}</ul>
+ <h4>본회의</h4><ul class="plist">${Object.entries(s.pl).map(([k,v])=>`<li>${fmt(k)} ${v}</li>`).join('')}</ul>
+ ${s.notes.length?`<h4>비고</h4><ul>${s.notes.map(n=>`<li>${n}</li>`).join('')}</ul>`:''}
+ <div class="nav2"><button data-go="${ix-1}" ${ix?'':'disabled'}>이전 회기</button><button data-go="${ix+1}" ${ix<S.length-1?'':'disabled'}>다음 회기</button></div>
+ <button class="chip" style="width:100%;margin-top:8px" data-clear>선택 해제</button>`;
+}
+function paint(){
+ document.querySelectorAll('[data-s]').forEach(el=>{
+  const s=S.find(x=>x.id==el.dataset.s);
+  el.classList.toggle('dim',!match(s)||(selS&&selS!==s&&el.classList.contains('d')));
+  el.classList.toggle('on',selS===s&&el.classList.contains('bar'));
+ });
+ document.querySelectorAll('.d.sel').forEach(e=>e.classList.remove('sel'));
+ if(selD){const e=document.querySelector(`.d[data-d="${selD}"]`);e&&e.classList.add('sel')}
+ panel();
+}
+function pick(id,d){selS=id==null?null:S.find(x=>x.id==id)||null;selD=d||null;paint()}
+document.addEventListener('click',e=>{
+ const t=e.target.closest('[data-s],[data-d],[data-go],[data-clear],[data-f]');if(!t)return;
+ if(t.dataset.f){filt=t.dataset.f;document.querySelectorAll('.chip[data-f]').forEach(c=>c.setAttribute('aria-pressed',c===t));paint();return}
+ if(t.hasAttribute('data-clear')){pick(null);return}
+ if(t.dataset.go!=null){const s=S[+t.dataset.go];if(s){pick(s.id);const b=document.querySelector(`.d[data-d="${s.s}"]`);b&&b.scrollIntoView({block:'nearest',behavior:'smooth'})}return}
+ if(t.dataset.d){pick(t.dataset.s??null,t.dataset.d);return}
+ pick(t.dataset.s);
+ if(t.tagName==='TR')$('panel').scrollIntoView({block:'nearest',behavior:'smooth'});
+});
+$('tbl').addEventListener('keydown',e=>{if(e.key==='Enter'){const r=e.target.closest('tr[data-s]');r&&pick(r.dataset.s)}});
+paint();
+}
+</script>
+</body>
+</html>

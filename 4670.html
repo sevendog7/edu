@@ -943,6 +943,126 @@
     .bar .dd, .bar .dd:nth-last-child(-n+2){ position:static; }
     .bar .dd-panel, .bar .dd:nth-last-child(-n+2) .dd-panel{ left:0; right:0; width:auto; }
   }
+  /* ---------- 노란바(광택 카드) 안 바로가기 8개 ---------- */
+  .feat.feat-quick{ display:block; padding:8px; }
+  .feat-quick .quick{ gap:6px; }
+  .feat-quick a.qk{ background:var(--gloss-tile); border:1px solid var(--gloss-line); color:var(--gloss-ink); box-shadow:none; backdrop-filter:none; -webkit-backdrop-filter:none; height:44px; border-radius:16px; }
+  .feat-quick a.qk .g{ background:var(--gloss-tile); color:var(--gloss-ink); }
+  .feat-quick a.qk:hover{ background:var(--gloss-ink); color:#141414; border-color:transparent; box-shadow:none; }
+  .feat-quick a.qk:hover .g{ background:rgba(20,20,20,.08); color:#141414; }
+  @media (prefers-color-scheme:dark){ .feat-quick a.qk:hover{ color:var(--lime); } .feat-quick a.qk:hover .g{ background:rgba(238,242,90,.15); color:var(--lime); } }
+  @media (max-width:760px), (orientation:landscape) and (max-height:500px) and (pointer:coarse){ .feat.feat-quick{ padding:8px; } .feat-quick a.qk{ height:44px; border-radius:13px; } }
+  /* 노란바 안 한자 동그라미: 검정 바탕에 노란 글씨 */
+  .feat-quick a.qk .g{ background:#141414; color:var(--lime); }
+  .feat-quick a.qk:hover .g{ background:#141414; color:var(--lime); }
+  @media (prefers-color-scheme:dark){ .feat-quick a.qk:hover .g{ background:var(--lime); color:#141414; } }
+  /* PC 넓은 화면: 노란바 위쪽을 왼쪽 사이드바 위쪽(16px)과 맞춤 */
+  @media (min-width:1181px){
+    .head{ position:static; padding:0; margin:0 0 -16px; background:none; }
+    .feat.feat-quick{ margin-top:16px; }
+  }
+  /* ---------- 노란바: 노랑·검정 두 색만 사용(중간색 없음) ----------
+     평소: 노란 바탕 단추 + 검정 테두리·글씨, 한자 동그라미는 검정 바탕 노란 글씨
+     마우스: 단추 검정 바탕 + 노란 글씨, 한자 동그라미는 노란 바탕 검정 글씨 */
+  .feat.feat-quick, .feat.feat-quick:hover{ background:#eef25a; box-shadow:none; border:0; }
+  .feat.feat-quick::before{ display:none; }
+  .feat-quick a.qk{ background:#eef25a; color:#141414; border:1.5px solid #141414; box-shadow:none; transform:none; transition:background .12s, color .12s; }
+  .feat-quick a.qk .t{ color:inherit; }
+  .feat-quick a.qk .g{ background:#141414; color:#eef25a; }
+  .feat-quick a.qk:hover, .feat-quick a.qk:focus-visible{ background:#141414; color:#eef25a; border-color:#141414; box-shadow:none; transform:none; outline:none; }
+  .feat-quick a.qk:hover .g, .feat-quick a.qk:focus-visible .g{ background:#eef25a; color:#141414; }
+  @media (prefers-color-scheme:dark){
+    .feat-quick a.qk:hover, .feat-quick a.qk:focus-visible{ background:#141414; color:#eef25a; }
+    .feat-quick a.qk:hover .g, .feat-quick a.qk:focus-visible .g{ background:#eef25a; color:#141414; }
+  }
+  /* 뉴스 단추 색: 속보·최신 빨강, 기관·학교 녹색 */
+  .news-badge, .news-badge.latest{ background:#d93a2b; color:#fff; box-shadow:none; }
+  .news-badge.jg2{ background:#2f9d5a; color:#fff; box-shadow:none; }
+  @media (prefers-color-scheme:dark){
+    .news-badge, .news-badge.latest{ background:#e0483a; color:#fff; }
+    .news-badge.jg2{ background:#33a862; color:#fff; }
+  }
+  .news-badge.region{ background:var(--lime); color:#141414; box-shadow:none; }
+  .news-badge.moe{ background:#141414; color:#fff; box-shadow:none; }
+  .news-badge.jg:not(.jg2){ background:transparent; color:var(--ink); box-shadow:inset 0 0 0 1.5px var(--ink); }
+  @media (prefers-color-scheme:dark){ .news-badge.moe{ background:#f1f1ee; color:#141414; } }
+  /* 노란바 배경 없앰: 바로가기 8개만 그대로 */
+  .feat.feat-quick, .feat.feat-quick:hover{ background:transparent; padding:0; border-radius:0; overflow:visible; }
+  @media (max-width:760px), (orientation:landscape) and (max-height:500px) and (pointer:coarse){ .feat.feat-quick{ padding:0; } }
+  /* 바로가기 8개: 검정 외곽선 없음 */
+  .feat-quick a.qk, .feat-quick a.qk:hover, .feat-quick a.qk:focus-visible{ border:0; }
+  /* ---------- 웹검색 칸: 높이를 줄이고 아래에 자주 쓰는 누리집 4개(독립된 알약 단추) ---------- */
+  .ws-links{ display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:6px; margin-top:8px; padding-top:8px; border-top:1px solid var(--line); }
+  .ws-links a{ display:flex; align-items:center; justify-content:center; gap:5px; height:32px; padding:0 4px; border-radius:999px; white-space:nowrap;
+    background:transparent; border:1.5px solid var(--ink); color:var(--ink); font-size:13px; font-weight:700; transition:background .12s, color .12s; }
+  .ws-links a svg{ width:15px; height:15px; flex-shrink:0; }
+  .ws-links a:hover, .ws-links a:focus-visible{ background:var(--ink); color:var(--bg); outline:none; }
+  @media (min-width:761px) and (min-height:501px), (min-width:761px) and (pointer:fine){
+    .p-ws{ padding-top:12px; padding-bottom:12px; }
+    .p-ws .ws{ height:34px; margin-top:8px !important; }
+    .p-ws .ws-btns{ margin-top:8px; }
+    .p-ws .ws-btns button{ height:30px; font-size:13px; }
+    .ws-links a{ height:30px; }
+  }
+  @media (max-width:760px), (orientation:landscape) and (max-height:500px) and (pointer:coarse){
+    .ws-links{ margin-top:10px; padding-top:10px; }
+    .ws-links a{ height:42px; font-size:14.5px; }
+  }
+  /* 웹검색 칸: 위아래 남는 여백 없이 고르게 배치 + 누리집 4개를 상단 8개 단추와 같은 노랑·검정 모양으로 */
+  .p-ws{ display:flex; flex-direction:column; justify-content:space-between; }
+  .ws-links a{ background:#eef25a; color:#141414; border:0; justify-content:flex-start; gap:6px; padding:0 8px 0 4px; }
+  .ws-links a svg{ width:22px; height:22px; padding:4px; border-radius:50%; background:#141414; color:#eef25a; box-sizing:border-box; }
+  .ws-links a:hover, .ws-links a:focus-visible{ background:#141414; color:#eef25a; }
+  .ws-links a:hover svg, .ws-links a:focus-visible svg{ background:#eef25a; color:#141414; }
+  .ws-links a span{ flex:1; text-align:center; min-width:0; }
+  @media (min-width:761px) and (min-height:501px), (min-width:761px) and (pointer:fine){
+    .ws-links a{ gap:4px; padding:0 6px 0 4px; font-size:12.5px; letter-spacing:-.03em; }
+    .ws-links a svg{ width:20px; height:20px; padding:3.5px; }
+  }
+  /* 누리집 4개 단추: 평소 검정 바탕·노란 글씨(노란 동그라미), 마우스를 올리면 반대로 */
+  .ws-links a{ background:#141414; color:#eef25a; }
+  .ws-links a svg{ background:#eef25a; color:#141414; }
+  .ws-links a:hover, .ws-links a:focus-visible{ background:#eef25a; color:#141414; }
+  .ws-links a:hover svg, .ws-links a:focus-visible svg{ background:#141414; color:#eef25a; }
+  /* 바로가기 8개: PC 한 줄, 태블릿 4칸, 휴대전화 4칸, 휴대전화 가로 8칸 */
+  @media (max-width:1180px) and (min-width:761px) and (min-height:501px), (max-width:1180px) and (min-width:761px) and (pointer:fine){ .feat-quick .quick{ grid-template-columns:repeat(4, minmax(0,1fr)); } }
+  @media (max-width:760px){ .feat-quick .quick{ grid-template-columns:repeat(4, minmax(0,1fr)); } }
+  @media (orientation:landscape) and (max-height:500px) and (pointer:coarse){ .feat-quick .quick{ grid-template-columns:repeat(8, minmax(0,1fr)); } }
+  @media (min-width:1181px){
+    .feat-quick .quick{ flex-wrap:nowrap; }
+    .feat-quick a.qk{ flex:1 1 auto; min-width:0; }
+    .feat-quick a.qk .t{ overflow:hidden; text-overflow:ellipsis; }
+  }
+  @media (min-width:1181px) and (max-width:1439px){
+    .feat-quick .quick{ gap:5px; }
+    .feat-quick a.qk{ gap:5px; padding:0 8px 0 5px; }
+    .feat-quick a.qk .g{ width:26px; height:26px; font-size:12px; }
+    .feat-quick a.qk .t{ font-size:12.5px; letter-spacing:-.04em; }
+  }
+  /* 웹검색 칸: 제목 글자 없이 세 줄(검색창·검색 단추·누리집 단추)을 칸 높이에 맞춰 채움 */
+  @media (min-width:761px) and (min-height:501px), (min-width:761px) and (pointer:fine){
+    .p-ws{ justify-content:space-between; gap:9px; padding-top:14px; padding-bottom:14px; }
+    .p-ws .ws{ height:40px; margin-top:0 !important; }
+    .p-ws .ws-btns{ margin-top:0; }
+    .p-ws .ws-btns button{ height:36px; }
+    .p-ws .ws-links{ margin-top:0; padding-top:10px; }
+    .p-ws .ws-links a{ height:36px; }
+  }
+  /* ---------- 웹검색 칸: 시계·날씨 칸과 같은 위아래 여백(20px)·안쪽 높이(132px)로 맞춤 ---------- */
+  @media (min-width:761px) and (min-height:501px), (min-width:761px) and (pointer:fine){
+    .p-ws{ justify-content:center; gap:12px; padding-top:20px; padding-bottom:20px; }
+    .p-ws .ws{ height:38px; margin-top:0 !important; }
+    .p-ws .ws-btns{ margin-top:0; }
+    .p-ws .ws-btns button{ height:34px; }
+    .p-ws .ws-links{ position:relative; margin-top:0; padding-top:0; border-top:0; }
+    .p-ws .ws-links::before{ content:""; position:absolute; left:0; right:0; top:-6.5px; height:1px; background:var(--line); }
+    .p-ws .ws-links a{ height:34px; }
+  }
+  /* 바로가기 8개: 왼쪽에 한자 동그라미, 오른쪽에 이름 (글자 13.5px·동그라미 32px), 칸 너비는 이름 길이에 맞춰 한 줄을 채움 */
+  @media (min-width:1181px){
+    .feat-quick a.qk{ justify-content:flex-start; height:44px; }
+    .feat-quick a.qk .t{ white-space:nowrap; }
+  }
   @media (prefers-reduced-motion:reduce){ *{ transition:none !important; animation:none !important; } html{ scroll-behavior:auto; } }
 </style>
 </head>
@@ -956,17 +1076,15 @@
         <button type="button" class="nav-tog" id="nav-tog" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>업무 메뉴</button>
         <nav class="nav" id="nav" aria-label="업무 도구"></nav>
       </div>
-      <nav class="quick" id="quick" aria-label="바로가기"></nav>
     </div>
 
-    <!-- 특집 -->
-    <nav class="feat" aria-label="특집"><span class="feat-tag"><i></i><span class="en"></span><b>특집</b></span><div class="feat-list" id="feat-list"></div></nav>
+    <!-- 바로가기 8개 (노란바 안) -->
+    <div class="feat feat-quick"><nav class="quick" id="quick" aria-label="바로가기"></nav></div>
 
     <!-- ② 웹검색 / 시계 / 날씨, 아래 뉴스 -->
     <div class="info">
       <section class="panel p-ws" aria-label="웹 검색">
-        <span class="eyebrow">Web Search</span>
-        <label class="ws" style="margin-top:10px">
+        <label class="ws">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
           <input id="ws-q" type="search" placeholder="검색어 입력 후 선택" enterkeyhint="search" aria-label="웹 검색어">
         </label>
@@ -975,6 +1093,12 @@
           <button type="button" data-eng="1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5"/></svg>네이버</button>
           <button type="button" data-eng="2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 2.5c-3.9 0-7 3-7 6.9 0 5 7 12.1 7 12.1s7-7.1 7-12.1c0-3.9-3.1-6.9-7-6.9z"/><circle cx="12" cy="9.4" r="2.6"/></svg>지도</button>
           <button type="button" data-eng="3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16M8 20h8M5 7h14"/><path d="M5 7l-2.5 6a3 3 0 0 0 5 0zM19 7l-2.5 6a3 3 0 0 0 5 0z"/></svg>법령</button>
+        </div>
+        <div class="ws-links" aria-label="자주 쓰는 누리집">
+          <a href="https://www.jge.go.kr/jgemain/main.do" target="_blank" rel="noopener" title="전남광주통합특별시교육청 누리집"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3.5" width="14" height="17" rx="2"/><path d="M9 8h2M13 8h2M9 12h2M13 12h2M10 20.5v-4h4v4"/></svg><span>교육청</span></a>
+          <a href="https://gen.eduptl.kr/bpm_lgn_lg00_001.do?noEpSession" target="_blank" rel="noopener" title="업무포털(광주)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4.5" width="17" height="12" rx="2"/><path d="M8.5 20h7M12 16.5V20"/></svg><span>업무포털</span></a>
+          <a href="https://mail.korea.kr/" target="_blank" rel="noopener" title="공직자 통합메일"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5.5" width="17" height="13" rx="2"/><path d="M4 7l8 6 8-6"/></svg><span>공직메일</span></a>
+          <a href="https://www.jge.go.kr/jgemain/na/ntt/selectNttList.do?mi=3017&amp;bbsId=1106" target="_blank" rel="noopener" title="교육감에게 바란다"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.8"/><path d="M4.5 20.5c.8-4 3.8-6.2 7.5-6.2s6.7 2.2 7.5 6.2"/></svg><span>교육감</span></a>
         </div>
       </section>
 
@@ -1035,10 +1159,16 @@
           <span class="news-ctrl"><button type="button" id="moe-prev" aria-label="이전 보도자료">‹</button><button type="button" id="moe-next" aria-label="다음 보도자료">›</button></span>
         </div>
         <div class="news-line" id="jg-line" aria-live="polite">
-          <span class="news-badge jg" id="jg-badge">교육청</span><span class="news-src">전남광주교육 통</span>
+          <span class="news-badge jg" id="jg-badge">본청</span><span class="news-src">전남광주교육 통</span>
           <a class="news-title" id="jg-title" href="https://www.jngjedu.kr/" target="_blank" rel="noopener">교육청 소식을 불러오는 중입니다…</a>
           <span class="news-time" id="jg-time"></span>
           <span class="news-ctrl"><button type="button" id="jg-prev" aria-label="이전 교육청 소식">‹</button><button type="button" id="jg-next" aria-label="다음 교육청 소식">›</button></span>
+        </div>
+        <div class="news-line" id="jg2-line" aria-live="polite">
+          <span class="news-badge jg jg2" id="jg2-badge">기관</span><span class="news-src">전남광주교육 통</span>
+          <a class="news-title" id="jg2-title" href="https://www.jngjedu.kr/" target="_blank" rel="noopener">기관·학교 소식을 불러오는 중입니다…</a>
+          <span class="news-time" id="jg2-time"></span>
+          <span class="news-ctrl"><button type="button" id="jg2-prev" aria-label="이전 기관·학교 소식">‹</button><button type="button" id="jg2-next" aria-label="다음 기관·학교 소식">›</button></span>
         </div>
       </section>
       <section class="panel p-find" aria-label="D-day와 메뉴 통합검색">
@@ -1066,7 +1196,7 @@
         <div class="hub-grid" id="hub-links"></div>
       </div>
     </section>
-    <footer class="site-foot"><span class="foot-warn"> [UBUNTU·V3] [byST]· </span>이 페이지가 외부로 유출되지 않도록 해주세요. · ☎ <a href="tel:0623804670">062)380-4670</a></footer>
+    <footer class="site-foot"><span class="foot-warn"> [UBUNTU·V3] [byST]· </span>이 페이지가 외부로 유출되지 않도록 해주세요. · ☎ <a href="tel:0623804670">062)380-4670</a> · <a href="https://www.mois.go.kr/frt/sub/popup/p_taegugki_banner/screen.do" target="_blank" rel="noopener">국가상징</a> · <a href="https://sevendog7.github.io/protocol/index.html" target="_blank" rel="noopener">의전매뉴얼</a></footer>
   </main>
   <nav class="tabbar" id="tabbar" aria-label="빠른 이동">
     <button type="button" class="on" data-tb="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5L12 4l8 6.5V19a1.5 1.5 0 0 1-1.5 1.5H5.5A1.5 1.5 0 0 1 4 19z"/><path d="M9.5 20.5v-5h5v5"/></svg><span>홈</span></button>
@@ -1106,27 +1236,22 @@
    ===================================================================== */
 var QUICK = [
   ['직원&분장검색','https://sevendog7.github.io/edu/jikweon.html','索'],
+  ['행정용어','https://claude.ai/artifact/AW995NT1LMK6b6dU9oYRcD','辭'],
   ['식단표','https://sevendog7.github.io/edu/sik.html','食'],
-  ['사고보고체계','https://sevendog7.github.io/edu/aj.html','災'],
-  ['2027주요업무','https://sevendog7.github.io/edu/2027.html','27'],
+  ['사고보고','https://sevendog7.github.io/edu/aj.html','災'],
+  ['27주요업무','https://sevendog7.github.io/edu/2027.html','27'],
   ['공약사업','https://sevendog7.github.io/edu/ggs.html','約'],
-  ['2026교육통계','https://sevendog7.github.io/edu/tong.html','統'],
-  ['의전매뉴얼','https://sevendog7.github.io/protocol/index.html','典'],
-  ['국가상징','https://www.mois.go.kr/frt/sub/popup/p_taegugki_banner/screen.do','國']
+  ['교육통계','https://sevendog7.github.io/edu/tong.html','統'],
+  ['27의회일정','https://sevendog7.github.io/edu/27coun.html','議']
 ];
 /* 특집: 상단 바로가기 8개 바로 아래 한 줄로 표시 */
 var FEATURE = [
     ['행감-정례회 일정','https://sevendog7.github.io/edu/gamsa.html'],
-    ['비서실행감','https://sevendog7.github.io/edu/biseo.html'],
-    ['광주예상질의','https://sevendog7.github.io/edu/hgj.html'],
-    ['전남예상질의','https://sevendog7.github.io/edu/hjn.html'],
-    ['비서실본예산','https://sevendog7.github.io/edu/11.html'],
     ['26 1회추경','https://sevendog7.github.io/edu/26-1chu.html'],
     ['27 본예산','https://sevendog7.github.io/edu/27bon.html'],   
     ['광주정책질의','https://sevendog7.github.io/edu/QA.html']
 ];
 var SECTIONS = [
-  { id:'feature', nav:'특집', title:'특집', cap:'행감·정례회·예산', icon:'star', items:FEATURE },
   { id:'chatbot', nav:'챗봇', title:'챗봇', cap:'업무별 챗봇', icon:'chat', items:[
     ['복무 챗봇','https://notebook.google.com/notebook/ad1f4045-0d32-4bed-9d77-e1f2a45659b0/preview'],
     ['업무추진비 챗봇','https://notebook.google.com/notebook/168efab2-d9a6-449d-8060-db14aef62f72/preview'],
@@ -1135,11 +1260,13 @@ var SECTIONS = [
   ]},
   { id:'search', nav:'검색', title:'검색', cap:'직원·법규·학교·예산 검색자료', icon:'search', items:[
     ['직원&분장검색','https://sevendog7.github.io/edu/jikweon.html'],
+    ['행정용어사전','https://claude.ai/artifact/AW995NT1LMK6b6dU9oYRcD'],
     ['자치법규','https://sevendog7.github.io/edu/law.html'],
     ['학교검색','https://sevendog7.github.io/edu/JG-sc.html'],
     ['어린이집검색(광주)','https://sevendog7.github.io/edu/jgai.html'],
     ['관사폐교현황','https://sevendog7.github.io/edu/gwansa.html'],
     ['예산편성지침','https://sevendog7.github.io/edu/budget.html'],
+    ['학교회계 예산편성 지침','https://sevendog7.github.io/edu/27hakkyo.html'],
     ['업무추진비','https://sevendog7.github.io/edu/upmu.html']    
   ]},
   { id:'policy', nav:'정책자료', title:'정책자료', cap:'주요업무·공약·정책', icon:'doc', items:[
@@ -1208,7 +1335,8 @@ var SECTIONS = [
     ['돌림판','https://sevendog7.github.io/edu/wheel/index.html'],    
     ['가챠 랜덤뽑기','https://sevendog7.github.io/edu/gumball/index.html'],
     ['로또 645','https://sevendog7.github.io/edu/lotto/index.html'],        
-  ]}
+  ]},
+  { id:'feature', nav:'참고자료', title:'참고자료', cap:'행감·정례회·예산', icon:'star', items:FEATURE }
 ];
 /* 윈도 기본 프로그램 바로가기: 업무 도구 오른쪽 칸 (윈도 PC 전용, 별도 설치 불필요) */
 var LAUNCH = [
@@ -1241,6 +1369,23 @@ var JG_FEEDS = [
   ['기관','https://www.jngjedu.kr/rss/S1N2.xml'],
   ['학교','https://www.jngjedu.kr/rss/S1N3.xml']
 ];
+/* 예비 경로: Apps Script가 응답하지 않을 때 공개 중계 서버로 대신 읽음(차례로 시도) */
+var PROXIES = [
+  function(u){ return 'https://api.allorigins.win/raw?url='+encodeURIComponent(u); },
+  function(u){ return 'https://corsproxy.io/?url='+encodeURIComponent(u); },
+  function(u){ return 'https://api.codetabs.com/v1/proxy?quest='+encodeURIComponent(u); }
+];
+function viaProxy(u){
+  var i=0;
+  function next(){
+    if(i>=PROXIES.length) return Promise.reject('proxy');
+    var p=PROXIES[i++](u);
+    return fetch(p,{cache:'no-store'}).then(function(r){ if(!r.ok) throw r.status; return r.text(); })
+      .then(function(t){ if(!t || t.length<200) throw 'empty'; return t; })
+      .catch(next);
+  }
+  return next();
+}
 /* edu 폴더 검색 설정 */
 var EDU = {
   base:'https://sevendog7.github.io/edu/',
@@ -1295,10 +1440,6 @@ var ICON_OF = {feature:'star', chatbot:'chat', search:'search', policy:'doc', au
   $('hub-launch').innerHTML = LAUNCH.map(function(l){ return tile(l[0], l[1], l[2], '윈도 프로그램', false); }).join('');
   $('hub-links').innerHTML = KEYLINKS.map(function(k){ return tile(k[0], k[1], k[2], k[3], true); }).join('');
 
-  /* ①-2 특집 */
-  $('feat-list').innerHTML = FEATURE.map(function(f,i){
-    return '<a href="'+esc(f[1])+'"'+EXT+'><i>'+pad(i+1)+'</i><span>'+esc(f[0])+'</span></a>';
-  }).join('');
 
   /* ④ 업무 도구: 상단 드롭다운 + 아래 탭 */
   var CHEV_D = '<svg class="chev" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3.5l3 3 3-3"/></svg>';
@@ -1362,7 +1503,8 @@ var ICON_OF = {feature:'star', chatbot:'chat', search:'search', policy:'doc', au
      ================================================================= */
   var MENU = [];
   QUICK.forEach(function(q){ MENU.push({t:q[0], u:q[1], g:'바로가기'}); });
-  FEATURE.forEach(function(f){ MENU.push({t:f[0], u:f[1], g:'특집'}); });
+  MENU.push({t:'의전매뉴얼', u:'https://sevendog7.github.io/protocol/index.html', g:'바로가기'});   // 맨 아래 줄 링크도 통합검색에 포함
+  FEATURE.forEach(function(f){ MENU.push({t:f[0], u:f[1], g:'참고자료'}); });
   SECTIONS.forEach(function(s){ s.items.forEach(function(it){ MENU.push({t:it[0], u:it[1], g:s.title}); }); });
   (function(){ var seen={}; MENU=MENU.filter(function(m){ if(seen[m.u]) return false; seen[m.u]=1; return true; }); })();
   var TITLE_OF = {};   // 파일명 → 이 페이지의 메뉴 이름
@@ -1782,9 +1924,29 @@ var ICON_OF = {feature:'star', chatbot:'chat', search:'search', policy:'doc', au
   }
   function start(){ clearInterval(timer); timer=setInterval(function(){ if(!paused) show(idx+1); }, 6000); }
   function fail(msg){ if(items.length) return; a.textContent=msg; a.href=MOE_BOARD; a.classList.add('news-empty'); }
+  /* 교육부 게시판 원문에서 글 번호·제목·날짜 뽑기(Apps Script와 같은 방식) */
+  function clean(x){ var t=document.createElement('textarea'); t.innerHTML=String(x).replace(/<[^>]+>/g,' '); return t.value.replace(/\s+/g,' ').trim(); }
+  function p2(n){ n=String(n); return n.length<2?'0'+n:n; }
+  function moeParse(html){
+    var VIEW='https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=294&lev=0&m=020402&s=moe&boardSeq=';
+    var seen={}, out=[], re=/<a\b([^>]*)>([\s\S]*?)<\/a>/gi, m;
+    while((m=re.exec(html))){
+      var at=m[1].replace(/&#39;|&quot;/g,"'"), seq=null, g=at.match(/goView\s*\(([^)]*)\)/i);
+      if(g){ var n=g[1].match(/\d+/g)||[]; if(n.length>=2) seq=n[1]; }
+      else { var h=at.match(/boardSeq=(\d+)/i); if(h && /viewRenew/i.test(at)) seq=h[1]; }
+      if(!seq || seen[seq]) continue;
+      var title=clean(m[2]); if(!title || title.length<4) title=clean((at.match(/title\s*=\s*'([^']+)'/i)||[])[1]||'');
+      title=title.replace(/\s*(새글|새 글|new|첨부파일|새창)\s*$/i,'').trim(); if(!title || title.length<4) continue;
+      var d=html.slice(re.lastIndex, re.lastIndex+1200).match(/(20\d{2})[.\-\/](\d{1,2})[.\-\/](\d{1,2})/);
+      seen[seq]=1; out.push({seq:+seq, title:title, date:d?d[1]+'-'+p2(d[2])+'-'+p2(d[3]):'', link:VIEW+seq});
+    }
+    out.sort(function(x,y){ return y.seq-x.seq; }); return out.slice(0,30);
+  }
   function load(){
-    if(!MOE_FEED){ fail('교육부 보도자료 바로가기 (자동 표시는 Apps Script 주소 등록 필요)'); return; }
-    fetch(MOE_FEED+(MOE_FEED.indexOf('?')<0?'?':'&')+'_='+Date.now()).then(function(r){ if(!r.ok) throw 0; return r.json(); }).then(function(d){
+    fetch(MOE_FEED+(MOE_FEED.indexOf('?')<0?'?':'&')+'_='+Date.now()).then(function(r){ if(!r.ok) throw 0; return r.json(); })
+    .then(function(d){ if(!(d&&d.items&&d.items.length)) throw 0; return d; })
+    .catch(function(){ return viaProxy(MOE_BOARD).then(function(html){ return {items:moeParse(html)}; }); })
+    .then(function(d){
       var list=(d&&d.items||[]).map(function(x){ var p=String(x.date||'').split(/[.\-]/); return {title:x.title, link:x.link, date:x.date, t:p.length===3?new Date(+p[0],+p[1]-1,+p[2]).getTime():0}; }).filter(function(x){ return x.title&&x.link; });
       if(!list.length) throw 0;
       var cur=items[idx]&&items[idx].link; items=list.slice(0,30);
@@ -1799,7 +1961,7 @@ var ICON_OF = {feature:'star', chatbot:'chat', search:'search', policy:'doc', au
   load(); setInterval(load, 5*60*1000);   // 5분마다 새로 읽음
 })();
 
-/* ===== 뉴스 4줄째: 교육청 소식 (본청·기관·학교 RSS를 번갈아, 각 분류는 최신순) ===== */
+/* ===== 뉴스 4·5줄째: 교육청 소식 (4줄째 본청, 5줄째 기관·학교를 번갈아, 각 분류는 최신순) ===== */
 (function(){
   function $(id){ return document.getElementById(id); }
   function p2(n){ return (n<10?'0':'')+n; }
@@ -1817,6 +1979,34 @@ var ICON_OF = {feature:'star', chatbot:'chat', search:'search', policy:'doc', au
   function direct(){
     return Promise.all(JG_FEEDS.map(function(f){ return fetch(f[1],{cache:'no-store'}).then(function(r){ if(!r.ok) throw 0; return r.text(); }).then(function(x){ return parse(x, f[0]); }); }));
   }
+  function proxied(){
+    return Promise.all(JG_FEEDS.map(function(f){ return viaProxy(f[1]).then(function(x){ return parse(x, f[0]); }, function(){ return []; }); }))
+      .then(function(g){ if(!g.some(function(x){ return x.length; })) throw 0; return g; });
+  }
+  /* RSS가 비었을 때: 전남광주교육 통 기사 목록 화면을 읽어 제목·날짜를 뽑음(직접 → 예비 경로) */
+  function listPage(code, cat){
+    var u='https://www.jngjedu.kr/news/articleList.html?sc_section_code='+code+'&view_type=sm';
+    function txt(r){ if(!r.ok) throw 0; return r.text(); }
+    return fetch(u,{cache:'no-store'}).then(txt).catch(function(){ return viaProxy(u); }).then(function(html){
+      var seen={}, out=[], re=/<a\b[^>]*href=["']([^"']*articleView\.html\?idxno=(\d+)[^"']*)["'][^>]*>([\s\S]*?)<\/a>/gi, m;
+      while((m=re.exec(html))){
+        var id=m[2], t=m[3].replace(/<[^>]+>/g,' '); var ta=document.createElement('textarea'); ta.innerHTML=t; t=ta.value.replace(/\s+/g,' ').trim();
+        if(seen[id] || t.length<6) continue; seen[id]=1;
+        var d=html.slice(re.lastIndex, re.lastIndex+1500).match(/(20\d{2})[.\-](\d{1,2})[.\-](\d{1,2})(?:\s+(\d{1,2}):(\d{2}))?/);
+        var time=d?new Date(+d[1],+d[2]-1,+d[3],+(d[4]||0),+(d[5]||0)).getTime():0;
+        out.push({cat:cat, title:t, link:'https://www.jngjedu.kr/news/articleView.html?idxno='+id, t:time, id:+id});
+      }
+      out.sort(function(a,b){ return (b.t-a.t)||(b.id-a.id); });
+      return out;
+    });
+  }
+  function fillEmpty(groups){
+    var codes=['S1N1','S1N2','S1N3'];
+    return Promise.all(JG_FEEDS.map(function(f,i){
+      var g=groups[i]||[];
+      return g.length ? g : listPage(codes[i], f[0]).catch(function(){ return []; });
+    }));
+  }
   function relay(){
     if(!MOE_FEED) return Promise.reject(0);
     return fetch(MOE_FEED+(MOE_FEED.indexOf('?')<0?'?':'&')+'src=jngj&_='+Date.now()).then(function(r){ if(!r.ok) throw 0; return r.json(); }).then(function(d){
@@ -1830,26 +2020,37 @@ var ICON_OF = {feature:'star', chatbot:'chat', search:'search', policy:'doc', au
     for(var i=0;i<max;i++) groups.forEach(function(g){ if(g[i]) out.push(g[i]); });
     return out;
   }
-  var items=[], idx=0, timer=null, paused=false, a=$('jg-title'), bd=$('jg-badge'), tm=$('jg-time'), box=$('jg-line');
-  function show(i){
-    if(!items.length) return;
-    idx=(i+items.length)%items.length; var it=items[idx];
-    a.classList.add('fade');
-    setTimeout(function(){ bd.textContent=it.cat; a.classList.remove('news-empty'); a.textContent=it.title; a.href=it.link; a.title='['+it.cat+'] '+it.title; tm.textContent=when(it.t); a.classList.remove('fade'); }, 250);
+  /* 한 줄 표시기: 본청 줄, 기관·학교 줄 각각 사용 */
+  function line(id){
+    var items=[], idx=0, timer=null, paused=false, a=$(id+'-title'), bd=$(id+'-badge'), tm=$(id+'-time'), box=$(id+'-line');
+    function show(i){
+      if(!items.length) return;
+      idx=(i+items.length)%items.length; var it=items[idx];
+      a.classList.add('fade');
+      setTimeout(function(){ bd.textContent=it.cat; a.classList.remove('news-empty'); a.textContent=it.title; a.href=it.link; a.title='['+it.cat+'] '+it.title; tm.textContent=when(it.t); a.classList.remove('fade'); }, 250);
+    }
+    function start(){ clearInterval(timer); timer=setInterval(function(){ if(!paused) show(idx+1); }, 6000); }
+    box.addEventListener('mouseenter', function(){ paused=true; });
+    box.addEventListener('mouseleave', function(){ paused=false; });
+    $(id+'-prev').addEventListener('click', function(){ show(idx-1); start(); });
+    $(id+'-next').addEventListener('click', function(){ show(idx+1); start(); });
+    return {
+      set:function(list){
+        if(!list.length){ this.fail(); return; }
+        var cur=items[idx]&&items[idx].link; items=list;
+        var k=0; for(var i=0;i<items.length;i++){ if(items[i].link===cur){ k=i; break; } }
+        if(!cur){ show(0); start(); } else { idx=k; }
+      },
+      fail:function(){ if(items.length) return; a.textContent='교육청 소식을 불러오지 못했습니다 · 전남광주교육 통 바로가기'; a.href='https://www.jngjedu.kr/'; a.classList.add('news-empty'); }
+    };
   }
-  function start(){ clearInterval(timer); timer=setInterval(function(){ if(!paused) show(idx+1); }, 6000); }
+  var L1=line('jg'), L2=line('jg2');   // L1: 본청만, L2: 기관·학교 번갈아
   function load(){
-    direct().catch(relay).then(function(groups){
-      var list=interleave(groups); if(!list.length) throw 0;
-      var cur=items[idx]&&items[idx].link; items=list;
-      var k=0; for(var i=0;i<items.length;i++){ if(items[i].link===cur){ k=i; break; } }
-      if(!cur){ show(0); start(); } else { idx=k; }
-    }).catch(function(){ if(items.length) return; a.textContent='교육청 소식을 불러오지 못했습니다 · 전남광주교육 통 바로가기'; a.href='https://www.jngjedu.kr/'; a.classList.add('news-empty'); });
+    direct().catch(relay).then(function(g){ if(!g.some(function(x){ return x.length; })) throw 0; return g; }).catch(proxied).catch(function(){ return [[],[],[]]; }).then(fillEmpty).then(function(groups){
+      L1.set(interleave([groups[0]||[]]));
+      L2.set(interleave([groups[1]||[], groups[2]||[]]));
+    }).catch(function(){ L1.fail(); L2.fail(); });
   }
-  box.addEventListener('mouseenter', function(){ paused=true; });
-  box.addEventListener('mouseleave', function(){ paused=false; });
-  $('jg-prev').addEventListener('click', function(){ show(idx-1); start(); });
-  $('jg-next').addEventListener('click', function(){ show(idx+1); start(); });
   load(); setInterval(load, 5*60*1000);
 })();
 
