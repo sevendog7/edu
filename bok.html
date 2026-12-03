@@ -1,588 +1,726 @@
-
 <!DOCTYPE html>
 <html lang="ko">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#070A12">
+    <meta name="color-scheme" content="dark">
     <title>지방공무원 통합 복무 가이드</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
-    <script src="https://unpkg.com/lucide@latest"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700&family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Exo:wght@500;600;700;800&family=Roboto+Mono:wght@400;500;600&display=swap" rel="stylesheet">
     <style>
-        /* ============================================================
-           CLINICAL DASHBOARD UI — Warm Gray · Charcoal · Lime
-           Bg #E4E2DC · Card #F5F4F0 · Band #5B5A56 · Accent #E3EC3A
-        ============================================================ */
+        /* ==================================================================
+           DUTY//OS — HUD · Sci-Fi FUI 스타일 (ui-ux-pro-max 디자인 시스템)
+           Bg #070A12 · Panel glass · Accent Cyan #22D3EE / Launch Blue #3B82F6
+           Exo(라틴·숫자) + Roboto Mono(코드 라벨) + Pretendard(한글 본문)
+        ================================================================== */
         :root {
-            /* surfaces */
-            --bg:          #E4E2DC;
-            --bg-card:     #ECEBE6;
-            --bg-light:    #F6F5F1;
-            --bg-select:   #EAE9E4;
-            --white:       #FFFFFF;
-            --band:        #5B5A56;
-            --band-dark:   #45443F;
-            --line:        #D3D1CA;
-
-            /* accent */
-            --lime:        #E3EC3A;
-            --lime-soft:   #F2F5C9;
-            --lime-ink:    #5B6112;
-            --accent:      #3A3935;   /* 잉크 차콜 — 선택/강조 */
-            --accent-soft: #EAE9E4;
-            --accent-dark: #2A2926;
-            --accent-mid:  #8B8984;
-
-            /* text */
-            --text-primary:   #1F1E1C;
-            --text-secondary: #55534E;
-            --text-muted:     #8F8D87;
-
-            /* semantic */
-            --danger:       #B8442F;
-            --danger-soft:  #F3E0D9;
-            --success:      #4C7650;
-            --success-soft: #E5ECDC;
-            --warning:      #A86A1C;
-            --warning-soft: #F3E8D3;
-
-            /* (호환용) 평면형 그림자 */
-            --shadow-dark:  rgba(0,0,0,0.06);
-            --shadow-light: rgba(255,255,255,0.8);
-            --nm-out:    0 1px 2px rgba(30,30,28,0.04), 0 8px 24px rgba(30,30,28,0.04);
-            --nm-out-sm: 0 1px 2px rgba(30,30,28,0.05);
-            --nm-in:     inset 0 0 0 1px rgba(30,30,28,0.06);
-            --nm-in-sm:  inset 0 0 0 1px rgba(30,30,28,0.05);
-
-            --radius:      20px;
-            --radius-sm:   14px;
-            --radius-lg:   28px;
-            --radius-pill: 999px;
+            --bg: #070A12;
+            --bg-2: #0B1120;
+            --panel: rgba(13, 20, 36, 0.72);
+            --panel-2: rgba(20, 30, 52, 0.66);
+            --glass: rgba(148, 163, 184, 0.06);
+            --line: rgba(148, 163, 184, 0.16);
+            --line-2: rgba(148, 163, 184, 0.30);
+            --text: #E8EEF8;
+            --text-2: #B9C4D6;
+            --muted: #8E9BB2;
+            --cyan: #22D3EE;
+            --cyan-2: #67E8F9;
+            --cyan-soft: rgba(34, 211, 238, 0.12);
+            --blue: #3B82F6;
+            --blue-soft: rgba(59, 130, 246, 0.14);
+            --red: #F87171;
+            --red-soft: rgba(248, 113, 113, 0.10);
+            --green: #4ADE80;
+            --green-soft: rgba(74, 222, 128, 0.09);
+            --amber: #FBBF24;
+            --amber-soft: rgba(251, 191, 36, 0.10);
+            --violet: #C4B5FD;
+            --radius: 16px;
+            --radius-sm: 10px;
+            --topbar-h: 68px;
+            --dock-h: 66px;
+            --rail-w: 288px;
+            --ease: cubic-bezier(.2, .8, .2, 1);
+            --spring: cubic-bezier(.34, 1.4, .64, 1);
+            --font-ko: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+            --font-display: 'Exo', 'Pretendard Variable', Pretendard, sans-serif;
+            --font-mono: 'Roboto Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+            /* HUD 모서리 브래킷 */
+            --corner: linear-gradient(var(--cyan), var(--cyan)) top left / 14px 1.5px no-repeat,
+                      linear-gradient(var(--cyan), var(--cyan)) top left / 1.5px 14px no-repeat,
+                      linear-gradient(var(--cyan), var(--cyan)) bottom right / 14px 1.5px no-repeat,
+                      linear-gradient(var(--cyan), var(--cyan)) bottom right / 1.5px 14px no-repeat;
         }
 
-        * { box-sizing: border-box; }
+        *, *::before, *::after { box-sizing: border-box; }
+        html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; background: var(--bg); color-scheme: dark; }
         body {
-            font-family: 'Manrope', 'Noto Sans KR', sans-serif;
-            background: var(--bg);
-            color: var(--text-primary);
-            min-height: 100vh;
-            letter-spacing: -0.01em;
+            margin: 0; min-height: 100vh;
+            font-family: var(--font-ko); font-size: 16px; line-height: 1.7;
+            color: var(--text); word-break: keep-all; overflow-wrap: break-word;
             -webkit-font-smoothing: antialiased;
+            background:
+                radial-gradient(1100px 600px at 10% -10%, rgba(59,130,246,.20), transparent 60%),
+                radial-gradient(900px 500px at 100% 0%, rgba(34,211,238,.12), transparent 60%),
+                radial-gradient(800px 600px at 60% 110%, rgba(59,130,246,.10), transparent 60%),
+                var(--bg);
+            background-attachment: fixed;
         }
-        ::selection { background: var(--lime); color: var(--text-primary); }
-        ::-webkit-scrollbar { width: 6px; height: 6px; }
-        ::-webkit-scrollbar-track { background: var(--bg); }
-        ::-webkit-scrollbar-thumb { background: #B9B7B0; border-radius: 99px; }
+        ::selection { background: rgba(34,211,238,.35); color: #fff; }
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: rgba(148,163,184,.25); border-radius: 99px; }
 
-        /* ============================================================
-           HEADER — 차콜 밴드 + 곡선 하단
-        ============================================================ */
-        body > header {
-            background: var(--band) !important;
-            box-shadow: none !important;
-            border: none !important;
-        }
-        body > header::after {
-            content: '';
-            display: block;
-            height: 30px;
-            background: var(--bg);
-            border-radius: 30px 30px 0 0;
-        }
-        body > header > div > div.sticky {
-            background: var(--band) !important;
-            border: none !important;
-            box-shadow: none !important;
-        }
-        body > header h1, body > header h1[class] {
-            color: #F4F3EF !important;
-            font-weight: 400 !important;
-            font-size: 26px !important;
-            letter-spacing: -0.02em;
-        }
-        body > header p, body > header p[class] { color: #B7B5AE !important; }
-
-        .brand-icon {
-            width: 46px; height: 46px;
-            border-radius: 50%;
-            background: var(--lime);
-            color: var(--text-primary);
-            display: flex; align-items: center; justify-content: center;
-            font-size: 17px; flex-shrink: 0;
+        /* 배경 그리드 */
+        .bg-grid {
+            position: fixed; inset: 0; z-index: -1; pointer-events: none;
+            background-image:
+                linear-gradient(rgba(148,163,184,.06) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(148,163,184,.06) 1px, transparent 1px);
+            background-size: 44px 44px;
+            -webkit-mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 30%, transparent 100%);
+                    mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 30%, transparent 100%);
         }
 
-        /* 법령 링크 — 반투명 칩 */
-        .law-link {
-            display: inline-flex; align-items: center; gap: 6px;
-            background: rgba(255,255,255,0.10) !important;
-            border: 1px solid rgba(255,255,255,0.16) !important;
-            border-radius: var(--radius-pill) !important;
-            color: #E7E6E1 !important;
-            padding: 5px 12px !important;
-            font-size: 12px !important; font-weight: 500;
-            transition: background .2s, color .2s;
-        }
-        .law-link i { color: #B7B5AE !important; }
-        .law-link:hover { background: var(--lime) !important; color: var(--text-primary) !important; border-color: var(--lime) !important; opacity: 1; }
-        .law-link:hover i { color: var(--text-primary) !important; }
+        :focus-visible { outline: 2px solid var(--cyan); outline-offset: 3px; border-radius: 8px; box-shadow: 0 0 0 6px rgba(34,211,238,.18); }
+        .skip-link { position: absolute; left: 12px; top: -80px; z-index: 200; background: var(--cyan); color: #04121A; padding: 10px 16px; border-radius: 10px; font-weight: 700; text-decoration: none; }
+        .skip-link:focus { top: 12px; }
+        .mono { font-family: var(--font-mono); letter-spacing: .06em; }
+        .hidden { display: none !important; }
+        .sr-only { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
 
-        /* 바로가기 — 흰 알약 버튼 */
-        .action-link, button.hidden.md\:inline-flex {
-            display: inline-flex; align-items: center; gap: 8px;
-            background: var(--white) !important;
-            border: none !important;
-            border-radius: var(--radius-pill) !important;
-            color: var(--text-primary) !important;
-            padding: 8px 16px 8px 8px !important;
-            font-size: 13px !important; font-weight: 500;
-            transition: background .2s;
-            cursor: pointer;
-        }
-        .action-link i, button.hidden.md\:inline-flex i {
-            width: 26px; height: 26px; border-radius: 50%;
-            background: var(--bg-select);
-            display: inline-flex; align-items: center; justify-content: center;
-            font-size: 11px; color: var(--text-secondary) !important;
-        }
-        .action-link strong { color: inherit !important; font-weight: 700; }
-        .action-link:hover, button.hidden.md\:inline-flex:hover { background: var(--lime) !important; opacity: 1; }
-        .action-link:hover i, button.hidden.md\:inline-flex:hover i { background: rgba(255,255,255,.6); }
+        /* ==================================================================
+           APP SHELL
+        ================================================================== */
+        .app { display: grid; grid-template-columns: 1fr; min-height: 100vh; }
+        @media (min-width: 1024px) { .app { grid-template-columns: var(--rail-w) minmax(0, 1fr); } }
 
-        /* 메인 탭 — 밴드 위 알약 */
-        .main-tab-bar {
-            display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px;
-            margin-top: 18px;
+        /* ---------- 사이드 레일 (데스크톱) ---------- */
+        .rail { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); }
+        @media (min-width: 1024px) {
+            .rail {
+                width: auto; height: 100vh; clip: auto;
+                display: flex; flex-direction: column; gap: 22px;
+                position: sticky; top: 0; height: 100vh; overflow-y: auto;
+                padding: 24px 18px 20px;
+                background: linear-gradient(180deg, rgba(11,17,32,.92), rgba(7,10,18,.92));
+                border-right: 1px solid var(--line);
+                backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+            }
         }
+        .brand { display: flex; align-items: center; gap: 12px; }
+        .brand-mark {
+            width: 44px; height: 44px; flex-shrink: 0; position: relative;
+            display: grid; place-items: center; color: #04121A; font-size: 17px;
+            background: linear-gradient(135deg, var(--cyan), var(--blue));
+            clip-path: polygon(25% 4%, 75% 4%, 100% 50%, 75% 96%, 25% 96%, 0 50%);
+            box-shadow: 0 0 24px rgba(34,211,238,.45);
+        }
+        .brand h1 { margin: 0; font-size: 18px; font-weight: 800; line-height: 1.3; letter-spacing: -0.02em; color: #fff; }
+        .brand p { margin: 2px 0 0; font-size: 12.5px; color: var(--muted); line-height: 1.5; }
+        .sys-line { display: flex; align-items: center; gap: 8px; font-size: 11px; color: var(--muted); padding: 10px 12px; border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--glass); }
+        .sys-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--green); box-shadow: 0 0 10px var(--green); animation: pulse 2.4s ease-in-out infinite; flex-shrink: 0; }
+        @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }
+        .rail-label { font-family: var(--font-mono); font-size: 11px; letter-spacing: .14em; color: var(--muted); margin: 0 0 8px 4px; display: flex; align-items: center; gap: 8px; }
+        .rail-label::after { content: ''; flex: 1; height: 1px; background: linear-gradient(90deg, var(--line-2), transparent); }
+
+        /* ---------- 메인 내비게이션 (레일 / 모바일 도크 공용) ---------- */
+        .nav-list { display: grid; gap: 6px; }
         .main-tab-btn {
-            border: none !important;
-            border-radius: var(--radius-pill) !important;
-            background: rgba(255,255,255,0.12);
-            color: #E7E6E1 !important;
-            font-weight: 500; font-size: 14px;
-            padding: 8px 10px 8px 8px;
-            cursor: pointer;
-            display: flex; align-items: center; justify-content: center; gap: 10px;
-            transition: background .2s, color .2s;
+            position: relative; display: grid; grid-template-columns: 30px 22px 1fr; align-items: center; gap: 10px;
+            width: 100%; min-height: 54px; padding: 8px 14px; text-align: left;
+            border: 1px solid transparent; border-radius: 12px; background: transparent;
+            color: var(--text-2); font-family: var(--font-ko); font-size: 15.5px; font-weight: 600; cursor: pointer;
+            transition: background .2s var(--ease), border-color .2s var(--ease), color .2s var(--ease);
         }
-        .main-tab-btn i {
-            width: 30px; height: 30px; border-radius: 50%;
-            display: inline-flex; align-items: center; justify-content: center;
-            background: rgba(255,255,255,0.12); font-size: 12px;
+        .main-tab-btn .nav-code { font-family: var(--font-mono); font-size: 11px; color: var(--muted); letter-spacing: .08em; }
+        .main-tab-btn i { font-size: 16px; text-align: center; color: var(--muted); transition: color .2s var(--ease); }
+        .main-tab-btn .nav-label { display: flex; flex-direction: column; line-height: 1.25; }
+        .main-tab-btn .nav-label small { font-family: var(--font-mono); font-size: 10px; letter-spacing: .16em; color: var(--muted); font-weight: 500; margin-top: 2px; }
+        .main-tab-btn:hover { background: var(--glass); border-color: var(--line); color: var(--text); }
+        .main-tab-btn.main-tab-active {
+            background: linear-gradient(90deg, rgba(34,211,238,.16), rgba(59,130,246,.06));
+            border-color: rgba(34,211,238,.38); color: #fff;
+            box-shadow: inset 0 0 24px rgba(34,211,238,.08), 0 0 22px rgba(34,211,238,.10);
         }
-        .main-tab-btn:hover { background: rgba(255,255,255,0.2); }
-        .main-tab-btn.main-tab-active, .main-tab-active {
-            background: var(--white) !important;
-            color: var(--text-primary) !important;
-            font-weight: 600 !important;
+        .main-tab-btn.main-tab-active::before {
+            content: ''; position: absolute; left: -1px; top: 12px; bottom: 12px; width: 3px; border-radius: 3px;
+            background: var(--cyan); box-shadow: 0 0 12px var(--cyan);
         }
-        .main-tab-active i { background: var(--lime) !important; color: var(--text-primary) !important; }
+        .main-tab-btn.main-tab-active .nav-code, .main-tab-btn.main-tab-active i, .main-tab-btn.main-tab-active small { color: var(--cyan-2); }
 
-        /* ============================================================
-           MAIN — 상단 타임라인 라인 + 라임 점
-        ============================================================ */
-        main { position: relative; padding-top: 44px !important; }
-        main::before {
-            content: ''; position: absolute; left: 16px; right: 16px; top: 16px; height: 1px;
-            background: linear-gradient(90deg, rgba(184,68,47,0.0), rgba(184,68,47,0.55) 30%, #C9D12A 50%, rgba(76,118,80,0.55) 70%, rgba(76,118,80,0));
+        /* 모바일: 떠 있는 하단 도크 */
+        .dock { display: block; }
+        @media (min-width: 1024px) { .dock { display: none; } }
+        .dock {
+            position: fixed; left: 10px; right: 10px; bottom: calc(10px + env(safe-area-inset-bottom)); z-index: 80;
+            background: rgba(11,17,32,.86); border: 1px solid var(--line-2); border-radius: 20px;
+            backdrop-filter: blur(18px) saturate(140%); -webkit-backdrop-filter: blur(18px) saturate(140%);
+            box-shadow: 0 10px 40px rgba(0,0,0,.5), 0 0 0 1px rgba(34,211,238,.06);
+            padding: 6px;
         }
-        main::after {
-            content: ''; position: absolute; left: 50%; top: 7px; width: 18px; height: 18px; margin-left: -9px;
-            border-radius: 50%; background: var(--lime); box-shadow: 0 0 0 6px var(--bg);
+        .dock .nav-list { grid-template-columns: repeat(4, 1fr); gap: 4px; }
+        .dock .main-tab-btn {
+            grid-template-columns: 1fr; justify-items: center; text-align: center; gap: 3px;
+            min-height: var(--dock-h); padding: 6px 2px; font-size: 12px; border-radius: 14px;
+        }
+        .dock .main-tab-btn i { font-size: 19px; }
+        .dock .main-tab-btn .nav-code, .dock .main-tab-btn small { display: none; }
+        .dock .main-tab-btn.main-tab-active::before { left: 30%; right: 30%; top: -7px; bottom: auto; width: auto; height: 3px; }
+
+        /* ---------- 바로가기 링크 ---------- */
+        .links-group + .links-group { margin-top: 16px; }
+        .link-list { display: grid; gap: 4px; list-style: none; margin: 0; padding: 0; }
+        .q-link {
+            display: flex; align-items: center; gap: 10px; min-height: 42px; padding: 8px 12px;
+            border-radius: 10px; color: var(--text-2) !important; text-decoration: none !important;
+            font-size: 14px; border: 1px solid transparent; background: transparent; width: 100%; text-align: left; cursor: pointer; font-family: inherit;
+            transition: background .15s var(--ease), color .15s var(--ease), border-color .15s var(--ease);
+        }
+        .q-link i:first-child { width: 18px; text-align: center; color: var(--cyan); opacity: .8; font-size: 13px; }
+        .q-link .ext { margin-left: auto; font-size: 11px; color: var(--muted); }
+        .q-link strong { color: var(--text) !important; font-weight: 700; }
+        .q-link:hover { background: var(--glass); border-color: var(--line); color: #fff !important; }
+
+        /* 모바일: 바로가기 시트 */
+        .links-panel { }
+        @media (max-width: 1023px) {
+            .links-panel {
+                position: fixed; inset: auto 0 0 0; z-index: 120; max-height: 82vh; overflow-y: auto;
+                background: rgba(11,17,32,.97); border-top: 1px solid var(--line-2); border-radius: 22px 22px 0 0;
+                padding: 18px 18px calc(24px + env(safe-area-inset-bottom));
+                transform: translateY(105%); visibility: hidden;
+                transition: transform .3s var(--ease), visibility 0s linear .3s;
+                backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+            }
+            body.links-open .links-panel { transform: none; visibility: visible; transition: transform .3s var(--ease); }
+            .scrim { position: fixed; inset: 0; z-index: 110; background: rgba(2,6,14,.6); opacity: 0; visibility: hidden; transition: opacity .25s var(--ease), visibility 0s linear .25s; }
+            body.links-open .scrim { opacity: 1; visibility: visible; transition: opacity .25s var(--ease); }
+            .sheet-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+            .q-link { min-height: 48px; }
+        }
+        @media (min-width: 1024px) { .sheet-head, .scrim { display: none; } }
+        .sheet-head h2 { margin: 0; font-size: 17px; font-weight: 700; }
+        .icon-btn {
+            width: 44px; height: 44px; display: inline-grid; place-items: center; border-radius: 12px; cursor: pointer;
+            border: 1px solid var(--line-2); background: var(--glass); color: var(--text); font-size: 16px;
+            transition: background .15s var(--ease), border-color .15s var(--ease);
+        }
+        .icon-btn:hover { background: var(--cyan-soft); border-color: rgba(34,211,238,.45); }
+
+        /* ---------- 상단 바 ---------- */
+        .stage { min-width: 0; display: flex; flex-direction: column; }
+        .topbar {
+            position: sticky; top: 0; z-index: 60; height: var(--topbar-h);
+            display: flex; align-items: center; gap: 12px; padding: 0 16px;
+            background: rgba(7,10,18,.78); border-bottom: 1px solid var(--line);
+            backdrop-filter: blur(16px) saturate(140%); -webkit-backdrop-filter: blur(16px) saturate(140%);
+        }
+        @media (min-width: 1024px) { .topbar { padding: 0 32px; } }
+        .topbar .brand-mark { width: 36px; height: 36px; font-size: 14px; }
+        .topbar-brand { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+        .topbar-brand span { font-weight: 800; font-size: 15px; color: #fff; white-space: nowrap; }
+        @media (min-width: 1024px) { .topbar-brand { display: none; } }
+        @media (max-width: 480px) { .topbar-brand span { display: none; } }
+
+        .cmd { position: relative; flex: 1; min-width: 0; max-width: 560px; }
+        .cmd > i { position: absolute; left: 15px; top: 50%; transform: translateY(-50%); color: var(--cyan); font-size: 14px; pointer-events: none; }
+        .cmd input {
+            width: 100%; height: 46px; padding: 0 86px 0 42px; border-radius: 12px;
+            border: 1px solid var(--line-2); background: rgba(15,23,42,.7); color: var(--text);
+            font-family: var(--font-ko); font-size: 16px;
+            transition: border-color .2s var(--ease), box-shadow .2s var(--ease), background .2s var(--ease);
+        }
+        .cmd input::placeholder { color: var(--muted); }
+        .cmd input:focus { outline: none; border-color: var(--cyan); background: rgba(15,23,42,.92); box-shadow: 0 0 0 4px rgba(34,211,238,.15), 0 0 30px rgba(34,211,238,.12); }
+        .cmd input::-webkit-search-cancel-button { display: none; }
+        .cmd kbd {
+            position: absolute; right: 12px; top: 50%; transform: translateY(-50%);
+            font-family: var(--font-mono); font-size: 11px; color: var(--muted);
+            border: 1px solid var(--line-2); border-radius: 6px; padding: 2px 7px; background: var(--glass);
+        }
+        @media (hover: none) { .cmd kbd { display: none; } }
+        .search-clear {
+            position: absolute; right: 4px; top: 50%; transform: translateY(-50%);
+            width: 40px; height: 40px; border: none; border-radius: 10px; background: transparent; color: var(--muted);
+            cursor: pointer; display: none; place-items: center;
+        }
+        .search-clear.show { display: grid; }
+        .search-clear.show ~ kbd { display: none; }
+        .search-clear:hover { color: #fff; background: var(--glass); }
+
+        .clock { margin-left: auto; display: none; text-align: right; line-height: 1.25; }
+        .clock .t { font-family: var(--font-display); font-weight: 700; font-size: 20px; color: #fff; letter-spacing: .02em; font-variant-numeric: tabular-nums; }
+        .clock .d { font-family: var(--font-mono); font-size: 11px; color: var(--muted); }
+        @media (min-width: 768px) { .clock { display: block; } }
+        .links-toggle { flex-shrink: 0; }
+        @media (min-width: 1024px) { .links-toggle { display: none; } }
+
+        /* ==================================================================
+           MAIN CONTENT
+        ================================================================== */
+        main { width: 100%; max-width: 1120px; margin: 0 auto; padding: 24px 16px calc(var(--dock-h) + 48px + env(safe-area-inset-bottom)); flex: 1; }
+        @media (min-width: 1024px) { main { padding: 32px 32px 56px; } }
+        main:focus { outline: none; }
+        section, article, .page-banner, [id] { scroll-margin-top: calc(var(--topbar-h) + 72px); }
+
+        main h1, main h2, main h3, main h4 { color: #fff !important; letter-spacing: -0.02em; line-height: 1.4; }
+        main p, main li, main td, main span { color: inherit; }
+        main p, main li { color: var(--text-2); }
+        main strong { color: #fff !important; font-weight: 700; }
+        main a { color: var(--cyan-2) !important; text-decoration: underline; text-decoration-color: rgba(103,232,249,.45); text-underline-offset: 3px; }
+        main a:hover { text-decoration-color: var(--cyan-2); text-shadow: 0 0 12px rgba(34,211,238,.5); }
+
+        /* 글자 크기 하한 */
+        main .text-xs { font-size: 13px !important; line-height: 1.6 !important; }
+        main .text-sm { font-size: 14.5px !important; line-height: 1.7 !important; }
+        main .text-\[10px\] { font-size: 12px !important; }
+        main .font-mono { font-family: var(--font-ko) !important; }
+
+        /* 색상 재매핑 (어두운 배경 대비 4.5:1 이상) */
+        main [class*="text-gray-"], main [class*="text-slate-"] { color: var(--text-2) !important; }
+        main .text-gray-800, main .text-gray-900, main .text-slate-800, main .text-slate-900 { color: #fff !important; }
+        main .text-gray-400, main .text-gray-500, main .text-slate-400, main .text-slate-500 { color: var(--muted) !important; }
+        main [class*="text-blue-"], main [class*="text-indigo-"], main .text-edu-blue { color: var(--cyan-2) !important; }
+        main [class*="text-purple-"] { color: var(--violet) !important; }
+        main [class*="text-red-"] { color: var(--red) !important; }
+        main [class*="text-green-"], main [class*="text-emerald-"] { color: var(--green) !important; }
+        main [class*="text-orange-"], main [class*="text-yellow-"] { color: var(--amber) !important; }
+        main .text-white { color: #fff !important; }
+
+        /* 경계선 */
+        main [class*="border-gray-"], main [class*="border-slate-"], main [class*="border-indigo-"], main [class*="border-green-"],
+        main [class*="border-yellow-"], main [class*="border-emerald-"], main .border, main .border-b, main .border-t, main .border-r { border-color: var(--line) !important; }
+
+        /* ---------- 패널 (HUD 글래스) ---------- */
+        main section.bg-white, main div.bg-white:not(.table-container), main .section-card {
+            background: var(--corner), linear-gradient(180deg, var(--panel-2), var(--panel)) !important;
+            border: 1px solid var(--line) !important; border-radius: var(--radius) !important;
+            box-shadow: 0 1px 0 rgba(255,255,255,.04) inset, 0 20px 40px -24px rgba(0,0,0,.6) !important;
+            backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+            color: var(--text-2);
+        }
+        main section.bg-white.border-l-4, main div.bg-white.border-l-4 { border-left: 3px solid var(--cyan) !important; }
+        main section.bg-white.border-red-500 { border-left-color: var(--red) !important; }
+        main section.bg-white:hover, main .section-card:hover { border-color: var(--line-2) !important; }
+        @media (max-width: 767px) {
+            main section.bg-white, main section.section-card, main div.bg-white.rounded-lg.shadow-sm.p-6 { padding: 18px !important; }
         }
 
-        /* ============================================================
-           TYPOGRAPHY
-        ============================================================ */
-        h1, h2, h3, h4 { color: var(--text-primary) !important; letter-spacing: -0.02em; }
-        main h1 { font-weight: 500; }
-        main h2.text-xl, main h2.text-2xl, #huga-content-area h2 { font-weight: 500 !important; }
-        #huga-content-area > div > h2 { font-size: 34px !important; font-weight: 400 !important; }
-        h3 { font-weight: 600; }
-        p, li { color: var(--text-secondary) !important; }
-        strong { color: var(--text-primary) !important; font-weight: 700; }
-        a { color: var(--text-primary) !important; text-decoration: underline; text-decoration-color: var(--lime); text-decoration-thickness: 3px; text-underline-offset: 3px; transition: opacity .15s; }
-        body > header a { text-decoration: none; }
-        a:hover { opacity: .75; }
-
-        .text-blue-600, .text-blue-700, .text-blue-800, .text-indigo-700, .text-indigo-800, .text-edu-blue,
-        .text-purple-700, .text-blue-500 { color: var(--text-primary) !important; }
-        .text-red-500, .text-red-600, .text-red-700, .text-red-800, .text-red-900 { color: var(--danger) !important; }
-        .text-green-500, .text-green-600, .text-green-700, .text-green-800, .text-green-900 { color: var(--success) !important; }
-        .text-orange-500, .text-orange-600, .text-orange-800, .text-yellow-600, .text-yellow-800 { color: var(--warning) !important; }
-        .text-gray-600, .text-gray-700, .text-slate-600, .text-slate-700 { color: var(--text-secondary) !important; }
-        .text-gray-500, .text-gray-400, .text-slate-500, .text-slate-400 { color: var(--text-muted) !important; }
-        .text-gray-800, .text-gray-900, .text-slate-800, .text-slate-900 { color: var(--text-primary) !important; }
-
-        /* ============================================================
-           CARDS
-        ============================================================ */
-        main .section-card, main .bg-white, .nm-card, .card-hover {
-            background: var(--bg-light) !important;
-            border: none !important;
-            border-radius: var(--radius-lg) !important;
-            box-shadow: none !important;
-            transition: background .2s;
-        }
-        .section-card:hover, .card-hover:hover, .nm-card:hover { background: var(--white) !important; transform: none !important; }
-        .nm-card { padding: 24px; }
-
-        /* 내부 박스 (톤 다운 회색 블록) */
-        .bg-blue-50, .bg-indigo-50, .bg-orange-50, .bg-purple-50, .bg-gray-50, .bg-slate-50,
-        .bg-teal-50, .bg-gray-100, .bg-yellow-50, .calc-box {
-            background: var(--bg-select) !important;
-            border: none !important;
-            border-radius: var(--radius-sm) !important;
-            box-shadow: none !important;
-        }
-        .bg-red-50, .bg-red-100 { background: var(--danger-soft) !important; border: none !important; border-radius: var(--radius-sm) !important; box-shadow: none !important; }
-        .bg-green-50 { background: var(--success-soft) !important; border: none !important; border-radius: var(--radius-sm) !important; box-shadow: none !important; }
-        .bg-yellow-50 { background: var(--lime-soft) !important; }
-        .calc-box { border: 1px dashed #BDBBB4 !important; font-family: 'Manrope','Noto Sans KR',sans-serif !important; font-weight: 500 !important; }
-
-        .highlight-box {
-            background: var(--lime-soft) !important; border: none !important;
-            border-left: 4px solid var(--lime) !important;
-            border-radius: 0 var(--radius-sm) var(--radius-sm) 0 !important; box-shadow: none !important;
-        }
-        .warning-box {
-            background: var(--danger-soft) !important; border: none !important;
-            border-left: 4px solid var(--danger) !important;
-            border-radius: 0 var(--radius-sm) var(--radius-sm) 0 !important; box-shadow: none !important;
-        }
-        .check-box {
-            background: var(--success-soft) !important; border: none !important;
-            border-left: 4px solid var(--success) !important;
-            border-radius: 0 var(--radius-sm) var(--radius-sm) 0 !important; box-shadow: none !important;
-        }
-        [class*="border-l-4"].border-blue-400, [class*="border-l-4"].border-blue-500,
-        [class*="border-l-4"].border-red-500, [class*="border-l-4"].border-indigo-500 { border-left-width: 4px !important; }
-        .border-blue-400, .border-blue-500 { border-left-color: var(--lime) !important; }
-        .border-indigo-500 { border-left-color: var(--accent-mid) !important; }
-        .border-red-500 { border-left-color: var(--danger) !important; }
-
-        /* 아이콘 원형 배지 */
-        section h2 span[class*="p-2 rounded-lg"] {
-            width: 40px; height: 40px; padding: 0 !important;
+        /* 섹션 제목 */
+        main section > h2 { position: relative; }
+        main h2.border-b, main h2.pb-2, main h2.pb-3 { border-bottom: 1px solid var(--line) !important; }
+        main section h2 span[class*="p-2 rounded-lg"] {
+            width: 40px; height: 40px; padding: 0 !important; flex-shrink: 0;
             display: inline-flex !important; align-items: center; justify-content: center;
-            border-radius: 50% !important;
-            background: var(--white) !important; color: var(--text-primary) !important;
+            background: var(--cyan-soft) !important; color: var(--cyan-2) !important;
+            border: 1px solid rgba(34,211,238,.3); border-radius: 10px !important;
+            box-shadow: 0 0 18px rgba(34,211,238,.15);
         }
-        span.bg-gray-200.text-gray-700 {
-            background: var(--lime) !important; color: var(--text-primary) !important; font-weight: 700;
-        }
-        div[class*="p-3"][class*="bg-indigo-100"], div[class*="p-3"][class*="bg-emerald-100"] {
-            background: var(--lime) !important; color: var(--text-primary) !important; border-radius: 50% !important;
-        }
-        .nm-card .w-10.h-10 { background: var(--lime) !important; box-shadow: none !important; color: var(--text-primary) !important; }
-        span[class*="bg-"][class*="-100"]:not(.score-badge) { background: var(--bg-select) !important; box-shadow: none !important; }
-        span.bg-slate-100 { background: var(--white) !important; border-radius: var(--radius-pill) !important; }
-
-        /* ============================================================
-           DARK BANNERS (복무·유연근무·시간외근무 상단)
-        ============================================================ */
-        main .bg-blue-900, main .bg-edu-blue {
-            background: var(--band) !important;
-            border-radius: var(--radius-lg) !important;
-            box-shadow: none !important;
-            color: #F4F3EF !important;
-        }
-        main .bg-blue-900 h1[class], main .bg-edu-blue h1[class], main .bg-blue-900 h1, main .bg-edu-blue h1 { color: #F4F3EF !important; font-weight: 400 !important; font-size: 24px !important; }
-        main .bg-blue-900 p, main .bg-edu-blue p { color: #C9C7C0 !important; }
-        main .bg-blue-900 a, main .bg-edu-blue a { color: #F4F3EF !important; }
-        main .bg-edu-blue span.bg-white {
-            background: var(--lime) !important; color: var(--text-primary) !important;
-            border-radius: var(--radius-pill) !important; padding: 4px 10px !important;
+        main section h2 span[class*="p-2 rounded-lg"] i { color: var(--cyan-2) !important; }
+        main span.bg-gray-200.text-gray-700 {
+            background: transparent !important; color: var(--cyan-2) !important; font-family: var(--font-mono);
+            border: 1px solid rgba(34,211,238,.5); border-radius: 8px !important; flex-shrink: 0;
+            box-shadow: 0 0 14px rgba(34,211,238,.2);
         }
 
-        .bg-slate-800 {
-            background: var(--band-dark) !important;
-            border-radius: var(--radius-lg) !important; box-shadow: none !important;
-        }
-        .bg-slate-800 * { color: #E7E6E1 !important; }
-        .bg-slate-800 h3, .bg-slate-800 strong { color: #FFFFFF !important; }
-        .bg-slate-800 span.bg-blue-500 { background: var(--lime) !important; color: var(--text-primary) !important; }
+        /* 틴트 박스 */
+        main .bg-gray-50, main .bg-slate-50, main .bg-gray-100, main .bg-slate-100, main .bg-teal-50 { background: var(--glass) !important; }
+        main .bg-blue-50, main .bg-indigo-50, main .bg-indigo-50\/50 { background: var(--cyan-soft) !important; }
+        main .bg-red-50, main .bg-red-100, main .bg-red-50\/30 { background: var(--red-soft) !important; }
+        main .bg-green-50, main .bg-emerald-50\/50 { background: var(--green-soft) !important; }
+        main .bg-yellow-50, main .bg-orange-50, main .bg-orange-50\/30 { background: var(--amber-soft) !important; }
+        main .bg-purple-50, main .bg-purple-50\/30 { background: rgba(196,181,253,.09) !important; }
+        main .bg-gray-50.rounded.border, main .grid > .bg-gray-50 { border: 1px solid var(--line) !important; border-radius: var(--radius-sm) !important; }
+        main .bg-green-50.border, main .bg-indigo-50.border, main .bg-gray-50.border { border-radius: var(--radius-sm) !important; }
 
-        /* ============================================================
-           TABS — 휴가 하위 / 복무 하위 / 특별휴가 사이드
-        ============================================================ */
-        .huga-tab-wrap {
-            display: flex; gap: 8px; margin-bottom: 28px; padding: 0;
-            border: none !important; overflow-x: auto;
-        }
-        .huga-tab-btn {
-            flex-shrink: 0;
-            border: none !important;
-            border-radius: var(--radius-pill) !important;
-            background: var(--white);
-            color: var(--text-primary) !important;
-            font-weight: 500; font-size: 14px;
-            padding: 10px 22px !important;
-            cursor: pointer; transition: background .2s, color .2s;
-        }
-        .huga-tab-btn:hover { background: var(--lime); }
-        .huga-tab-active, .huga-tab-btn.huga-tab-active {
-            background: var(--accent) !important; color: #FFFFFF !important; font-weight: 600 !important;
-        }
+        .highlight-box { background: var(--cyan-soft) !important; border-left: 3px solid var(--cyan) !important; border-radius: 0 var(--radius-sm) var(--radius-sm) 0 !important; }
+        .warning-box { background: var(--red-soft) !important; border-left: 3px solid var(--red) !important; border-radius: 0 var(--radius-sm) var(--radius-sm) 0 !important; }
+        .check-box { background: var(--green-soft) !important; border-left: 3px solid var(--green) !important; border-radius: 0 var(--radius-sm) var(--radius-sm) 0 !important; }
+        main .bg-blue-50.border-l-4 { border-left: 3px solid var(--blue) !important; border-radius: 0 var(--radius-sm) var(--radius-sm) 0 !important; }
+        main [class*="border-l-4"].border-blue-500, main [class*="border-l-4"].border-blue-400 { border-left-color: var(--cyan) !important; }
+        main [class*="border-l-4"].border-indigo-500 { border-left-color: var(--violet) !important; }
+        main h3.border-l-4 { border-left-width: 3px !important; }
 
-        nav.bg-white.shadow.rounded-lg {
-            background: transparent !important; box-shadow: none !important;
-            display: flex; gap: 8px; padding: 0; overflow: visible !important;
+        .calc-box {
+            position: relative; background: rgba(2,6,14,.6) !important; border: 1px solid rgba(34,211,238,.35) !important;
+            border-radius: var(--radius-sm) !important; color: var(--cyan-2) !important;
+            font-family: var(--font-ko) !important; font-size: 17px !important; line-height: 1.55;
+            box-shadow: inset 0 0 30px rgba(34,211,238,.06), 0 0 24px rgba(34,211,238,.08);
+            text-shadow: 0 0 14px rgba(34,211,238,.35);
         }
-        .bokmu-tab-btn {
-            background: var(--white) !important; border: none !important;
-            border-radius: var(--radius-pill) !important;
-            color: var(--text-primary) !important; font-size: 14px; font-weight: 500;
-            padding: 12px 10px !important; transition: background .2s;
-        }
-        .bokmu-tab-btn:hover { background: var(--lime) !important; }
-        .bokmu-tab-btn.active { background: var(--accent) !important; color: #FFFFFF !important; font-weight: 600 !important; }
+        .calc-box p { color: var(--cyan-2) !important; }
+        @media (max-width: 767px) { .calc-box { font-size: 15px !important; } }
+        main .bg-gray-100.p-2.rounded { background: rgba(2,6,14,.5) !important; border: 1px solid var(--line); border-radius: var(--radius-sm) !important; padding: 12px 14px !important; line-height: 1.85 !important; }
+        main li.flex.items-start.bg-orange-50 { border: 1px solid var(--line); border-radius: 12px !important; padding: 14px 16px !important; background: var(--glass) !important; }
 
-        #huga-content-area button {
-            background: transparent; border: none !important;
-            border-radius: var(--radius-pill) !important; box-shadow: none !important;
-            color: var(--text-secondary) !important;
-            padding: 11px 18px; font-size: 14px; text-align: left; cursor: pointer;
-            transition: background .2s;
+        /* 페이지 배너 = 모듈 헤더 */
+        .page-banner, .module-head {
+            position: relative; overflow: hidden;
+            padding: 26px 24px !important; border-radius: var(--radius) !important;
+            background:
+                var(--corner),
+                linear-gradient(120deg, rgba(34,211,238,.14), rgba(59,130,246,.10) 40%, rgba(13,20,36,.6) 100%) !important;
+            border: 1px solid rgba(34,211,238,.25) !important; box-shadow: 0 0 40px -10px rgba(34,211,238,.25) !important;
         }
-        #huga-content-area button:hover { background: var(--white) !important; color: var(--text-primary) !important; }
-        #huga-content-area button.sub-tab-active, .sub-tab-active {
-            background: var(--accent) !important; color: #FFFFFF !important;
-            font-weight: 600 !important; border-left: none !important;
+        .page-banner::before, .module-head .module-code {
+            display: block; font-family: var(--font-mono); font-size: 11.5px; letter-spacing: .18em; color: var(--cyan-2);
+            margin-bottom: 8px;
         }
+        .page-banner::before { content: attr(data-code); }
+        .page-banner::after, .module-head::after {
+            content: ''; position: absolute; left: 0; right: 0; top: 0; height: 40%; pointer-events: none;
+            background: linear-gradient(180deg, transparent, rgba(34,211,238,.10), transparent);
+            animation: scan 4.5s var(--ease) infinite; transform: translateY(-120%);
+        }
+        @keyframes scan { 0% { transform: translateY(-120%); } 60%, 100% { transform: translateY(320%); } }
+        .page-banner h1, .page-banner h1[class] { color: #fff !important; font-size: 24px !important; font-weight: 800 !important; letter-spacing: -0.02em; }
+        .page-banner p { color: var(--text-2) !important; }
+        .page-banner a {
+            display: inline-flex; align-items: center; min-height: 40px; padding: 0 12px; margin: 8px 6px 0 0;
+            border-radius: 10px; border: 1px solid var(--line-2); background: rgba(2,6,14,.35); text-decoration: none !important;
+        }
+        .page-banner a:hover { border-color: var(--amber); }
+        .page-banner span.bg-white { background: var(--amber) !important; color: #1A1203 !important; border-radius: 6px !important; padding: 3px 9px !important; font-family: var(--font-mono); white-space: nowrap; }
+        .page-banner .flex.items-center.space-x-3 { flex-wrap: wrap; gap: 10px; }
+        .page-banner .flex.items-center.space-x-3 > * { margin: 0 !important; }
+        @media (max-width: 767px) { .page-banner, .module-head { padding: 20px 18px !important; } .page-banner h1, .page-banner h1[class] { font-size: 20px !important; } }
 
-        /* ============================================================
-           TABLES — 얇은 구분선, 둥근 컨테이너
-        ============================================================ */
-        table {
-            border-collapse: separate !important; border-spacing: 0 !important;
-            border: none !important; background: var(--white) !important;
-            border-radius: var(--radius) !important; overflow: hidden; box-shadow: none !important;
-        }
-        table thead tr, table thead th, .table-header, .process-table th {
-            background: var(--bg-card) !important;
-        }
-        table thead th {
-            color: var(--text-muted) !important; font-weight: 600; font-size: 12px;
-            text-transform: none; letter-spacing: .02em;
+        /* 3줄 요약 */
+        main .bg-slate-800 { background: var(--corner), linear-gradient(135deg, rgba(59,130,246,.18), rgba(13,20,36,.8)) !important; border: 1px solid rgba(59,130,246,.35); border-radius: var(--radius) !important; }
+        main .bg-slate-800 li, main .bg-slate-800 li span { color: var(--text) !important; }
+        main .bg-slate-800 span.bg-blue-500 { background: var(--cyan) !important; color: #04121A !important; font-family: var(--font-mono); box-shadow: 0 0 12px rgba(34,211,238,.5); }
+
+        /* 상황 해설 카드 */
+        main .bg-white.border.border-slate-200.rounded-lg { padding: 20px !important; }
+        main span.bg-slate-100.text-slate-600 { background: transparent !important; color: var(--cyan-2) !important; border: 1px solid rgba(34,211,238,.45); font-family: var(--font-mono); border-radius: 6px !important; padding: 2px 8px !important; white-space: nowrap; }
+        main h4.font-bold.flex { align-items: flex-start !important; line-height: 1.5; }
+        main .border-l-2.border-indigo-200 { border-left: 2px solid var(--cyan) !important; }
+        main .border-l-2.border-emerald-200 { border-left: 2px solid var(--green) !important; }
+        main .p-3.bg-indigo-100, main .p-3.bg-emerald-100 { background: var(--cyan-soft) !important; color: var(--cyan-2) !important; border: 1px solid rgba(34,211,238,.35); }
+        main .p-3.bg-emerald-100 { background: var(--green-soft) !important; color: var(--green) !important; border-color: rgba(74,222,128,.35); }
+
+        /* ---------- 서브 탭 ---------- */
+        .huga-tab-wrap, .sub-tabs {
+            position: sticky; top: var(--topbar-h); z-index: 40;
+            display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none;
+            margin: -8px -16px 22px; padding: 10px 16px !important;
+            background: linear-gradient(180deg, rgba(7,10,18,.92), rgba(7,10,18,.78));
+            backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
             border: none !important; border-bottom: 1px solid var(--line) !important;
-            padding: 12px 14px;
         }
-        table tbody tr { background: transparent !important; transition: background .15s; }
-        table tbody tr:hover { background: #FBFBF8 !important; }
-        table tbody td {
-            border: none !important; border-bottom: 1px solid #ECEAE4 !important;
-            padding: 12px 14px; color: var(--text-primary) !important; background: transparent !important;
+        @media (min-width: 1024px) { .huga-tab-wrap, .sub-tabs { margin: -12px -32px 26px; padding: 12px 32px !important; } }
+        .huga-tab-wrap::-webkit-scrollbar, .sub-tabs::-webkit-scrollbar { display: none; }
+        #view-huga > .huga-tab-wrap { margin-top: -24px; }
+        @media (min-width: 1024px) { #view-huga > .huga-tab-wrap { margin-top: -32px; } }
+        .huga-tab-btn, .bokmu-tab-btn {
+            flex: 0 0 auto; min-height: 44px; padding: 0 20px !important; cursor: pointer; white-space: nowrap;
+            display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+            border: 1px solid var(--line-2) !important; border-radius: 10px !important;
+            background: rgba(15,23,42,.6) !important; color: var(--text-2) !important;
+            font-family: var(--font-ko); font-size: 15px; font-weight: 600;
+            transition: background .2s var(--ease), border-color .2s var(--ease), color .2s var(--ease), box-shadow .2s var(--ease);
         }
-        table tbody tr:last-child td { border-bottom: none !important; }
-        table tbody td.bg-gray-50 { background: var(--bg-light) !important; border-radius: 0 !important; }
-        td[class*="bg-"][class*="-50"] { border-radius: 0 !important; box-shadow: none !important; }
-        .table-container, .overflow-hidden.rounded-lg.border.border-slate-200 {
-            border: none !important; border-radius: var(--radius) !important; box-shadow: none !important; overflow: hidden;
+        .huga-tab-btn .tab-code { font-family: var(--font-mono); font-size: 10.5px; color: var(--muted); letter-spacing: .08em; }
+        .bokmu-tab-btn { flex: 1 1 0; }
+        .huga-tab-btn:hover, .bokmu-tab-btn:hover { border-color: rgba(34,211,238,.5) !important; color: #fff !important; }
+        .huga-tab-btn.huga-tab-active, .bokmu-tab-btn.active {
+            background: var(--cyan) !important; border-color: var(--cyan) !important; color: #04121A !important; font-weight: 700;
+            box-shadow: 0 0 24px rgba(34,211,238,.35);
+        }
+        .huga-tab-btn.huga-tab-active .tab-code { color: #04434F; }
+        .bokmu-tab-btn.active i { color: #04121A !important; }
+        @media (max-width: 767px) { .huga-tab-btn { flex: 1 0 auto; padding: 0 14px !important; } }
+
+        /* ---------- 휴가 모듈 ---------- */
+        .module-head { margin-bottom: 22px; }
+        .module-head h2 { margin: 0 0 8px; font-size: 32px; font-weight: 800; color: #fff; }
+        .module-head .desc { margin: 0; font-size: 16px; color: var(--text-2); max-width: 70ch; }
+        .law-chip { display: inline-flex; align-items: flex-start; gap: 10px; margin-top: 14px; padding: 9px 13px; border-radius: 10px; background: rgba(2,6,14,.45); border: 1px solid var(--line-2); font-size: 13px; color: var(--text-2); line-height: 1.6; }
+        .law-chip i { color: var(--cyan); margin-top: 3px; }
+        @media (max-width: 767px) { .module-head h2 { font-size: 26px; } .module-head .desc { font-size: 15px; } }
+
+        .cat-list { display: flex; flex-direction: column; gap: 6px; }
+        .cat-btn {
+            width: 100%; min-height: 50px; padding: 10px 14px; text-align: left; cursor: pointer;
+            display: flex; align-items: center; gap: 10px;
+            border: 1px solid var(--line); border-radius: 12px; background: rgba(15,23,42,.5); color: var(--text-2);
+            font-family: var(--font-ko); font-size: 15px; font-weight: 600;
+            transition: background .2s var(--ease), border-color .2s var(--ease), color .2s var(--ease);
+        }
+        .cat-btn .cnt { margin-left: auto; font-family: var(--font-mono); font-size: 12px; color: var(--muted); }
+        .cat-btn:hover { border-color: rgba(34,211,238,.45); color: #fff; }
+        .cat-btn[aria-pressed="true"] { background: var(--cyan-soft); border-color: rgba(34,211,238,.6); color: #fff; box-shadow: inset 3px 0 0 var(--cyan); }
+        .cat-btn[aria-pressed="true"] .cnt { color: var(--cyan-2); }
+        @media (max-width: 767px) {
+            .cat-list { flex-direction: row; overflow-x: auto; scrollbar-width: none; margin: 0 -16px; padding: 0 16px 4px; }
+            .cat-list::-webkit-scrollbar { display: none; }
+            .cat-btn { width: auto; flex: 0 0 auto; white-space: nowrap; min-height: 44px; }
+            .cat-btn[aria-pressed="true"] { box-shadow: inset 0 -3px 0 var(--cyan); }
         }
 
-        /* 지급액 등 강조 수치 */
-        td.font-bold.text-blue-600, td .font-bold.text-blue-600, td.text-blue-600 {
-            font-size: 16px; font-weight: 600 !important; letter-spacing: -0.01em;
+        .leave-card, .nm-card {
+            position: relative; padding: 20px 20px 22px;
+            background: var(--corner), linear-gradient(180deg, var(--panel-2), var(--panel));
+            border: 1px solid var(--line); border-radius: var(--radius);
+            transition: border-color .2s var(--ease), transform .2s var(--ease), box-shadow .2s var(--ease);
         }
-
-        /* ============================================================
-           SCORE BADGES & PILLS
-        ============================================================ */
-        .score-badge {
-            border-radius: var(--radius-pill) !important; border: none !important; box-shadow: none !important;
-            font-weight: 600; font-size: 11px; padding: 4px 11px !important; white-space: nowrap;
+        .leave-card:hover, .nm-card:hover { border-color: rgba(34,211,238,.4); box-shadow: 0 0 30px -8px rgba(34,211,238,.25); }
+        @media (hover: hover) { .leave-card:hover { transform: translateY(-2px); } }
+        .leave-card .idx { position: absolute; top: 14px; right: 16px; font-family: var(--font-mono); font-size: 11px; color: var(--muted); letter-spacing: .1em; }
+        .leave-card h3 { margin: 0 0 10px; padding-right: 36px; font-size: 17px; font-weight: 700; color: #fff; }
+        .leave-card .detail {
+            display: inline-block; margin-bottom: 10px; padding: 5px 11px; border-radius: 8px;
+            background: var(--cyan-soft); border: 1px solid rgba(34,211,238,.3); color: var(--cyan-2);
+            font-weight: 700; font-size: 14.5px; line-height: 1.55;
         }
-        .bg-score-0 { background: var(--lime-soft) !important; color: var(--lime-ink) !important; }
-        .bg-score-1 { background: var(--warning-soft) !important; color: var(--warning) !important; }
-        .bg-score-2 { background: #F1DDCD !important; color: #A9542A !important; }
-        .bg-score-3 { background: var(--danger-soft) !important; color: var(--danger) !important; }
-        .bg-score-4 { background: var(--danger) !important; color: #FFFFFF !important; }
-        .cat-count-pill { background: #8B8984 !important; color: #fff !important; border-radius: var(--radius-pill) !important; font-size: 11px; padding: 2px 10px; }
-
-        /* 질의응답 답변 박스 */
-        .bg-gray-100.p-2.rounded { background: var(--bg-select) !important; border-radius: var(--radius-sm) !important; }
-        li.flex.items-start.bg-orange-50 { background: var(--bg-select) !important; border-radius: var(--radius) !important; padding: 14px 16px !important; }
-        li.flex.items-start.bg-orange-50 i { color: var(--text-primary) !important; background: var(--lime); border-radius: 50%; width: 20px; height: 20px; display: inline-flex; align-items: center; justify-content: center; font-size: 11px; flex-shrink: 0; }
-
-        /* 상황 카드 (유연근무 해설) */
-        .bg-white.border.border-slate-200.rounded-lg { background: var(--bg-light) !important; border-radius: var(--radius-lg) !important; }
-        .bg-white.border.border-slate-200.rounded-lg:hover { background: var(--white) !important; }
-        span.bg-slate-100.text-slate-600 { background: #8B8984 !important; color: #fff !important; border-radius: var(--radius-pill) !important; padding: 3px 10px !important; }
-        .border-l-2.border-indigo-200, .border-l-2.border-emerald-200 { border-left: 2px solid var(--lime) !important; }
-
-        /* ============================================================
-           SEARCH RESULTS / HIGHLIGHT
-        ============================================================ */
-        #search-results-area > div.grid > div { background: var(--bg-light) !important; border-radius: var(--radius) !important; box-shadow: none !important; }
-        #search-results-area > div.grid > div:hover { background: var(--white) !important; }
-        @keyframes highlight-pulse { 0% { box-shadow: 0 0 0 0 rgba(227,236,58,.9); } 100% { box-shadow: 0 0 0 14px rgba(227,236,58,0); } }
-        .highlight-target { animation: highlight-pulse 1.6s ease-out !important; outline: 2px solid var(--lime) !important; }
-
-        /* ============================================================
-           FOOTER — 차콜 밴드
-        ============================================================ */
-        footer {
-            background: var(--band) !important; border: none !important;
-            margin-top: 40px; border-radius: 30px 30px 0 0;
+        .leave-card .sub { font-size: 14.5px; color: var(--text-2); line-height: 1.75; }
+        .nm-card { padding: 22px; }
+        .hex {
+            width: 42px; height: 42px; flex-shrink: 0; display: grid; place-items: center;
+            background: linear-gradient(135deg, rgba(34,211,238,.25), rgba(59,130,246,.2)); color: var(--cyan-2);
+            clip-path: polygon(25% 4%, 75% 4%, 100% 50%, 75% 96%, 25% 96%, 0 50%);
         }
-        footer p { color: #C9C7C0 !important; }
-        footer button {
-            background: var(--lime) !important; color: var(--text-primary) !important;
-            border: none !important; border-radius: var(--radius-pill) !important;
-            font-weight: 600; padding: 9px 18px !important; cursor: pointer;
-        }
-        footer button:hover { background: #F0F57A !important; }
+        .nm-card h3 { color: #fff; }
 
-        /* ============================================================
-           CLEANUP / UTIL
-        ============================================================ */
-        .border, .border-b, .border-t, .border-gray-100, .border-gray-200, .border-slate-200,
-        .border-green-200, .border-indigo-200, .border-yellow-200, [class*="border-b-2"] { border-color: transparent !important; }
+        /* ---------- 표 ---------- */
+        .overflow-x-auto, .table-container { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+        main .table-container { border: 1px solid var(--line) !important; border-radius: var(--radius) !important; background: rgba(2,6,14,.4) !important; box-shadow: none !important; }
+        main table { width: 100%; border-collapse: collapse !important; background: rgba(2,6,14,.35) !important; color: var(--text); }
+        main .overflow-x-auto > table { border: 1px solid var(--line) !important; border-radius: var(--radius-sm); }
+        main table thead, main table thead tr, main .table-header { background: rgba(34,211,238,.07) !important; text-transform: none !important; }
+        main table thead th, main .process-table th {
+            background: transparent !important; color: var(--cyan-2) !important;
+            font-size: 13px; font-weight: 700; letter-spacing: .02em; white-space: nowrap;
+            border: none !important; border-bottom: 1px solid rgba(34,211,238,.3) !important;
+            padding: 12px 14px; vertical-align: middle;
+        }
+        main table tbody tr, main table tbody td { background: transparent !important; }
+        /* 카드 안 중첩 표: Tailwind 흰 배경(tbody.bg-white 등) 제거 */
+        main table tbody, main table thead, main table .bg-white, main table.bg-white { background: transparent !important; }
+        main .leave-card .overflow-hidden.rounded-lg { background: rgba(2,6,14,.35) !important; border: 1px solid var(--line) !important; }
+        main [class*="divide-"] > * { border-color: var(--line) !important; }
+        main .leave-card table td { color: var(--text) !important; }
+        main .leave-card table td.font-bold { color: var(--cyan-2) !important; }
+        main table tbody td { border: none !important; border-bottom: 1px solid var(--line) !important; padding: 12px 14px; vertical-align: top; color: var(--text) !important; }
+        main table tbody td [class*="text-"] { }
+        main table tbody tr:last-child td { border-bottom: none !important; }
+        main table td[rowspan] { border-right: 1px solid var(--line) !important; vertical-align: middle; background: rgba(148,163,184,.04) !important; }
+        main table tbody tr:hover td { background: rgba(34,211,238,.04) !important; }
+        main td.font-bold.text-blue-600, main td .font-bold.text-blue-600 { font-family: var(--font-display); font-size: 17px; white-space: nowrap; color: var(--cyan-2) !important; text-shadow: 0 0 12px rgba(34,211,238,.35); }
+        main table td.bg-gray-50 { background: rgba(148,163,184,.05) !important; }
+        main .process-table td { font-size: 14.5px; }
+        .scroll-hint { display: none; align-items: center; gap: 6px; margin: 0 0 6px; font-family: var(--font-mono); font-size: 11.5px; letter-spacing: .06em; color: var(--muted); }
+        .scroll-hint.show { display: flex; }
+
+        /* 위반 점수 배지 */
+        .score-badge { display: inline-flex; align-items: center; border-radius: 6px; font-weight: 700; font-size: 12.5px; padding: 3px 9px !important; white-space: nowrap; line-height: 1.5; border: 1px solid; }
+        .bg-score-0 { background: rgba(74,222,128,.10) !important; color: var(--green) !important; border-color: rgba(74,222,128,.4) !important; }
+        .bg-score-1 { background: rgba(251,191,36,.10) !important; color: var(--amber) !important; border-color: rgba(251,191,36,.4) !important; }
+        .bg-score-2 { background: rgba(251,146,60,.12) !important; color: #FDBA74 !important; border-color: rgba(251,146,60,.45) !important; }
+        .bg-score-3 { background: rgba(248,113,113,.12) !important; color: #FCA5A5 !important; border-color: rgba(248,113,113,.5) !important; }
+        .bg-score-4 { background: #DC2626 !important; color: #fff !important; border-color: #F87171 !important; box-shadow: 0 0 14px rgba(248,113,113,.45); }
+
+        /* ---------- 검색 결과 ---------- */
+        #search-results-area {
+            margin-bottom: 28px; padding: 18px; border-radius: var(--radius);
+            background: var(--corner), rgba(11,17,32,.88); border: 1px solid rgba(34,211,238,.3);
+            box-shadow: 0 0 50px -12px rgba(34,211,238,.25); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+        }
+        .sr-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+        .sr-head h2 { margin: 0; font-size: 16px; font-weight: 700; color: #fff; }
+        .sr-head h2 .mono { color: var(--cyan-2); font-size: 12px; margin-right: 8px; }
+        .sr-close { min-height: 40px; padding: 0 14px; border-radius: 10px; border: 1px solid var(--line-2); background: var(--glass); color: var(--text); font-family: inherit; font-size: 14px; cursor: pointer; }
+        .sr-close:hover { border-color: var(--cyan); }
+        .sr-list { display: grid; gap: 8px; list-style: none; margin: 0; padding: 0; }
+        .sr-item {
+            width: 100%; text-align: left; display: block; padding: 14px 16px; border-radius: 12px; cursor: pointer; font-family: inherit;
+            border: 1px solid var(--line); background: rgba(2,6,14,.45);
+            transition: border-color .15s var(--ease), background .15s var(--ease);
+        }
+        .sr-item:hover { border-color: rgba(34,211,238,.55); background: rgba(34,211,238,.06); }
+        .sr-type { display: inline-block; font-family: var(--font-mono); font-size: 11px; letter-spacing: .04em; color: var(--cyan-2); border: 1px solid rgba(34,211,238,.35); border-radius: 6px; padding: 1px 8px; }
+        .sr-title { display: block; margin-top: 7px; font-size: 15.5px; font-weight: 700; color: #fff; }
+        .sr-snippet { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; margin-top: 3px; font-size: 14px; color: var(--text-2); }
+        .sr-item mark { background: rgba(34,211,238,.28); color: #fff; border-radius: 3px; padding: 0 2px; }
+        .sr-empty { margin: 0; color: var(--muted); }
+
+        @keyframes hl { 0% { box-shadow: 0 0 0 0 rgba(34,211,238,.6); } 100% { box-shadow: 0 0 0 16px rgba(34,211,238,0); } }
+        .highlight-target { animation: hl 1.4s ease-out; outline: 2px solid var(--cyan) !important; outline-offset: 3px; border-radius: var(--radius); }
+
+        /* 등장 모션 (스태거) */
+        .reveal { animation: rise .45s var(--spring) both; animation-delay: calc(var(--i, 0) * 55ms); }
+        @keyframes rise { from { opacity: 0; transform: translateY(14px) scale(.985); } to { opacity: 1; transform: none; } }
+
+        /* ---------- 푸터 ---------- */
+        .site-footer { max-width: 1120px; width: 100%; margin: 0 auto; padding: 0 16px calc(var(--dock-h) + 40px + env(safe-area-inset-bottom)); }
+        @media (min-width: 1024px) { .site-footer { padding: 0 32px 40px; } }
+        .footer-inner { border-top: 1px solid var(--line); padding-top: 22px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; }
+        .site-footer p { margin: 2px 0; font-size: 13.5px; color: var(--muted); }
+        .site-footer .sig { font-family: var(--font-mono); font-size: 12px; color: var(--cyan-2); letter-spacing: .08em; }
+        .to-top { min-height: 44px; padding: 0 16px; border-radius: 10px; border: 1px solid var(--line-2); background: var(--glass); color: var(--text); font-family: inherit; font-size: 14px; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; }
+        .to-top:hover { border-color: var(--cyan); }
+        main + .site-footer { }
+        @media (max-width: 1023px) { main { padding-bottom: 24px; } }
+
         .shadow-md, .shadow, .shadow-sm, .shadow-lg { box-shadow: none !important; }
         .keep-all { word-break: keep-all; }
         .scrollbar-hide::-webkit-scrollbar { display: none; }
-        .scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
+        .scrollbar-hide { scrollbar-width: none; }
 
-        @media (max-width: 767px) {
-            .main-tab-bar { gap: 6px; }
-            .main-tab-btn { font-size: 12px; padding: 9px 4px; gap: 4px; }
-            .main-tab-btn i { display: none; }
-            #huga-content-area > div > h2 { font-size: 28px !important; }
-            main::after { display: none; }
+        @media (prefers-reduced-motion: reduce) {
+            html { scroll-behavior: auto; }
+            *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; }
         }
+
         @media print {
-            body > header, footer { background: #fff !important; }
-            body > header::after, main::before, main::after { display: none; }
+            :root { --text: #000; --text-2: #222; --muted: #444; }
+            body, html { background: #fff !important; color: #000; }
+            .bg-grid, .rail, .dock, .topbar, .huga-tab-wrap, .sub-tabs, #search-results-area, .links-panel, .scrim, .to-top { display: none !important; }
+            .app { display: block; }
+            main * { color: #000 !important; text-shadow: none !important; box-shadow: none !important; background: #fff !important; }
+            main section.bg-white, .page-banner, .module-head, .leave-card, .nm-card { border: 1px solid #999 !important; }
         }
     </style>
 </head>
 <body>
+    <div class="bg-grid" aria-hidden="true"></div>
+    <a href="#main" class="skip-link">본문 바로가기</a>
 
-    <!-- 통합 Header -->
-    <header class="bg-white shadow-sm md:sticky md:top-0 z-50">
-        <div class="max-w-5xl mx-auto px-4 py-4">
-            <div class="sticky top-0 z-50 bg-white -mx-4 px-4 pt-4 pb-2 md:static md:p-0 md:m-0 border-b border-slate-100 md:border-none shadow-sm md:shadow-none">
-                <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-4">
-                    
-                    <div class="flex items-start gap-3">
-                        <div class="brand-icon">
-                            <i class="fa-solid fa-book-open"></i>
-                        </div>
-                        <div>
-                            <h1 class="text-xl font-bold text-slate-900">지방공무원 복무 가이드</h1>
-                            <p class="text-xs text-slate-500 mb-2">('26.기준) 휴가, 출장, 유연근무, 시간외근무 참고자료 (by ST)</p> 
-                            
-                            <div class="flex flex-wrap gap-2 text-xs">
-                                <a href="https://www.law.go.kr/법령/지방공무원복무규정" target="_blank" class="law-link">
-                                    <i class="fa-solid fa-scale-balanced"></i> 복무 규정
-                                </a>
-                                <a href="https://www.law.go.kr/자치법규/광주광역시교육감소속지방공무원복무조례/(6700,20260420)" target="_blank" class="law-link">
-                                    <i class="fa-solid fa-gavel"></i> 복무 조례
-                                </a>
-                                <a href="https://www.law.go.kr/행정규칙/지방공무원복무에관한예규/(376,20260721)" target="_blank" class="law-link">
-                                    <i class="fa-solid fa-gavel"></i> 복무 예규
-                                </a>
-                                <a href="https://www.gen.go.kr/xboard/board.php?mode=view&number=455328&tbnum=362&sCat=0&page=1&keyset=&searchword=" target="_blank" class="law-link">
-                                    <i class="fa-solid fa-gavel"></i> 휴가업무요령
-                                </a>
-                                <a href="https://www.law.go.kr/행정규칙/지방공무원보수업무등처리지침/(377,20260730)" target="_blank" class="law-link">
-                                    <i class="fa-solid fa-scale-balanced"></i> 지방공무원보수지침
-                                </a>
-                                <a href="https://www.law.go.kr/행정규칙/공무원보수등의업무지침/(220,20260731)" target="_blank" class="law-link">
-                                    <i class="fa-solid fa-scale-balanced"></i> 공무원보수지침
-                                </a>                                
-                                <a href="https://www.law.go.kr/법령/공무원여비규정" target="_blank" class="law-link">
-                                    <i class="fa-solid fa-scale-balanced"></i> 여비 규정
-                                </a>          
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="flex flex-col md:items-end gap-2 mt-2 md:mt-0">
-                        <div class="flex flex-wrap gap-2">
-                            <a href="https://www.mois.go.kr/frt/sub/a03/similarCivilComplaint/screen.do" target="_blank" class="action-link">
-                                <i class="fa-solid fa-magnifying-glass"></i>행정안전부 <strong>유사민원</strong>
-                            </a>
-                            <a href="https://www.mpm.go.kr/mpm/minwon/minwonOnline/minwonSrch/" target="_blank" class="action-link">
-                                <i class="fa-solid fa-magnifying-glass"></i>인사혁신처 <strong>유사민원</strong>
-                            </a>                            
-                            <a href="https://help.neis.go.kr/jsp/mainSrs.jsp" target="_blank" class="action-link">
-                                <i class="fa-solid fa-magnifying-glass"></i>나이스 <strong>질의응답</strong>
-                            </a>                                
-                            <a href="https://sevendog7.github.io/edu/qa.html" target="_blank" class="action-link">
-                                <i class="fa-solid fa-clock"></i><strong>복무Q&A</strong>
-                            </a>
-                            <a href="https://notebook.google.com/notebook/ad1f4045-0d32-4bed-9d77-e1f2a45659b0/preview" target="_blank" class="action-link">
-                                <i class="fa-solid fa-clock"></i><strong>복무 챗봇</strong>
-                            </a>                                         
-                            <a href="https://www.gen.go.kr/xboard/board.php?mode=view&number=455813&tbnum=362&sCat=0&page=1&keyset=&searchword=" target="_blank" class="action-link">
-                                <i class="fa-solid fa-clock"></i><strong>질의응답사례집</strong>
-                            </a>                              
-                            <button onclick="window.print()" class="hidden md:inline-flex items-center gap-2 text-slate-500 hover:text-blue-600 transition-colors text-sm px-3 py-2">
-                                <i class="fa-solid fa-print"></i> 인쇄하기
-                            </button>
-                        </div>
-                    </div>
+    <div class="app">
+        <!-- ===== 사이드 레일 (데스크톱) ===== -->
+        <aside class="rail" aria-label="사이트 정보와 메뉴">
+            <div class="brand">
+                <div class="brand-mark" aria-hidden="true"><i class="fa-solid fa-book-open"></i></div>
+                <div>
+                    <h1>지방공무원 복무 가이드</h1>
+                    <p>('26.기준) 휴가, 출장, 유연근무, 시간외근무 참고자료 (by ST)</p>
                 </div>
             </div>
 
-            <!-- 4대 메인 카테고리 탭 -->
-            <div class="main-tab-bar">
-                <button onclick="switchMainTab('huga')" id="main-tab-huga" class="main-tab-btn main-tab-active">
-                    <i class="fa-solid fa-umbrella-beach"></i>휴가
-                </button>
-                <button onclick="switchMainTab('bokmu')" id="main-tab-bokmu" class="main-tab-btn">
-                    <i class="fa-solid fa-suitcase"></i>복무-출장
-                </button>
-                <button onclick="switchMainTab('you')" id="main-tab-you" class="main-tab-btn">
-                    <i class="fa-solid fa-business-time"></i>유연근무
-                </button>
-                <button onclick="switchMainTab('choga')" id="main-tab-choga" class="main-tab-btn">
-                    <i class="fa-solid fa-stopwatch"></i>시간외근무
-                </button>
+            <div>
+                <p class="rail-label" aria-hidden="true">NAVIGATION</p>
+                <div id="railNavSlot"></div>
             </div>
-        </div>
-    </header>
 
-    <!-- 메인 컨텐츠 영역 -->
-    <main class="max-w-5xl mx-auto px-4 py-8 min-h-screen">
+            <div id="railLinksSlot"></div>
+
+            <div class="sys-line mono" aria-hidden="true" style="margin-top:auto"><span class="sys-dot"></span><span>DUTY//OS · REF 2026</span></div>
+        </aside>
+
+        <div class="stage">
+            <!-- ===== 상단 바 ===== -->
+            <header class="topbar">
+                <div class="topbar-brand" aria-hidden="true">
+                    <div class="brand-mark"><i class="fa-solid fa-book-open"></i></div>
+                    <span>복무 가이드</span>
+                </div>
+                <div class="cmd" role="search">
+                    <label for="searchInput" class="sr-only">복무 가이드 검색</label>
+                    <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+                    <input type="search" id="searchInput" placeholder="검색 (예: 병가, 일비, 육아시간)" autocomplete="off" enterkeyhint="search" aria-describedby="searchStatus">
+                    <button type="button" id="searchClear" class="search-clear" aria-label="검색어 지우기"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+                    <kbd aria-hidden="true">/</kbd>
+                    <span id="searchStatus" class="sr-only" aria-live="polite"></span>
+                </div>
+                <div class="clock" aria-hidden="true"><div class="t" id="clockTime">--:--</div><div class="d" id="clockDate">----. --. --.</div></div>
+                <button type="button" class="icon-btn links-toggle" id="linksToggle" aria-controls="linksPanel" aria-expanded="false" aria-label="관련 법령 · 바로가기 열기"><i class="fa-solid fa-link" aria-hidden="true"></i></button>
+            </header>
+
+            <!-- ===== 메인 내비게이션 (레일에 배치되거나 모바일 도크로 표시) ===== -->
+            <nav class="dock" id="mainNav" aria-label="복무 분야">
+                <div class="nav-list" role="tablist" aria-label="복무 분야">
+                    <button type="button" role="tab" aria-selected="true" aria-controls="view-huga" onclick="switchMainTab('huga')" id="main-tab-huga" class="main-tab-btn main-tab-active">
+                        <span class="nav-code" aria-hidden="true">01</span><i class="fa-solid fa-umbrella-beach" aria-hidden="true"></i><span class="nav-label">휴가<small aria-hidden="true">LEAVE</small></span>
+                    </button>
+                    <button type="button" role="tab" aria-selected="false" tabindex="-1" aria-controls="view-bokmu" onclick="switchMainTab('bokmu')" id="main-tab-bokmu" class="main-tab-btn">
+                        <span class="nav-code" aria-hidden="true">02</span><i class="fa-solid fa-suitcase" aria-hidden="true"></i><span class="nav-label">복무-출장<small aria-hidden="true">DUTY · TRIP</small></span>
+                    </button>
+                    <button type="button" role="tab" aria-selected="false" tabindex="-1" aria-controls="view-you" onclick="switchMainTab('you')" id="main-tab-you" class="main-tab-btn">
+                        <span class="nav-code" aria-hidden="true">03</span><i class="fa-solid fa-business-time" aria-hidden="true"></i><span class="nav-label">유연근무<small aria-hidden="true">FLEX</small></span>
+                    </button>
+                    <button type="button" role="tab" aria-selected="false" tabindex="-1" aria-controls="view-choga" onclick="switchMainTab('choga')" id="main-tab-choga" class="main-tab-btn">
+                        <span class="nav-code" aria-hidden="true">04</span><i class="fa-solid fa-stopwatch" aria-hidden="true"></i><span class="nav-label">시간외근무<small aria-hidden="true">OVERTIME</small></span>
+                    </button>
+                </div>
+            </nav>
+
+            <!-- ===== 관련 법령 · 바로가기 (데스크톱: 레일 / 모바일: 하단 시트) ===== -->
+            <div class="scrim" id="scrim" aria-hidden="true"></div>
+            <div class="links-panel" id="linksPanel" aria-label="관련 법령 · 바로가기">
+                <div class="sheet-head">
+                    <h2>관련 법령 · 바로가기</h2>
+                    <button type="button" class="icon-btn" id="linksClose" aria-label="닫기"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+                </div>
+                <div class="links-group">
+                    <p class="rail-label">LAW · 법령 지침</p>
+                    <ul class="link-list">
+                        <li><a class="q-link" href="https://www.law.go.kr/법령/지방공무원복무규정" target="_blank" rel="noopener"><i class="fa-solid fa-scale-balanced" aria-hidden="true"></i>복무 규정<i class="fa-solid fa-arrow-up-right-from-square ext" aria-hidden="true"></i><span class="sr-only">(새 창)</span></a></li>
+                        <li><a class="q-link" href="https://www.law.go.kr/자치법규/광주광역시교육감소속지방공무원복무조례/(6700,20260420)" target="_blank" rel="noopener"><i class="fa-solid fa-gavel" aria-hidden="true"></i>복무 조례<i class="fa-solid fa-arrow-up-right-from-square ext" aria-hidden="true"></i><span class="sr-only">(새 창)</span></a></li>
+                        <li><a class="q-link" href="https://www.law.go.kr/행정규칙/지방공무원복무에관한예규/(376,20260721)" target="_blank" rel="noopener"><i class="fa-solid fa-gavel" aria-hidden="true"></i>복무 예규<i class="fa-solid fa-arrow-up-right-from-square ext" aria-hidden="true"></i><span class="sr-only">(새 창)</span></a></li>
+                        <li><a class="q-link" href="https://www.gen.go.kr/xboard/board.php?mode=view&number=455328&tbnum=362&sCat=0&page=1&keyset=&searchword=" target="_blank" rel="noopener"><i class="fa-solid fa-gavel" aria-hidden="true"></i>휴가업무요령<i class="fa-solid fa-arrow-up-right-from-square ext" aria-hidden="true"></i><span class="sr-only">(새 창)</span></a></li>
+                        <li><a class="q-link" href="https://www.law.go.kr/행정규칙/지방공무원보수업무등처리지침/(377,20260730)" target="_blank" rel="noopener"><i class="fa-solid fa-scale-balanced" aria-hidden="true"></i>지방공무원보수지침<i class="fa-solid fa-arrow-up-right-from-square ext" aria-hidden="true"></i><span class="sr-only">(새 창)</span></a></li>
+                        <li><a class="q-link" href="https://www.law.go.kr/행정규칙/공무원보수등의업무지침/(220,20260731)" target="_blank" rel="noopener"><i class="fa-solid fa-scale-balanced" aria-hidden="true"></i>공무원보수지침<i class="fa-solid fa-arrow-up-right-from-square ext" aria-hidden="true"></i><span class="sr-only">(새 창)</span></a></li>
+                        <li><a class="q-link" href="https://www.law.go.kr/법령/공무원여비규정" target="_blank" rel="noopener"><i class="fa-solid fa-scale-balanced" aria-hidden="true"></i>여비 규정<i class="fa-solid fa-arrow-up-right-from-square ext" aria-hidden="true"></i><span class="sr-only">(새 창)</span></a></li>
+                    </ul>
+                </div>
+                <div class="links-group">
+                    <p class="rail-label">REF · 질의 사례</p>
+                    <ul class="link-list">
+                        <li><a class="q-link" href="https://www.mois.go.kr/frt/sub/a03/similarCivilComplaint/screen.do" target="_blank" rel="noopener"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i><span>행정안전부 <strong>유사민원</strong></span><i class="fa-solid fa-arrow-up-right-from-square ext" aria-hidden="true"></i><span class="sr-only">(새 창)</span></a></li>
+                        <li><a class="q-link" href="https://www.mpm.go.kr/mpm/minwon/minwonOnline/minwonSrch/" target="_blank" rel="noopener"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i><span>인사혁신처 <strong>유사민원</strong></span><i class="fa-solid fa-arrow-up-right-from-square ext" aria-hidden="true"></i><span class="sr-only">(새 창)</span></a></li>
+                        <li><a class="q-link" href="https://help.neis.go.kr/jsp/mainSrs.jsp" target="_blank" rel="noopener"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i><span>나이스 <strong>질의응답</strong></span><i class="fa-solid fa-arrow-up-right-from-square ext" aria-hidden="true"></i><span class="sr-only">(새 창)</span></a></li>
+                        <li><a class="q-link" href="https://sevendog7.github.io/edu/qa.html" target="_blank" rel="noopener"><i class="fa-solid fa-comments" aria-hidden="true"></i><strong>복무Q&A</strong><i class="fa-solid fa-arrow-up-right-from-square ext" aria-hidden="true"></i><span class="sr-only">(새 창)</span></a></li>
+                        <li><a class="q-link" href="https://notebook.google.com/notebook/ad1f4045-0d32-4bed-9d77-e1f2a45659b0/preview" target="_blank" rel="noopener"><i class="fa-solid fa-robot" aria-hidden="true"></i><strong>복무 챗봇</strong><i class="fa-solid fa-arrow-up-right-from-square ext" aria-hidden="true"></i><span class="sr-only">(새 창)</span></a></li>
+                        <li><a class="q-link" href="https://www.gen.go.kr/xboard/board.php?mode=view&number=455813&tbnum=362&sCat=0&page=1&keyset=&searchword=" target="_blank" rel="noopener"><i class="fa-solid fa-book" aria-hidden="true"></i><strong>질의응답사례집</strong><i class="fa-solid fa-arrow-up-right-from-square ext" aria-hidden="true"></i><span class="sr-only">(새 창)</span></a></li>
+                        <li><button type="button" class="q-link" onclick="window.print()"><i class="fa-solid fa-print" aria-hidden="true"></i>인쇄하기</button></li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- 메인 컨텐츠 영역 -->
+                <main id="main" tabindex="-1">
         
         <!-- 검색 결과 영역 -->
-        <div id="search-results-area" class="hidden mb-8"></div>
+        <div id="search-results-area" class="hidden mb-8" role="region" aria-label="검색 결과"></div>
 
         <!-- ========================================== -->
         <!-- 1. [휴가] 탭 컨텐츠 -->
         <!-- ========================================== -->
-        <div id="view-huga" class="view-section">
-            <div class="huga-tab-wrap flex border-b border-slate-200 mb-6 overflow-x-auto whitespace-nowrap scrollbar-hide">
-                <button onclick="switchHugaSubTab('yeonga')" id="huga-tab-yeonga" class="huga-tab-btn huga-tab-active px-6 py-3">연가</button>
-                <button onclick="switchHugaSubTab('byeongga')" id="huga-tab-byeongga" class="huga-tab-btn px-6 py-3">병가</button>
-                <button onclick="switchHugaSubTab('gongga')" id="huga-tab-gongga" class="huga-tab-btn px-6 py-3">공가</button>
-                <button onclick="switchHugaSubTab('special')" id="huga-tab-special" class="huga-tab-btn px-6 py-3">특별휴가</button>
+        <div id="view-huga" class="view-section" role="tabpanel" aria-labelledby="main-tab-huga">
+            <div class="huga-tab-wrap" role="tablist" aria-label="휴가 종류">
+                <button type="button" role="tab" aria-selected="true" aria-controls="huga-content-area" onclick="switchHugaSubTab('yeonga')" id="huga-tab-yeonga" class="huga-tab-btn huga-tab-active"><span class="tab-code" aria-hidden="true">A1</span>연가</button>
+                <button type="button" role="tab" aria-selected="false" tabindex="-1" aria-controls="huga-content-area" onclick="switchHugaSubTab('byeongga')" id="huga-tab-byeongga" class="huga-tab-btn"><span class="tab-code" aria-hidden="true">A2</span>병가</button>
+                <button type="button" role="tab" aria-selected="false" tabindex="-1" aria-controls="huga-content-area" onclick="switchHugaSubTab('gongga')" id="huga-tab-gongga" class="huga-tab-btn"><span class="tab-code" aria-hidden="true">A3</span>공가</button>
+                <button type="button" role="tab" aria-selected="false" tabindex="-1" aria-controls="huga-content-area" onclick="switchHugaSubTab('special')" id="huga-tab-special" class="huga-tab-btn"><span class="tab-code" aria-hidden="true">A4</span>특별휴가</button>
             </div>
-            <div id="huga-content-area"></div>
+            <div id="huga-content-area" role="tabpanel" aria-labelledby="huga-title"></div>
         </div>
 
         <!-- ========================================== -->
         <!-- 2. [복무-출장] 탭 컨텐츠 -->
         <!-- ========================================== -->
-        <div id="view-bokmu" class="view-section hidden">
-            <div class="bg-blue-900 text-white rounded-lg p-6 mb-6 shadow-md">
-                <h1 class="text-xl font-bold"><i class="fas fa-book-reader mr-2"></i>지방공무원 복무 가이드</h1>
+        <div id="view-bokmu" class="view-section hidden" role="tabpanel" aria-labelledby="main-tab-bokmu">
+            <div class="page-banner mb-6" data-code="MODULE 02 · DUTY / TRIP">
+                <h1 class="text-xl font-bold"><i class="fas fa-book-reader mr-2" aria-hidden="true"></i>지방공무원 복무 가이드</h1>
                 <p class="text-xs text-blue-200 mt-1">근무일·공휴일 및 출장 규정 요약 (지방공무원 복무에 관한 예규 기반)</p>
             </div>
 
-            <nav class="bg-white shadow rounded-lg mb-6 flex overflow-hidden">
-                <button onclick="switchBokmuSubTab('work')" id="bokmu-tab-work" class="bokmu-tab-btn active flex-1 py-4 text-center text-gray-600 hover:bg-gray-50 transition-colors">
-                    <i class="fas fa-clock mr-2"></i>근무일과 공휴일
+            <div class="sub-tabs" role="tablist" aria-label="복무-출장 세부 메뉴">
+                <button onclick="switchBokmuSubTab('work')" id="bokmu-tab-work" type="button" role="tab" aria-selected="true" aria-controls="bokmu-content-work" class="bokmu-tab-btn active">
+                    <i class="fas fa-clock" aria-hidden="true"></i>근무일과 공휴일
                 </button>
-                <button onclick="switchBokmuSubTab('trip')" id="bokmu-tab-trip" class="bokmu-tab-btn flex-1 py-4 text-center text-gray-600 hover:bg-gray-50 transition-colors">
-                    <i class="fas fa-suitcase mr-2"></i>출장 & 여비
+                <button onclick="switchBokmuSubTab('trip')" id="bokmu-tab-trip" type="button" role="tab" aria-selected="false" tabindex="-1" aria-controls="bokmu-content-trip" class="bokmu-tab-btn">
+                    <i class="fas fa-suitcase" aria-hidden="true"></i>출장 & 여비
                 </button>
-            </nav>
+            </div>
 
-            <div id="bokmu-content-work" class="space-y-6 animate-fade-in searchable-container">
+            <div id="bokmu-content-work" class="space-y-6 searchable-container" role="tabpanel" aria-labelledby="bokmu-tab-work">
                 <section class="section-card bg-white rounded-xl shadow-md p-6 border border-gray-100">
                     <h2 class="text-xl font-bold text-gray-800 border-b pb-3 mb-4 flex items-center">
                         <span class="bg-blue-100 text-blue-800 p-2 rounded-lg mr-3"><i class="fas fa-business-time"></i></span>
@@ -604,7 +742,7 @@
                                 기관의 특수성이나 민원 편의를 위해 필요시 점심시간을 1시간 범위 내에서 달리 정할 수 있습니다. (예: 11:30~12:30)
                             </p>
                             <p class="text-gray-600">
-                                학교 근무시간:「광주광역시교육감 소속 지방공무원 복무 조례」제13조
+                                학교 근무시간:「광주광역시교육감 소속 지방공무원 복무 조례」제13조(옛 광주광역시교육청 조례, 통합 이후 지역별 적용 여부 추가 확인 필요)
                             </p>
                         </div>
                     </div>
@@ -622,12 +760,12 @@
                             <div class="bg-gray-50 p-3 rounded border">1월 1일</div>
                             <div class="bg-gray-50 p-3 rounded border">명절 (설날, 추석 전후 3일)</div>
                             <div class="bg-gray-50 p-3 rounded border">(기념일) 어린이날, 현충일</div>
-                            <div class="bg-gray-50 p-3 rounded border">석가탄신일, 성탄절, 노동절(`26.5.1.)</div>
+                            <div class="bg-gray-50 p-3 rounded border">석가탄신일, 성탄절, 노동절(5월 1일)</div>
                             <div class="bg-gray-50 p-3 rounded border md:col-span-2 lg:col-span-1">선거일 (임기만료 선거)</div>
                         </div>
                         <div class="bg-gray-50 p-3 rounded border text-sm text-center mt-2">
                             <span class="font-bold text-red-800 mr-2">[국경일]</span>
-                            「국경일에 관한 법률」에서 정한 국경일: 삼일절, 광복절, 개천절, 한글날, 제헌절(`26.5.11.)
+                            「국경일에 관한 법률」에서 정한 국경일: 삼일절, 제헌절, 광복절, 개천절, 한글날<br><span class="text-xs text-gray-500">※ 제헌절·노동절은 2026. 5. 11.부터 공휴일</span>
                         </div>
                     </div>
                 </section>
@@ -660,7 +798,7 @@
                             <ul class="list-none space-y-2 text-sm text-gray-600">
                                 <li class="flex items-start">
                                     <i class="fas fa-check text-green-500 mt-1 mr-2"></i>
-                                    <span><strong>시기:</strong> 원칙적으로 발생일 다음 근무일에 사용. (부득이한 경우 6주 이내 사용 가능)</span>
+                                    <span><strong>시기:</strong> 원칙적으로 근무한 날의 다음 정상근무일에 사용. (부득이한 경우 그 사유가 해소된 날부터 6주 이내 사용 가능, 복무규정 제4조제2항)</span>
                                 </li>
                                 <li class="flex items-start">
                                     <i class="fas fa-check text-green-500 mt-1 mr-2"></i>
@@ -687,7 +825,7 @@
                 </section>
             </div>
 
-            <div id="bokmu-content-trip" class="hidden space-y-6 animate-fade-in searchable-container">
+            <div id="bokmu-content-trip" class="hidden space-y-6 searchable-container" role="tabpanel" aria-labelledby="bokmu-tab-trip">
                 <section class="section-card bg-white rounded-xl shadow-md p-6 border border-gray-100">
                     <h2 class="text-xl font-bold text-gray-800 border-b pb-3 mb-4 flex items-center">
                         <span class="bg-indigo-100 text-indigo-800 p-2 rounded-lg mr-3"><i class="fas fa-map-marked-alt"></i></span>
@@ -739,7 +877,7 @@
                                 <tr class="bg-white border-b hover:bg-gray-50">
                                     <td class="px-6 py-4 font-bold text-purple-700">근무지 내 출장 (관내)</td>
                                     <td class="px-6 py-4">
-                                        1. 동일 시·군 및 섬 안에서의 출장<br>
+                                        1. 동일 시·군 및 섬(제주특별자치도 제외) 안에서의 출장<br>
                                         2. 또는 여행 거리가 <strong>12km 미만</strong>인 출장
                                     </td>
                                 </tr>
@@ -754,7 +892,7 @@
                         </table>
                     </div>
                     <div class="mt-3 text-xs text-gray-500">
-                        ※ 섬이라도 육로(다리)로 연결된 경우 같은 시·군으로 간주하여 관내로 볼 수 있음.
+                        ※ 섬이라도 육로(다리)로 연결된 경우 같은 시·군으로 간주하여 관내로 볼 수 있음.<br>※ 통합특별시는 종전 전라남도 관할구역의 시·군과 광주광역시를 각각 기준으로 적용(「공무원 여비 규정」 제18조제2항제1호, 2026. 6. 30. 개정)
                     </div>
                 </section>
 
@@ -836,7 +974,7 @@
                         <span class="bg-blue-100 text-blue-800 p-2 rounded-lg mr-3"><i class="fas fa-calculator"></i></span>
                         공무원 여비 규정 핵심 요약 (국내)
                     </h2>
-                    <p class="text-sm text-blue-600 mb-4 text-right"><a href="https://alldam.chungnam.go.kr/index.chungnam?menuCd=DOM_000000203005002000" target="_blank"><strong> 국내여비계산기 </strong>(클릭) </a>     <p class="text-sm text-gray-500 mb-4 text-right"><a href="https://www.law.go.kr/법령/공무원여비규정" target="_blank"><strong>「공무원 여비 규정」 </strong>(클릭) </a>        <a href="https://www.law.go.kr/행정규칙/공무원보수등의업무지침/(192,20250123)" target="_blank"><strong>「공무원보수 등의 업무지침」 </strong>(클릭) </a>        ※ 기준: 제2호(일반직 공무원 등) 기준</p>
+                    <p class="text-sm text-blue-600 mb-4 text-right"><a href="https://alldam.chungnam.go.kr/index.chungnam?menuCd=DOM_000000203005002000" target="_blank" rel="noopener"><strong> 국내여비계산기 </strong>(클릭) </a>     <p class="text-sm text-gray-500 mb-4 text-right"><a href="https://www.law.go.kr/법령/공무원여비규정" target="_blank" rel="noopener"><strong>「공무원 여비 규정」 </strong>(클릭) </a>        <a href="https://www.law.go.kr/행정규칙/공무원보수등의업무지침/(220,20260731)" target="_blank" rel="noopener"><strong>「공무원보수 등의 업무지침」 </strong>(클릭) </a>        ※ 기준: 제2호(일반직 공무원 등) 기준</p>
 
                     <div class="mb-6">
                         <h3 class="font-bold text-lg text-gray-700 mb-3 border-l-4 border-blue-500 pl-3">🏢 근무지 내 국내 출장 (관내)</h3>
@@ -892,7 +1030,7 @@
                                                 <li>항공/버스: 실비</li>
                                             </ul>
                                         </td>
-                                        <td class="p-3 border text-xs">할인 시 할인요금 지급, 자가용 이용 시 연료비/통행료 등<br> 동승자에게 운임지급하지 않음, 증빙서류(통행영수증, 출장지 소재 주유비 영수증, 주차영수증 등) 어려우면 현장사진(출장자, 차량, 출장지 포함)으로 근거 제출 가능 <br> 연료비: 여행거리(km)×유가÷연비 <br> <a href="https://www.opinet.co.kr/searRouteSelect.do" target="_blank"><strong>유가정보 오피넷</strong>(클릭)</a>   <a href="https://ev.or.kr/nportal/evcarInfo/initEvcarChargePrice.do" target="_blank"><strong>전기충전</strong>(클릭)</a>     <a href="https://www.h2nbiz.or.kr/rt/sts/pce/rtAmountInfo.do" target="_blank"><strong>수소충전</strong>(클릭)</a><br> 연비: 휘발유 11.97, 경유 12.52, LPG 8.83, 하이브리드 15.37, 프러그인하이브리드(연비10.61, 전비2.84), 전기 5.22, 수소 94.9  </td>
+                                        <td class="p-3 border text-xs">할인 시 할인요금 지급, 자가용 이용 시 연료비/통행료 등<br> 동승자에게 운임지급하지 않음, 증빙서류(통행영수증, 출장지 소재 주유비 영수증, 주차영수증 등) 어려우면 현장사진(출장자, 차량, 출장지 포함)으로 근거 제출 가능 <br> 연료비: 여행거리(km)×유가÷연비 <br> <a href="https://www.opinet.co.kr/searRouteSelect.do" target="_blank" rel="noopener"><strong>유가정보 오피넷</strong>(클릭)</a>   <a href="https://ev.or.kr/nportal/evcarInfo/initEvcarChargePrice.do" target="_blank" rel="noopener"><strong>전기충전</strong>(클릭)</a>     <a href="https://www.h2nbiz.or.kr/rt/sts/pce/rtAmountInfo.do" target="_blank" rel="noopener"><strong>수소충전</strong>(클릭)</a><br> 연비: 휘발유 11.97, 경유 12.52, LPG 8.83, 하이브리드 15.37, 프러그인하이브리드(연비10.61, 전비2.84), 전기 5.22, 수소 94.9  </td>
                                     </tr>
                                     <tr class="hover:bg-gray-50">
                                         <td class="p-3 border font-bold bg-gray-50">일비</td>
@@ -906,6 +1044,7 @@
                                                 <li>📍 서울: <strong>100,000원</strong></li>
                                                 <li>📍 광역시: <strong>80,000원</strong></li>
                                                 <li>📍 그 외: <strong>70,000원</strong></li>
+                                                <li class="text-xs">※ 통합특별시: 광주광역시 80,000원, 종전 전남 시·군 70,000원(별표 2 비고 5)</li>
                                             </ul>
                                         </td>
                                         <td class="p-3 border text-xs">실비 정산 원칙 (신용카드 등 증빙 필요)  <br> 제1호 대상자는 실비 지급 <br> 부득이한 사유로 상한액초과 지출시 상한액의 3/10을 넘지 않는 범위에서 추가지급 가능 <br> 친척집 숙박시 1박당 20,000원(관례상의 선물비용)</td>
@@ -929,26 +1068,26 @@
         <!-- ========================================== -->
         <!-- 3. [유연근무] 탭 컨텐츠 -->
         <!-- ========================================== -->
-<div id="view-you" class="view-section hidden searchable-container">
-    <header class="bg-edu-blue text-white p-6 shadow-md rounded-lg mb-6">
+<div id="view-you" class="view-section hidden searchable-container" role="tabpanel" aria-labelledby="main-tab-you">
+    <div class="page-banner mb-6" data-code="MODULE 03 · FLEX WORK">
         <div class="max-w-4xl mx-auto">
             <div class="flex items-center space-x-3">
                 <span class="bg-white text-edu-blue px-2 py-1 rounded text-xs font-bold">2025.7.1.기준</span>
                 <h1 class="text-xl font-bold text-slate-900">지방공무원 유연근무제 운영 가이드</h1>
             </div>
 <p class="text-sm font-bold text-slate-900 mt-2">
-    <a href="https://sevendog7.github.io/edu/UY.html" target="_blank" class="mr-3">
+    <a href="https://sevendog7.github.io/edu/UY.html" target="_blank" rel="noopener" class="mr-3">
         <strong style="color: #facc15 !important;"><사용자> 월별 자체점검</strong>(클릭)
     </a>    
-    <a href="https://sevendog7.github.io/edu/mon.html" target="_blank" class="mr-3">
+    <a href="https://sevendog7.github.io/edu/mon.html" target="_blank" rel="noopener" class="mr-3">
         <strong style="color: #facc15 !important;"><과서무>과 월별 점검표</strong>(클릭)
     </a>          
-    <a href="https://sevendog7.github.io/edu/BUY.html" target="_blank">
+    <a href="https://sevendog7.github.io/edu/BUY.html" target="_blank" rel="noopener">
         <strong style="color: #facc15 !important;"><과서무>반기별 보고서</strong>(클릭)
     </a>
 </p>
         </div>
-    </header>
+    </div>
 
             <div class="max-w-4xl mx-auto space-y-12">
                 <section class="bg-white p-6 rounded-lg shadow-sm border-l-4 border-blue-500">
@@ -1500,13 +1639,13 @@
         <!-- ========================================== -->
         <!-- 4. [시간외근무] 탭 컨텐츠 -->
         <!-- ========================================== -->
-        <div id="view-choga" class="view-section hidden searchable-container">
-            <header class="bg-blue-900 text-white p-6 shadow-lg rounded-t-lg mb-6">
+        <div id="view-choga" class="view-section hidden searchable-container" role="tabpanel" aria-labelledby="main-tab-choga">
+            <div class="page-banner mb-6" data-code="MODULE 04 · OVERTIME">
                 <div class="max-w-4xl mx-auto">
-                    <h1 class="text-xl font-bold text-slate-900"><i class="fas fa-clock mr-2"></i> 시간외근무(초과근무) & 수당 가이드</h1>
+                    <h1 class="text-xl font-bold text-slate-900"><i class="fas fa-clock mr-2" aria-hidden="true"></i> 시간외근무(초과근무) & 수당 가이드</h1>
                     <p class="text-blue-200">신규 공무원이 꼭 알아야 할 급여와 복무의 핵심 정리</p>
                 </div>
-            </header>
+            </div>
 
             <div class="max-w-4xl mx-auto space-y-8">
                 <section class="bg-white rounded-lg shadow-md p-6 mb-8">
@@ -1598,12 +1737,12 @@
                                         <tr class="bg-white border-b">
                                             <td class="px-4 py-2 font-medium border-r">관공서 공휴일</td>
                                             <td class="px-4 py-2">
-                                                일요일, 국경일(3·1절, 광복절, 개천절, 한글날), 1월 1일, 설날(3일), 석가탄신일, 어린이날, 현충일, 추석(3일), 기독탄신일(성탄절)
+                                                일요일, 국경일(3·1절, 제헌절, 광복절, 개천절, 한글날), 1월 1일, 설날(3일), 석가탄신일, 노동절(5월 1일), 어린이날, 현충일, 추석(3일), 기독탄신일(성탄절)<br><span class="text-xs text-gray-500">※ 제헌절·노동절은 2026. 5. 11.부터 공휴일(「관공서의 공휴일에 관한 규정」 제2조)</span>
                                             </td>
                                         </tr>
                                         <tr class="bg-gray-50 border-b">
                                             <td class="px-4 py-2 font-medium border-r">대체 공휴일</td>
-                                            <td class="px-4 py-2">공휴일이 다른 공휴일과 겹칠 경우 지정되는 휴일</td>
+                                            <td class="px-4 py-2">국경일·부처님 오신 날·노동절·어린이날·기독탄신일이 토·일요일과 겹치거나, 설날·추석 연휴가 일요일과 겹치거나, 평일에 다른 공휴일과 겹치는 경우 그 다음 첫 번째 비공휴일(「관공서의 공휴일에 관한 규정」 제3조)</td>
                                         </tr>
                                         <tr class="bg-white border-b">
                                             <td class="px-4 py-2 font-medium border-r">기타</td>
@@ -1631,37 +1770,59 @@
                     <h2 class="text-xl font-bold text-blue-800 mb-4 border-b pb-2">4. 나는 얼마를 받을까? (지급단가)</h2>
                     <div class="calc-box p-4 rounded text-center mb-4">
                         <p class="font-bold text-lg">시간당 단가 = 봉급기준액 × 1/209 × 150%</p>
+                        <p class="text-xs mt-1">봉급기준액 = 해당 계급 10호봉 봉급액의 55%(8급 이하 60%)</p>
                     </div>
                     
-                    <p class="mb-2 text-sm text-gray-700"><strong>2025년 기준 대략적인 단가 (일반직 기준):</strong></p>
+                    <p class="mb-2 text-sm text-gray-700"><strong>2026년 기준 단가 (일반직, 시간당):</strong></p>
                     <div class="overflow-x-auto">
                         <table class="w-full text-sm text-left text-gray-500 border">
                             <thead class="text-xs text-gray-700 uppercase bg-gray-100">
                                 <tr>
-                                    <th class="px-6 py-3 border">계급</th>
-                                    <th class="px-6 py-3 border">시간외수당(시간당)</th>
+                                    <th class="px-4 py-3 border">계급</th>
+                                    <th class="px-4 py-3 border">기준호봉 봉급액(10호봉)</th>
+                                    <th class="px-4 py-3 border">봉급기준액 비율</th>
+                                    <th class="px-4 py-3 border">시간외수당(시간당)</th>
                                 </tr>
                             </thead>
                             <tbody>
                                 <tr class="bg-white border-b">
-                                    <td class="px-6 py-4 font-medium text-gray-900">9급</td>
-                                    <td class="px-6 py-4">10,949원</td>
+                                    <td class="px-4 py-3 font-medium text-gray-900">9급</td>
+                                    <td class="px-4 py-3">2,542,700원</td>
+                                    <td class="px-4 py-3">60%</td>
+                                    <td class="px-4 py-3 font-bold text-blue-600">10,949원</td>
                                 </tr>
                                 <tr class="bg-gray-50 border-b">
-                                    <td class="px-6 py-4 font-medium text-gray-900">8급</td>
-                                    <td class="px-6 py-4">12,113원</td>
+                                    <td class="px-4 py-3 font-medium text-gray-900">8급</td>
+                                    <td class="px-4 py-3">2,813,000원</td>
+                                    <td class="px-4 py-3">60%</td>
+                                    <td class="px-4 py-3 font-bold text-blue-600">12,113원</td>
                                 </tr>
                                 <tr class="bg-white border-b">
-                                    <td class="px-6 py-4 font-medium text-gray-900">7급</td>
-                                    <td class="px-6 py-4">12,368원</td>
+                                    <td class="px-4 py-3 font-medium text-gray-900">7급</td>
+                                    <td class="px-4 py-3">3,133,300원</td>
+                                    <td class="px-4 py-3">55%</td>
+                                    <td class="px-4 py-3 font-bold text-blue-600">12,368원</td>
                                 </tr>
-                                 <tr class="bg-gray-50 border-b">
-                                    <td class="px-6 py-4 font-medium text-gray-900">6급</td>
-                                    <td class="px-6 py-4">13,692원</td>
+                                <tr class="bg-gray-50 border-b">
+                                    <td class="px-4 py-3 font-medium text-gray-900">6급</td>
+                                    <td class="px-4 py-3">3,468,700원</td>
+                                    <td class="px-4 py-3">55%</td>
+                                    <td class="px-4 py-3 font-bold text-blue-600">13,692원</td>
+                                </tr>
+                                <tr class="bg-white border-b">
+                                    <td class="px-4 py-3 font-medium text-gray-900">5급</td>
+                                    <td class="px-4 py-3">4,066,800원</td>
+                                    <td class="px-4 py-3">55%</td>
+                                    <td class="px-4 py-3 font-bold text-blue-600">16,053원</td>
                                 </tr>
                             </tbody>
                         </table>
                     </div>
+                    <ul class="list-disc ml-5 mt-3 text-xs text-gray-500 space-y-1">
+                        <li>계산식: 기준호봉 봉급액 × 봉급기준액 비율(8급 이하 60%, 7급 이상 55%) × 1/209 × 150%, 원 미만 절사</li>
+                        <li>기준호봉: 해당 계급 10호봉(「지방공무원 수당 등에 관한 규정」 별표 11), 봉급액: 「공무원보수규정」 별표 3(2026. 1. 2. 개정)</li>
+                        <li>단가 확인: <a href="https://www.law.go.kr/행정규칙/지방공무원보수업무등처리지침/(377,20260730)" target="_blank" rel="noopener"><strong>「지방공무원 보수업무 등 처리지침」</strong>(클릭)</a> · <a href="https://www.law.go.kr/법령/지방공무원수당등에관한규정/제15조" target="_blank" rel="noopener"><strong>「지방공무원 수당 등에 관한 규정」 제15조</strong>(클릭)</a> · <a href="https://www.law.go.kr/법령/공무원보수규정" target="_blank" rel="noopener"><strong>「공무원보수규정」 별표 3 봉급표</strong>(클릭)</a></li>
+                    </ul>
                 </section>
 
                 <section class="bg-white rounded-lg shadow-md p-6 mb-8">
@@ -1713,34 +1874,37 @@
                     </div>
                     <p class="text-sm font-bold text-gray-800">적발 시 불이익:</p>
                     <ul class="list-decimal ml-5 text-sm text-gray-700 mt-1">
-                        <li>부정 수령액 전액 환수 및 <strong>5배 가산 징수</strong></li>
-                        <li><strong>1년간 초과근무 명령 금지</strong> (수당 지급 정지)</li>
-                        <li>징계 의결 요구 (중징계 가능) 및 승진 제한</li>
+                        <li>부정 수령액 환수 및 <strong>수령액의 5배 가산 징수</strong></li>
+                        <li><strong>1년의 범위에서 적발 횟수에 따라 시간외근무명령 제외</strong> (수당 지급 정지)</li>
+                        <li>징계의결 요구 의무: 1회 적발액 50만원 이상 또는 2회 이상 적발 시 (「지방공무원 수당 등에 관한 규정」 제15조제8항)</li>
                     </ul>
                 </section>
             </div>
         </div>
     </main>
 
-    <!-- 통합 Footer -->
-    <footer class="bg-slate-100 py-8 border-t border-slate-200">
-        <div class="max-w-5xl mx-auto px-4 text-center text-slate-500 text-sm">
-            <p class="mb-2">본 자료는 교육 및 편의를 위해 요약된 자료입니다.</p>
-            <p>정확한 규정은 반드시 관련 법령 및 원문 지침을 확인하시기 바랍니다.</p>
-            <p>[byST] 2026 AI G.R.O.W.</p>
-            <button onclick="window.scrollTo({top: 0, behavior: 'smooth'})" class="mt-4 bg-slate-200 hover:bg-slate-300 px-4 py-2 rounded-full text-xs transition-colors">
-                <i class="fas fa-arrow-up mr-1"></i> 맨 위로
-            </button>
+            <footer class="site-footer">
+                <div class="footer-inner">
+                    <div>
+                        <p>본 자료는 교육 및 편의를 위해 요약된 자료입니다.</p>
+                        <p>정확한 규정은 반드시 관련 법령 및 원문 지침을 확인하시기 바랍니다.</p>
+                        <p class="sig">[byST] 2026 AI G.R.O.W.</p>
+                    </div>
+                    <button type="button" class="to-top" onclick="window.scrollTo({top: 0, behavior: 'smooth'}); document.getElementById('main').focus({preventScroll:true});">
+                        <i class="fas fa-arrow-up" aria-hidden="true"></i> 맨 위로
+                    </button>
+                </div>
+            </footer>
         </div>
-    </footer>
+    </div>
 
-    <!-- Scripts (original logic preserved exactly) -->
+    <!-- Scripts -->
     <script>
         const leaveData = {
             yeonga: {
                 title: "연가",
                 description: "정신적·신체적 휴식을 취함으로써 근무능률을 유지하고 개인생활의 편의를 위하여 사용하는 휴가",
-                laws: "지방공무원 복무규정 제7조, 광주광역시교육감 소속 지방공무원 복무 조례 제17조, 지방공무원 복무에 관한 예규 p.70",
+                laws: "지방공무원 복무규정 제7조, 광주광역시교육감 소속 지방공무원 복무 조례 제17조(옛 광주광역시교육청 조례, 통합 이후 적용 여부 추가 확인 필요), 지방공무원 복무에 관한 예규 p.70",
                 items: [
                     {
                         title: "재직기간별 연가 일수",
@@ -1804,7 +1968,7 @@
                         content: `
                             <ul class="list-disc pl-5 space-y-2 text-slate-700 text-sm">
                                 <li><strong>연가 가산 (최대 2일):</strong> 병가를 쓰지 않은 경우(+1일), 연가보상비를 못 받고 남은 연가가 있는 경우(+1일)</li>
-                                <li><strong>연가 공제:</strong> 결근(퇴직준비연수 포함), 병가(15일 초과시 1개월), 정직, 직위해제 기간 등 사실상 직무에 종사하지 않은 기간이 있으면 연가 일수에서 공제됩니다.</li>
+                                <li><strong>연가 공제:</strong> 결근·정직·직위해제 일수 및 강등으로 직무에 종사하지 못한 일수는 연가 일수에서 뺍니다(복무규정 제7조의2제1항). 휴직, 퇴직준비 연수, 1개월 이상 교육훈련, 병가 등 사실상 직무에 종사하지 않은 기간이 있으면 종사 기간 비율로 연가 일수를 산정합니다(같은 조 제2항·제3항, 종사 기간 15일 이상은 1개월로 계산).</li>
                                 <li><strong>지각/조퇴/외출:</strong> 지각-조퇴-외출-반일연가 누계 8시간을 연가 1일로 계산하여 공제합니다. 잔여시간은 다음연도로 이월,저축</li>
                                 <li><strong>반일연가:</strong> 반일연가는 14시를 기준으로 오전 오후로 구분</li>
                             </ul>
@@ -1838,10 +2002,9 @@
                         icon: "fa-file-medical",
                         content: `
                             <ul class="list-disc pl-5 space-y-2 text-slate-700 text-sm">
-                                <li><strong>진단서 미제출:</strong> 연간 누계 <strong>6일</strong>까지 가능 (단, 진단서 미제출 병가일수는 연가에서 공제될 수 있음 확인 필요)</li>
+                                <li><strong>진단서 미제출:</strong> 연간 누계 <strong>6일</strong>까지 가능 (진단서 없이 연 6일을 초과한 병가 일수는 연가에서 공제, 복무규정 제7조의2제7항)</li>
                                 <li><strong>진단서 필수: 의료법 제17조에 의해 교부된 진단서여야함(소견서 아님)</strong> 
                                     <ul class="list-none pl-2 mt-1 space-y-1 text-slate-500">
-                                        <li>- 병가가 <strong>7일 이상</strong> 연속될 때</li>
                                         <li>- 병가 전체 합산 연간 누계가 <strong>6일을 초과</strong>할 때</li>
                                         <li>- 동일 사유 병가는 최초 진단서로 갈음(1년 단위) 가능(단, 동일 사유 여부는 승인권자가 확인 결정)</li>
                                         <li>- 진단서를 제출하지 못할 시 연가 활용(복무 예규 p.87)</li>
@@ -1873,8 +2036,8 @@
                             { name: "외국어능력시험 응시", detail: "", sub: "(지방공무원교육훈련법 시행령 제31조)" },
                             { name: "천재지변, 교통차단 등으로 출근 불가능", detail: "", sub: "" },
                             { name: "올림픽, 체전 등 국가 지방단위 행사", detail: "", sub: "행사참가는 각급기관의 장이 선수,심판 등 공가활용이 불가피하다고 인정되는 경우에 한함" },
-                            { name: "교섭위원 등 참석, 연 1회(공무원노조법) / 노동조합 회계감사, 연 2회", detail: "", sub: "" },
-                            { name: "원격지 전보발령 부임 시", detail: "", sub: "해당없음(원 소속기관에서 발령지로 이동시 가장 빠른 교통수단으로 편도 4시간 이상 소요되는 등)" },
+                            { name: "단체교섭 교섭위원 참석 / 대의원회 참석(연 1회) / 노동조합 회계감사(연 2회)(공무원노조법)", detail: "", sub: "" },
+                            { name: "원격지 전보발령 부임 시", detail: "", sub: "원격지 판단: 원 소속기관에서 발령지로 이동 시 가장 빠른 교통수단으로 편도 4시간 이상 소요되는 경우 등" },
                             { name: "예방접종 감염검사 (검역감염병 등)", detail: "", sub: "감염병 예방접종은 1급 법정감염병에 한정(독감, 인플루엔자는 미해당)" }
                         ]
                     }
@@ -1883,7 +2046,7 @@
             special: {
                 title: "특별휴가",
                 description: "사회통념 및 관례상 특별한 사유가 있는 경우 부여 - 지방공무원 복무규정에서 정하지 아니하는 사항은 광주광역시교육감 소속 지방공무원 복무 조례를 따름, 공로연수 중 특별휴가를 사용해 해외여행을 가는 것은 국민정서에 부합하지 않음(교육부 답변), 경조사 사유시 기관대표 2명까지만 출장 가능(복무 예규 p.65)",
-                laws: "지방공무원 복무규정 제7조의7, 광주광역시교육감 소속 지방공무원 복무 조례 제21조, 지방공무원 복무에 관한 예규 p.91",
+                laws: "지방공무원 복무규정 제7조의7, 광주광역시교육감 소속 지방공무원 복무 조례 제21조(옛 광주광역시교육청 조례, 통합 이후 적용 여부 추가 확인 필요. 옛 전남 지역은 「전라남도교육감 소속 지방공무원 복무 조례」 확인), 지방공무원 복무에 관한 예규 p.91",
                 categories: [
                     {
                         id: "경조사",
@@ -1924,13 +2087,13 @@
                         id: "출산육아",
                         name: "출산/육아",
                         leaves: [
-                            { name: "출산휴가(예규 p.93)", detail: "출산 전후 90일 (다태아 120일), 분할 불가", sub: "출산 후 45일(다태아 60일) 이상 확보 필요, (단, 사산경험, 40세이상 등은 출산전 44일 범위에서 분할 가능)" },
+                            { name: "출산휴가(예규 p.93)", detail: "출산 전후 90일 (미숙아 100일, 다태아 120일), 분할 불가", sub: "출산 후 45일(다태아 60일) 이상 확보 필요, (단, 사산경험, 40세이상 등은 출산전 44일(다태아 59일) 범위에서 분할 가능) (복무규정 제7조의7제3항, 2025. 2. 11. 개정)" },
                             { name: "유산·사산휴가(예규 p.94)", detail: "임신기간에 따라 10-90일, 배우자 3일", sub: "15주 이내 10일, 16주~21주 이내 30일, 22주~27주 이내 60일, 28주 이상 90일 - 배우자의 유산사산휴가 (3일, 1회분할 가능)" },
                             { name: "난임치료시술휴가(예규 p.95)", detail: "시술할 때마다 최대 4일, 남성공무원 1일(채취일)", sub: "인공수정 등 시술 시마다 총 2일, 동결보존 체외수정 시술 시마다 총 3일, 난자채취 체외수정 시술시마다 총 4일" },
                             { name: "난임치료동행휴가(조례)", detail: "남성 최대 4일", sub: "남성공무원이 배우자 난임치료에 동행시(증빙서류: 난임 시술 진단서, 진료확인서 등)" },
-                            { name: "모성보호시간(예규 p.96)", detail: "1일 2시간(시간외근무 금지)", sub: "임신 중인 여성공무원 전체 기간(1일 최소 4시간 이상 근무 필요), 모성보호시간 중 초과근무 및 육아시간 사용 불가" },
+                            { name: "모성보호시간(예규 p.96)", detail: "1일 2시간 범위", sub: "임신 중인 여성공무원 전체 기간(1일 최소 4시간 이상 근무 필요), 임신 12주 이내 또는 32주 이후 신청 시 허가 의무, 모성보호시간 중 초과근무 및 육아시간 사용 불가, 임신 중 공무원에게는 21:00~08:00 및 토요일·공휴일 근무명령 불가(본인 신청 시 예외, 복무규정 제4조제3항)" },
                             { name: "육아시간(예규 p.97)", detail: "1일 2시간 이내 (36개월 범위)", sub: "8세 이하 또는 초2 이하 자녀, 임신중에는 모성보호시간-출산후에는 육아시간 사용(육아시간과 모성보호시간 중복 불가, 1일 최소 4시간 이상 근무 필요- 미충족시 연가처리), 육아시간 중 초과근무 가능(지방공무원보수지침 p.339)" },
-                            { name: "가족돌봄휴가(예규 p.99)", detail: "연간 10일 (무급 원칙, 유급 예외)", sub: "유급: 기본 2일 + 가산 1일<2명이상 자녀, 장애인 자녀, 한부모가족>, 유급은 시간분할 가능, 무급은 일단위로만 사용 가능<br> 휴업(방학)-휴원-휴교/공식행사(입학식-예비소집, 졸업식, 학예회, 운동회, 참여수업 및 상담/미성년 자녀 병원 등 - 어린이집 등 졸업 후 상급학교 입학 전 (손)자녀 돌봄시에도 허용 <br> 자녀 1인당 2일이 아니라, 공무원 1인당 기준으로 부부 공무원인 경우 부모 각각 2일 따로 휴가 가능" },
+                            { name: "가족돌봄휴가(예규 p.99)", detail: "연간 10일 (무급 원칙, 유급 예외)", sub: "유급: 자녀 돌봄은 자녀 수에 1일을 더한 일수(장애인 자녀가 있거나 한부모가족인 경우 1일 추가)(복무규정 제7조의7제10항, 2026. 6. 23. 개정), 유급은 시간분할 가능, 무급은 일단위로만 사용 가능<br> 휴업(방학)-휴원-휴교/공식행사(입학식-예비소집, 졸업식, 학예회, 운동회, 참여수업 및 상담/미성년 자녀 병원 등 - 어린이집 등 졸업 후 상급학교 입학 전 (손)자녀 돌봄시에도 허용, 질병·사고·노령 등으로 조부모·외조부모·부모(배우자 부모 포함)·배우자·자녀·손자녀를 돌보는 경우에도 사용 가능 <br> 유급일수는 공무원 1인당 기준으로 산정하며, 부부 공무원인 경우 각자 사용 가능" },
                              { name: "여성보건휴가(예규 p.101)", detail: "월 1일 (무급)", sub: "생리 기간 중 휴식" },
                             { name: "임신검진휴가(예규 p.101)", detail: "임신기간 중 10일 이내", sub: "임신 기간 중 분할 사용 가능" },
                             { name: "임신검진 동행휴가(예규 p.104)", detail: "임신기간 중 10일 이내", sub: "남성공무원이 배우자 임신검진에 동행 시(반일, 또는 1일단위)" },
@@ -1998,133 +2161,294 @@
         let currentMainTab = 'huga';
         let currentHugaTab = 'yeonga';
         let currentHugaSpecialCat = '경조사';
-  
+        let currentBokmuTab = 'work';
+        const MAIN_TABS = ['huga', 'bokmu', 'you', 'choga'];
+        const HUGA_TABS = ['yeonga', 'byeongga', 'gongga', 'special'];
+        const HUGA_CODES = { yeonga: 'A1 · ANNUAL', byeongga: 'A2 · SICK', gongga: 'A3 · OFFICIAL', special: 'A4 · SPECIAL' };
+        const BOKMU_TABS = ['work', 'trip'];
+        const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const scrollBehavior = reduceMotion ? 'auto' : 'smooth';
+        const desktopMQ = window.matchMedia('(min-width: 1024px)');
 
-        document.addEventListener('DOMContentLoaded', () => {
-            renderHugaContent();
-            if (window.lucide) lucide.createIcons();
-                        
-            document.getElementById('searchInput').addEventListener('input', (e) => {
-                const keyword = e.target.value.toLowerCase().trim();
-                const resultArea = document.getElementById('search-results-area');
-                
-                if (keyword.length > 0) {
-                    performGlobalSearch(keyword);
-                    resultArea.classList.remove('hidden');
-                } else {
-                    resultArea.classList.add('hidden');
-                    resultArea.innerHTML = '';
-                }
-            });
-        });
+        /* ---------- 유틸 ---------- */
+        const stripHtml = (html) => { const d = document.createElement('div'); d.innerHTML = html || ''; return (d.textContent || '').replace(/\s+/g, ' ').trim(); };
+        const escapeHtml = (s) => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+        const escapeRe = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        const markKeyword = (text, keyword) => escapeHtml(text).replace(new RegExp(escapeRe(escapeHtml(keyword)), 'gi'), m => `<mark>${m}</mark>`);
+        const pad2 = (n) => String(n).padStart(2, '0');
 
-        function switchMainTab(tabId) {
-            currentMainTab = tabId;
-            document.querySelectorAll('.main-tab-btn').forEach(btn => {
-                btn.classList.remove('main-tab-active');
-            });
-            document.getElementById(`main-tab-${tabId}`).classList.add('main-tab-active');
-            document.querySelectorAll('.view-section').forEach(el => el.classList.add('hidden'));
-            document.getElementById(`view-${tabId}`).classList.remove('hidden');
-            window.scrollTo({ top: 0, behavior: 'smooth' });
+        /* ---------- 반응형 배치: 데스크톱은 레일, 모바일은 도크·시트 ---------- */
+        function placeShell() {
+            const nav = document.getElementById('mainNav');
+            const links = document.getElementById('linksPanel');
+            if (desktopMQ.matches) {
+                document.getElementById('railNavSlot').appendChild(nav);
+                document.getElementById('railLinksSlot').appendChild(links);
+                nav.classList.remove('dock');
+                closeLinks(false);
+            } else {
+                const stage = document.querySelector('.stage');
+                const topbar = document.querySelector('.topbar');
+                topbar.after(nav);
+                nav.after(document.getElementById('scrim'));
+                document.getElementById('scrim').after(links);
+                nav.classList.add('dock');
+            }
         }
 
-        function switchHugaSubTab(tabId) {
+        /* 모바일 바로가기 시트 */
+        let lastFocus = null;
+        function openLinks() {
+            lastFocus = document.activeElement;
+            document.body.classList.add('links-open');
+            document.getElementById('linksToggle').setAttribute('aria-expanded', 'true');
+            const panel = document.getElementById('linksPanel');
+            panel.setAttribute('role', 'dialog');
+            panel.setAttribute('aria-modal', 'true');
+            setTimeout(() => document.getElementById('linksClose').focus(), 50);
+        }
+        function closeLinks(restore = true) {
+            if (!document.body.classList.contains('links-open')) return;
+            document.body.classList.remove('links-open');
+            document.getElementById('linksToggle').setAttribute('aria-expanded', 'false');
+            const panel = document.getElementById('linksPanel');
+            panel.removeAttribute('role'); panel.removeAttribute('aria-modal');
+            if (restore && lastFocus) lastFocus.focus();
+        }
+
+        /* ---------- 시계 ---------- */
+        function tickClock() {
+            const now = new Date();
+            const days = ['일', '월', '화', '수', '목', '금', '토'];
+            document.getElementById('clockTime').textContent = `${pad2(now.getHours())}:${pad2(now.getMinutes())}`;
+            document.getElementById('clockDate').textContent = `${now.getFullYear()}. ${now.getMonth() + 1}. ${now.getDate()}.(${days[now.getDay()]})`;
+        }
+
+        /* ---------- 등장 모션 ---------- */
+        function reveal(nodes) {
+            if (reduceMotion) return;
+            [...nodes].slice(0, 14).forEach((el, i) => {
+                el.classList.remove('reveal');
+                void el.offsetWidth;
+                el.style.setProperty('--i', i);
+                el.classList.add('reveal');
+            });
+        }
+        function revealView(tabId) {
+            const view = document.getElementById(`view-${tabId}`);
+            if (tabId === 'huga') return;
+            const visible = [...view.querySelectorAll('.page-banner, section')].filter(el => el.offsetParent !== null && !el.parentElement.closest('section'));
+            reveal(visible);
+        }
+
+        /* ---------- 주소(해시) 연동 ---------- */
+        function currentHash() {
+            if (currentMainTab === 'huga') return `#huga/${currentHugaTab}`;
+            if (currentMainTab === 'bokmu') return `#bokmu/${currentBokmuTab}`;
+            return `#${currentMainTab}`;
+        }
+        function syncHash() {
+            const h = currentHash();
+            if (location.hash !== h) history.pushState(null, '', h);
+        }
+        function applyHash() {
+            const [main, sub] = decodeURIComponent(location.hash.replace('#', '')).split('/');
+            if (!MAIN_TABS.includes(main)) return false;
+            switchMainTab(main, { silent: true, noScroll: true });
+            if (main === 'huga' && HUGA_TABS.includes(sub)) switchHugaSubTab(sub, { silent: true });
+            if (main === 'bokmu' && BOKMU_TABS.includes(sub)) switchBokmuSubTab(sub, { silent: true });
+            return true;
+        }
+
+        /* ---------- 탭 전환 ---------- */
+        function setTabState(selector, activeId, activeClass) {
+            document.querySelectorAll(selector).forEach(btn => {
+                const on = btn.id === activeId;
+                btn.classList.toggle(activeClass, on);
+                btn.setAttribute('aria-selected', on ? 'true' : 'false');
+                btn.tabIndex = on ? 0 : -1;
+            });
+        }
+
+        function switchMainTab(tabId, opts = {}) {
+            currentMainTab = tabId;
+            setTabState('.main-tab-btn', `main-tab-${tabId}`, 'main-tab-active');
+            document.querySelectorAll('.view-section').forEach(el => el.classList.add('hidden'));
+            document.getElementById(`view-${tabId}`).classList.remove('hidden');
+            if (!opts.noScroll) window.scrollTo({ top: 0, behavior: scrollBehavior });
+            if (!opts.silent) syncHash();
+            revealView(tabId);
+            requestAnimationFrame(markScrollables);
+        }
+
+        function switchHugaSubTab(tabId, opts = {}) {
             currentHugaTab = tabId;
-            document.querySelectorAll('.huga-tab-btn').forEach(btn => btn.classList.remove('huga-tab-active'));
-            document.getElementById(`huga-tab-${tabId}`).classList.add('huga-tab-active');
+            setTabState('.huga-tab-btn', `huga-tab-${tabId}`, 'huga-tab-active');
             if (tabId === 'gongga') currentHugaSpecialCat = 'gongga_list';
             else if (tabId === 'special') currentHugaSpecialCat = '경조사';
             renderHugaContent();
+            if (!opts.silent) syncHash();
         }
 
         function switchHugaSpecialCat(catId) {
+            const hadFocus = document.activeElement && document.activeElement.classList.contains('cat-btn');
             currentHugaSpecialCat = catId;
-            renderHugaContent();
+            renderHugaContent({ cardsOnly: true });
+            if (hadFocus) {
+                const btn = document.querySelector(`.cat-btn[data-cat="${CSS.escape(catId)}"]`);
+                if (btn) btn.focus({ preventScroll: true });
+            }
         }
 
-        function switchBokmuSubTab(tabId) {
+        function switchBokmuSubTab(tabId, opts = {}) {
+            currentBokmuTab = tabId;
             document.getElementById('bokmu-content-work').classList.add('hidden');
             document.getElementById('bokmu-content-trip').classList.add('hidden');
-            document.querySelectorAll('.bokmu-tab-btn').forEach(btn => btn.classList.remove('active'));
             document.getElementById(`bokmu-content-${tabId}`).classList.remove('hidden');
-            document.getElementById(`bokmu-tab-${tabId}`).classList.add('active');
+            setTabState('.bokmu-tab-btn', `bokmu-tab-${tabId}`, 'active');
+            if (!opts.silent) syncHash();
+            reveal(document.querySelectorAll(`#bokmu-content-${tabId} > section`));
+            requestAnimationFrame(markScrollables);
         }
 
-        function renderHugaContent() {
+        function enableArrowKeys() {
+            document.querySelectorAll('[role="tablist"]').forEach(list => {
+                list.addEventListener('keydown', (e) => {
+                    const tabs = [...list.querySelectorAll('[role="tab"]')];
+                    const i = tabs.indexOf(document.activeElement);
+                    if (i < 0) return;
+                    const vertical = list.closest('.rail') !== null;
+                    const nextKey = vertical ? ['ArrowDown', 'ArrowRight'] : ['ArrowRight'];
+                    const prevKey = vertical ? ['ArrowUp', 'ArrowLeft'] : ['ArrowLeft'];
+                    let next = null;
+                    if (nextKey.includes(e.key)) next = tabs[(i + 1) % tabs.length];
+                    else if (prevKey.includes(e.key)) next = tabs[(i - 1 + tabs.length) % tabs.length];
+                    else if (e.key === 'Home') next = tabs[0];
+                    else if (e.key === 'End') next = tabs[tabs.length - 1];
+                    if (next) { e.preventDefault(); next.focus(); next.click(); }
+                });
+            });
+        }
+
+        /* ---------- 휴가 모듈 렌더링 ---------- */
+        function renderHugaContent(opts = {}) {
             const container = document.getElementById('huga-content-area');
             const data = leaveData[currentHugaTab];
+
+            if (opts.cardsOnly && (currentHugaTab === 'special' || currentHugaTab === 'gongga')) {
+                const cat = data.categories.find(c => c.id === currentHugaSpecialCat) || data.categories[0];
+                document.querySelectorAll('.cat-btn').forEach(b => b.setAttribute('aria-pressed', b.dataset.cat === cat.id ? 'true' : 'false'));
+                const grid = document.getElementById('leaveGrid');
+                grid.innerHTML = leaveCards(cat);
+                reveal(grid.children);
+                return;
+            }
+
             let html = `
-                    <div class="mb-6">
-                    <h2 class="text-2xl font-bold text-slate-800 mb-2">${data.title}</h2>
-                    <p class="text-slate-600">${data.description}</p>
-                    <p class="text-xs text-slate-500 mt-2 font-medium bg-slate-100 inline-block px-2 py-1 rounded" style="background:var(--bg-select)!important;color:var(--text-muted)!important;border-radius:var(--radius-sm);box-shadow:var(--nm-in-sm);">
-                        <i class="fa-solid fa-gavel mr-1" style="color:var(--accent);"></i>${data.laws}
-                    </p>
+                <div class="module-head">
+                    <span class="module-code" aria-hidden="true">MODULE 01 · LEAVE / ${HUGA_CODES[currentHugaTab]}</span>
+                    <h2 id="huga-title">${data.title}</h2>
+                    <p class="desc">${data.description}</p>
+                    <p class="law-chip"><i class="fa-solid fa-gavel" aria-hidden="true"></i><span><span class="sr-only">근거: </span>${data.laws}</span></p>
                 </div>
             `;
 
             if (currentHugaTab === 'special' || currentHugaTab === 'gongga') {
+                const cat = data.categories.find(c => c.id === currentHugaSpecialCat) || data.categories[0];
                 html += `
-                    <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
-                        <div class="space-y-1">
-                            ${data.categories.map(cat => `
-                                <button onclick="switchHugaSpecialCat('${cat.id}')" 
-                                    class="w-full text-left px-4 py-3 rounded-lg text-sm transition-all ${currentHugaSpecialCat === cat.id ? 'sub-tab-active shadow-sm' : 'text-slate-600 hover:bg-slate-100'}">
-                                    ${cat.name}
+                    <div class="grid grid-cols-1 md:grid-cols-4 gap-4 md:gap-6">
+                        <div class="cat-list" role="group" aria-label="${data.title} 분류">
+                            ${data.categories.map(c => `
+                                <button type="button" class="cat-btn" data-cat="${c.id}" aria-pressed="${c.id === cat.id}" onclick="switchHugaSpecialCat('${c.id}')">
+                                    <span>${c.name}</span><span class="cnt" aria-label="${c.leaves.length}건">[${pad2(c.leaves.length)}]</span>
                                 </button>
                             `).join('')}
                         </div>
-                        <div class="md:col-span-3 grid grid-cols-1 sm:grid-cols-2 gap-4">
-                            ${data.categories.find(c => c.id === currentHugaSpecialCat).leaves.map(leave => `
-                                <div class="card-hover p-5" style="border-radius:var(--radius);">
-                                    <h3 class="font-bold text-lg mb-2" style="color:var(--text-primary);">${leave.name}</h3>
-                                    ${leave.detail ? `<div class="font-bold mb-1" style="color:var(--accent);">${leave.detail}</div>` : ''}
-                                    <div class="text-sm leading-relaxed" style="color:var(--text-secondary);">${leave.sub}</div>
-                                </div>
-                            `).join('')}
+                        <div id="leaveGrid" class="md:col-span-3 grid grid-cols-1 xl:grid-cols-2 gap-3 md:gap-4" aria-live="polite">
+                            ${leaveCards(cat)}
                         </div>
                     </div>`;
             } else {
-                html += `<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                html += `<div class="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6" id="leaveGrid">
                     ${data.items.map(item => `
-                        <div class="nm-card" style="padding:24px;">
+                        <article class="nm-card">
                             <div class="flex items-center gap-3 mb-4">
-                                <div class="w-10 h-10 rounded-full flex items-center justify-center" style="background:var(--bg-select);box-shadow:var(--nm-in-sm);color:var(--accent);"><i class="fa-solid ${item.icon}"></i></div>
-                                <h3 class="font-bold text-xl" style="color:var(--text-primary);">${item.title}</h3>
+                                <span class="hex" aria-hidden="true"><i class="fa-solid ${item.icon}"></i></span>
+                                <h3 class="font-bold text-lg md:text-xl">${item.title}</h3>
                             </div>
                             <div>${item.content}</div>
-                        </div>
+                        </article>
                     `).join('')}
                 </div>`;
             }
             container.innerHTML = html;
+            reveal([container.querySelector('.module-head'), ...document.getElementById('leaveGrid').children]);
+            requestAnimationFrame(markScrollables);
         }
 
+        function leaveCards(cat) {
+            return cat.leaves.map((leave, i) => `
+                <article class="leave-card">
+                    <span class="idx" aria-hidden="true">${pad2(i + 1)}</span>
+                    <h3>${leave.name}</h3>
+                    ${leave.detail ? `<div class="detail">${leave.detail}</div>` : ''}
+                    ${leave.sub ? `<div class="sub">${leave.sub}</div>` : ''}
+                </article>
+            `).join('');
+        }
+
+        /* ---------- 가로 스크롤 표 안내 ---------- */
+        function markScrollables() {
+            document.querySelectorAll('main .overflow-x-auto, main .table-container').forEach(box => {
+                if (box.offsetParent === null) return;
+                const overflow = box.scrollWidth > box.clientWidth + 2;
+                let hint = box.previousElementSibling;
+                if (!hint || !hint.classList.contains('scroll-hint')) {
+                    hint = document.createElement('p');
+                    hint.className = 'scroll-hint';
+                    hint.setAttribute('aria-hidden', 'true');
+                    hint.innerHTML = '<i class="fa-solid fa-arrows-left-right"></i> 표를 좌우로 밀어서 보세요';
+                    box.parentNode.insertBefore(hint, box);
+                }
+                hint.classList.toggle('show', overflow);
+                if (overflow) {
+                    box.tabIndex = 0;
+                    box.setAttribute('role', 'region');
+                    box.setAttribute('aria-label', '좌우로 스크롤되는 표');
+                } else {
+                    box.removeAttribute('tabindex'); box.removeAttribute('role'); box.removeAttribute('aria-label');
+                }
+            });
+        }
+
+        /* ---------- 통합 검색 ---------- */
         function performGlobalSearch(keyword) {
             const results = [];
-            
+            const kw = keyword.toLowerCase();
+            const has = (text) => (text || '').toLowerCase().includes(kw);
+
             Object.keys(leaveData).forEach(key => {
                 const cat = leaveData[key];
                 if (key === 'special' || key === 'gongga') {
                     cat.categories?.forEach(c => c.leaves.forEach(l => {
-                        if (l.name.includes(keyword) || l.sub.includes(keyword)) {
-                            results.push({ 
-                                type: '휴가 > ' + c.name, 
-                                title: l.name, 
-                                snippet: l.sub, 
-                                action: () => { switchMainTab('huga'); switchHugaSubTab(key); switchHugaSpecialCat(c.id); } 
+                        const sub = stripHtml(l.sub), detail = stripHtml(l.detail);
+                        if (has(l.name) || has(sub) || has(detail)) {
+                            results.push({
+                                type: '휴가 > ' + c.name, title: l.name,
+                                snippet: [detail, sub].filter(Boolean).join(' · '),
+                                action: () => { switchMainTab('huga', { silent: true }); switchHugaSubTab(key, { silent: true }); switchHugaSpecialCat(c.id); syncHash(); }
                             });
                         }
                     }));
                 } else {
                     cat.items.forEach(i => {
-                        if (i.title.includes(keyword) || i.content.includes(keyword)) {
-                            results.push({ 
-                                type: '휴가 > ' + cat.title, 
-                                title: i.title, 
-                                snippet: '상세 내용 확인', 
-                                action: () => { switchMainTab('huga'); switchHugaSubTab(key); } 
+                        const text = stripHtml(i.content);
+                        if (has(i.title) || has(text)) {
+                            const pos = text.toLowerCase().indexOf(kw);
+                            const snippet = pos >= 0 ? (pos > 30 ? '… ' : '') + text.slice(Math.max(0, pos - 30), pos + 90) : '상세 내용 확인';
+                            results.push({
+                                type: '휴가 > ' + cat.title, title: i.title, snippet,
+                                action: () => { switchMainTab('huga', { silent: true }); switchHugaSubTab(key, { silent: true }); syncHash(); }
                             });
                         }
                     });
@@ -2137,75 +2461,124 @@
                 { id: 'view-you', tab: 'you', subTab: null, label: '유연근무' },
                 { id: 'view-choga', tab: 'choga', subTab: null, label: '시간외근무' }
             ];
-
             staticTargets.forEach(target => {
                 const container = document.getElementById(target.id);
                 if (!container) return;
-                const elements = container.querySelectorAll('h1, h2, h3, h4, p, li, tr');
-                elements.forEach(el => {
-                    if (el.innerText.includes(keyword) && el.children.length < 3) {
+                container.querySelectorAll('h1, h2, h3, h4, p, li, tr').forEach(el => {
+                    const txt = (el.textContent || '').replace(/\s+/g, ' ').trim();
+                    if (has(txt) && el.children.length < 3) {
                         let contextTitle = target.label;
                         const parentSection = el.closest('section') || el.closest('div.bg-white');
                         if (parentSection) {
                             const titleEl = parentSection.querySelector('h1, h2, h3');
-                            if(titleEl) contextTitle += ' > ' + titleEl.innerText;
+                            if (titleEl) contextTitle += ' > ' + titleEl.textContent.replace(/\s+/g, ' ').trim();
                         }
-                        const isHeading = ['H1','H2','H3','H4'].includes(el.tagName);
-                        const title = isHeading ? el.innerText : contextTitle;
-                        const snippet = isHeading ? '해당 섹션으로 이동' : el.innerText;
+                        const isHeading = ['H1', 'H2', 'H3', 'H4'].includes(el.tagName);
+                        const title = isHeading ? txt : contextTitle;
+                        const snippet = isHeading ? '해당 섹션으로 이동' : txt;
                         if (!results.find(r => r.title === title && r.snippet === snippet)) {
                             results.push({
-                                type: target.label,
-                                title: title,
-                                snippet: snippet,
+                                type: target.label, title, snippet,
                                 action: () => {
-                                    switchMainTab(target.tab);
-                                    if (target.subTab) switchBokmuSubTab(target.subTab);
+                                    switchMainTab(target.tab, { silent: true, noScroll: true });
+                                    if (target.subTab) switchBokmuSubTab(target.subTab, { silent: true });
+                                    syncHash();
                                     setTimeout(() => {
                                         const scrollTarget = el.closest('section') || el.closest('div') || el;
-                                        scrollTarget.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                                        scrollTarget.scrollIntoView({ behavior: scrollBehavior, block: 'start' });
                                         scrollTarget.classList.add('highlight-target');
                                         setTimeout(() => scrollTarget.classList.remove('highlight-target'), 2000);
-                                    }, 100);
+                                    }, 80);
                                 }
                             });
                         }
                     }
                 });
             });
-
             renderSearchResults(results, keyword);
         }
 
         function renderSearchResults(results, keyword) {
             const container = document.getElementById('search-results-area');
+            document.getElementById('searchStatus').textContent = results.length ? `검색 결과 ${results.length}건` : '검색 결과가 없습니다';
+            let html = `<div class="sr-head"><h2><span class="mono" aria-hidden="true">QUERY</span>검색 결과 <span style="color:var(--cyan-2)">${results.length}건</span></h2>
+                <button type="button" class="sr-close" onclick="clearSearch(true)">닫기</button></div>`;
             if (results.length === 0) {
-            container.innerHTML = `<div style="background:var(--bg-light);border-radius:var(--radius-sm);box-shadow:var(--nm-in-sm);padding:16px;text-align:center;color:var(--text-muted);">"${keyword}"에 대한 검색 결과가 없습니다.</div>`;
+                container.innerHTML = html + `<p class="sr-empty">"${escapeHtml(keyword)}"에 대한 검색 결과가 없습니다.</p>`;
                 return;
             }
-
-            let html = `<h3 class="font-bold text-lg mb-3" style="color:var(--text-primary);padding-bottom:8px;border-bottom:1px solid rgba(44,58,92,0.08);">🔍 검색 결과 (${results.length}건)</h3><div class="grid gap-3">`;
-            results.forEach((res, index) => {
-                html += `
-                    <div style="background:var(--bg-light);border-radius:var(--radius);box-shadow:var(--nm-out-sm);padding:16px;cursor:pointer;transition:all 0.2s;" id="search-res-${index}"
-                         onmouseover="this.style.background='#FFFFFF'"
-                         onmouseout="this.style.background='var(--bg-light)'">
-                        <div class="flex justify-between">
-                            <span style="font-size:11px;font-weight:500;background:var(--accent);color:#fff;border-radius:var(--radius-pill);padding:3px 10px;">${res.type}</span>
-                            <span style="font-size:12px;color:var(--text-muted);">이동하기 →</span>
-                        </div>
-                        <h4 class="font-bold mt-2" style="color:var(--text-primary);">${res.title}</h4>
-                        <p class="text-sm mt-1 line-clamp-2" style="color:var(--text-secondary);">${res.snippet.substring(0, 100)}</p>
-                    </div>
-                `;
-            });
-            html += `</div>`;
+            html += `<ul class="sr-list">` + results.map((res, index) => `
+                <li><button type="button" class="sr-item" id="search-res-${index}">
+                    <span class="sr-type">${escapeHtml(res.type)}</span>
+                    <span class="sr-title">${markKeyword(res.title, keyword)}</span>
+                    <span class="sr-snippet">${markKeyword(res.snippet.substring(0, 140), keyword)}</span>
+                </button></li>`).join('') + `</ul>`;
             container.innerHTML = html;
-
             results.forEach((res, index) => {
-                document.getElementById(`search-res-${index}`).addEventListener('click', res.action);
+                document.getElementById(`search-res-${index}`).addEventListener('click', () => { clearSearch(false); res.action(); });
             });
         }
+
+        function clearSearch(focusInput) {
+            const input = document.getElementById('searchInput');
+            const area = document.getElementById('search-results-area');
+            input.value = '';
+            area.classList.add('hidden');
+            area.innerHTML = '';
+            document.getElementById('searchClear').classList.remove('show');
+            document.getElementById('searchStatus').textContent = '';
+            if (focusInput) input.focus();
+        }
+
+        /* ---------- 초기화 ---------- */
+        document.addEventListener('DOMContentLoaded', () => {
+            placeShell();
+            desktopMQ.addEventListener('change', placeShell);
+            renderHugaContent();
+            applyHash();
+            enableArrowKeys();
+            tickClock(); setInterval(tickClock, 30000);
+
+            document.getElementById('linksToggle').addEventListener('click', openLinks);
+            document.getElementById('linksClose').addEventListener('click', () => closeLinks());
+            document.getElementById('scrim').addEventListener('click', () => closeLinks());
+
+            const input = document.getElementById('searchInput');
+            const clearBtn = document.getElementById('searchClear');
+            let timer = null;
+            input.addEventListener('input', (e) => {
+                clearTimeout(timer);
+                const keyword = e.target.value.trim();
+                clearBtn.classList.toggle('show', e.target.value.length > 0);
+                timer = setTimeout(() => {
+                    const area = document.getElementById('search-results-area');
+                    if (keyword.length > 0) { performGlobalSearch(keyword); area.classList.remove('hidden'); }
+                    else clearSearch(false);
+                }, 150);
+            });
+            input.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') clearSearch(true);
+                if (e.key === 'Enter') {
+                    const area = document.getElementById('search-results-area');
+                    if (!area.classList.contains('hidden')) area.scrollIntoView({ behavior: scrollBehavior, block: 'start' });
+                    input.blur();
+                }
+            });
+            clearBtn.addEventListener('click', () => clearSearch(true));
+
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') closeLinks();
+                const tag = (document.activeElement && document.activeElement.tagName) || '';
+                if (e.key === '/' && !['INPUT', 'TEXTAREA'].includes(tag)) { e.preventDefault(); input.focus(); }
+            });
+
+            window.addEventListener('popstate', () => {
+                if (!applyHash()) { switchMainTab('huga', { silent: true, noScroll: true }); switchHugaSubTab('yeonga', { silent: true }); }
+            });
+            let rt = null;
+            window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(markScrollables, 150); });
+            markScrollables();
+        });
     </script>
 </body>
 </html>
