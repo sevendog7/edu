@@ -1111,6 +1111,47 @@
   .edw-chart{ cursor:pointer; }
   .edw-raw{ align-self:flex-start; margin-top:3px; padding:1px 8px; border-radius:999px; background:#141414; color:#eef25a; font-size:10.5px; font-weight:700; line-height:1.6; white-space:nowrap; transition:background .12s, color .12s; }
   .edw-raw:hover{ background:#eef25a; color:#141414; }
+  /* ---------- v35: 아래 업무 칸 3단(D-day·메뉴서치 | 바로가기 | 주요 자료), 뉴스 오른쪽은 학교 현황 모션그래픽 ---------- */
+  /* v36: 아래 칸 4단(D-day | 메뉴서치 | 바로가기 | 주요 자료), 높이 맞춤, 도구 단추는 글자 길이에 맞춤 */
+  #tools{ grid-template-columns:minmax(180px,1fr) minmax(200px,1.3fr) auto auto; align-items:stretch; padding:16px 18px; }
+  #tools .hub-sec{ padding:0 20px; min-height:82px; }
+  #tools .hub-sec:first-child{ padding-left:4px; }
+  #tools .hub-sec:last-child{ padding-right:4px; }
+  #tools .hub-dday, #tools .hub-menu{ flex-direction:column; align-items:stretch; justify-content:space-between; gap:6px; }
+  #tools .hub-dday .dday{ flex:1; justify-content:space-between; gap:4px; padding:0; margin:0; border-bottom:0; }
+  #tools .hub-menu .eyebrow{ margin:0 2px; }
+  #tools .hub-menu .find-btn{ margin:0; }
+  #tools .hub-grid{ grid-template-columns:repeat(2, max-content); align-content:center; }
+  #tools a.hub-tile .ht{ flex:none; }
+  #tools .dd-top, #tools .dd-mid{ flex-wrap:nowrap; min-width:0; }
+  #tools .dday-num, #tools .dday-date, #tools #dday-title{ white-space:nowrap; }
+  #tools .dday-sub{ min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  #tools .find-btn .ph{ min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  @media (max-width:1440px){ #tools .find-btn kbd{ display:none; } }
+  .info .p-mg{ padding:0 !important; overflow:hidden; background:#060a1a; border-color:#1f2a52; justify-content:stretch; min-height:220px; }
+  .mg-frame{ display:block; width:100%; height:100%; flex:1 1 auto; min-height:220px; border:0; background:#060a1a; }
+  @media (max-width:760px), (orientation:landscape) and (max-height:500px) and (pointer:coarse){
+    #tools{ grid-template-columns:1fr; }
+    #tools .hub-sec, #tools .hub-sec + .hub-sec{ padding:0; }
+    #tools .hub-sec{ min-height:0; }
+    #tools .hub-dday, #tools .hub-menu{ padding-bottom:14px; margin-bottom:12px; border-bottom:1px solid var(--line); }
+    #tools .hub-grid{ grid-template-columns:1fr 1fr; }
+    #tools a.hub-tile .ht{ flex:1; }
+    .info .p-mg, .mg-frame{ min-height:0; }
+    .mg-frame{ height:auto; aspect-ratio:16/9; }
+  }
+  @media (hover:none) and (pointer:coarse) and (min-width:761px){
+    #tools{ grid-template-columns:minmax(180px,1fr) minmax(200px,1.1fr) auto; }
+    #tools .hub-sec + .hub-sec{ border-left:1px solid var(--line); padding-left:20px; }
+  }
+  /* 모션그래픽 크게 보기 */
+  .mg-modal{ position:fixed; inset:0; z-index:9999; display:grid; place-items:center; padding:min(4vh,40px) min(4vw,40px); background:rgba(3,6,16,.78); backdrop-filter:blur(4px); }
+  .mg-modal[hidden]{ display:none; }
+  .mg-box{ position:relative; width:min(100%, calc((100dvh - 80px) * 16 / 9)); aspect-ratio:16/9; border-radius:16px; overflow:hidden; background:#060a1a; box-shadow:0 30px 80px rgba(0,0,0,.5); }
+  .mg-box iframe{ display:block; width:100%; height:100%; border:0; }
+  .mg-close{ position:absolute; top:10px; right:10px; z-index:2; width:40px; height:40px; border-radius:50%; border:0; background:rgba(255,255,255,.12); color:#fff; font-size:22px; line-height:1; cursor:pointer; }
+  .mg-close:hover, .mg-close:focus-visible{ background:#eef25a; color:#141414; outline:none; }
+  .p-mg iframe{ cursor:zoom-in; }
   @media (prefers-reduced-motion:reduce){ *{ transition:none !important; animation:none !important; } html{ scroll-behavior:auto; } }
   /* 교육여건 추이 위젯은 PC 설정과 관계없이 움직임 유지 */
   @media (prefers-reduced-motion:reduce){
@@ -1226,17 +1267,175 @@
           <span class="news-ctrl"><button type="button" id="jg2-prev" aria-label="이전 기관·학교 소식">‹</button><button type="button" id="jg2-next" aria-label="다음 기관·학교 소식">›</button></span>
         </div>
       </section>
-      <section class="panel p-find" aria-label="D-day와 메뉴 통합검색">
-        <div class="dday" id="dday" aria-live="polite">
-          <div class="dd-top"><span class="eyebrow" id="dday-title">D-day</span><span class="dday-date" id="dday-date"></span></div>
-          <div class="dd-mid"><b class="dday-num" id="dday-num">D-</b><span class="dday-sub" id="dday-sub"></span></div>
-          <div class="dday-bar" aria-hidden="true"><i id="dday-bar"></i></div>
-        </div>
-        <span class="eyebrow">Menu Search</span>
-        <button type="button" class="find-btn" id="cmd-open" aria-label="메뉴 통합검색 열기">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
-          <span class="ph">메뉴·edu 문서 내용 검색</span><kbd>Ctrl K</kbd>
-        </button>
+      <section class="panel p-find p-mg" aria-label="학교 현황 모션그래픽">
+        <iframe class="mg-frame" title="학교 현황 모션그래픽(누르면 크게 보기)" loading="lazy" srcdoc="&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;ko&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,initial-scale=1&quot;&gt;
+&lt;title&gt;학교 현황 모션그래픽&lt;/title&gt;
+&lt;link rel=&quot;stylesheet&quot; href=&quot;https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.css&quot;&gt;
+&lt;style&gt;
+:root{color-scheme:dark;--bg:#060a1a;--panel:#0e1530;--line:#1f2a52;--ink:#eef2ff;--dim:#8a95bd;--yu:#f5a54a;--cho:#4fd08a;--jung:#4fb8f0;--go:#c9a874;--teuk:#f07a6a;--gak:#b69cf5;--gj:#5b8cff;--jn:#3fd0c0}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:16px/1.5 Pretendard,&quot;Apple SD Gothic Neo&quot;,&quot;Malgun Gothic&quot;,sans-serif;overflow:hidden}
+.view{position:absolute;inset:0;overflow:hidden;background:var(--bg);cursor:pointer}
+.stage{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;background:radial-gradient(1200px 700px at 80% -10%,#16245a 0,transparent 60%),radial-gradient(900px 600px at 0% 110%,#0b2a3a 0,transparent 60%),var(--bg)}
+.grid{position:absolute;inset:0;background-image:linear-gradient(#ffffff08 1px,transparent 1px),linear-gradient(90deg,#ffffff08 1px,transparent 1px);background-size:80px 80px}
+.scene{position:absolute;inset:0;padding:90px 120px;opacity:0;visibility:hidden;transition:opacity .6s,visibility .6s}
+.scene.on{opacity:1;visibility:visible}
+.scene:not(.on) *{animation:none!important}
+.kick{font-size:28px;color:var(--dim);font-weight:600}
+.h{font-size:72px;font-weight:800;line-height:1.1;letter-spacing:-.02em;margin:10px 0 0}
+.rise{opacity:0;animation:rise .8s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes rise{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
+@keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes growy{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+@keyframes pop{0%{opacity:0;transform:scale(.6)}70%{transform:scale(1.08)}100%{opacity:1;transform:none}}
+.foot{position:absolute;left:120px;right:120px;bottom:50px;display:flex;justify-content:space-between;font-size:22px;color:var(--dim)}
+.prog{position:absolute;left:0;right:0;bottom:0;height:3px;background:#ffffff14}
+.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gj),var(--jn))}
+
+.s0{display:flex;flex-direction:column;justify-content:center}
+.s0 .big{font-size:300px;font-weight:900;line-height:1;letter-spacing:-.04em;margin-top:30px;background:linear-gradient(180deg,#fff,#9fb4ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.s0 .big small{font-size:90px;-webkit-text-fill-color:var(--dim)}
+.s0 .sub{font-size:40px;color:var(--dim);margin-top:10px}
+.s0 .ring{position:absolute;right:120px;top:50%;width:520px;height:520px;margin-top:-260px}
+
+.s1 .rows{margin-top:56px;display:grid;gap:18px}
+.s1 .row{display:grid;grid-template-columns:300px 1fr 260px;align-items:center;gap:30px;opacity:0;animation:rise .7s cubic-bezier(.2,.8,.2,1) forwards}
+.s1 .nm{white-space:nowrap;font-size:40px;font-weight:700;display:flex;align-items:center;gap:16px}
+.chip{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:50%;font-size:22px;font-weight:800;color:#0a0f22;flex:none}
+.s1 .track{height:56px;background:#ffffff0a;border-radius:10px;overflow:hidden}
+.s1 .bar{height:100%;border-radius:10px;transform-origin:left;transform:scaleX(0);animation:grow 1.4s cubic-bezier(.2,.8,.2,1) forwards}
+.s1 .v{font-size:56px;font-weight:800;text-align:right;font-variant-numeric:tabular-nums}
+.s1 .v small{font-size:26px;color:var(--dim);font-weight:600;margin-left:6px}
+
+.s2 .cols{position:absolute;left:120px;right:120px;top:290px;bottom:200px;display:grid;grid-template-columns:repeat(5,1fr);gap:50px;align-items:end}
+.col{display:flex;flex-direction:column;align-items:center;height:100%;justify-content:flex-end}
+.col .tot{font-size:52px;font-weight:800;font-variant-numeric:tabular-nums;opacity:0;animation:pop .6s forwards}
+.col .tot small{font-size:24px;color:var(--dim);font-weight:600}
+.col .stack{width:150px;display:flex;flex-direction:column-reverse;border-radius:12px 12px 0 0;overflow:hidden;transform-origin:bottom;transform:scaleY(0);animation:growy 1.3s cubic-bezier(.2,.8,.2,1) forwards;margin-top:14px}
+.col .stack i{font-style:normal;font-size:20px;font-weight:700;color:#0a0f22;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.col .lab{font-size:40px;font-weight:700;padding-top:14px;border-top:2px solid var(--line);width:100%;text-align:center}
+.legend{display:flex;gap:28px;font-size:24px;color:var(--dim)}
+.legend span{display:flex;align-items:center;gap:10px}
+.legend b{width:22px;height:22px;border-radius:6px}
+.s2 .legend,.s3 .legend{position:absolute;right:120px;top:120px}
+
+.s3 .h{font-size:60px}
+.s3 .list{position:absolute;left:120px;right:120px;top:270px;bottom:110px;display:grid;grid-template-columns:1fr 1fr;grid-auto-flow:column;grid-template-rows:repeat(11,1fr);column-gap:80px;row-gap:8px}
+.s3 .r{display:grid;grid-template-columns:44px 100px 1fr 90px;align-items:center;gap:14px;opacity:0;animation:rise .5s forwards}
+.s3 .rk{font-size:22px;color:var(--dim);font-weight:700;text-align:right}
+.s3 .rn{font-size:30px;font-weight:700}
+.s3 .sb{display:flex;height:34px;border-radius:6px;overflow:hidden;transform-origin:left;transform:scaleX(0);animation:grow 1s cubic-bezier(.2,.8,.2,1) forwards}
+.s3 .sb i{display:block;height:100%}
+.s3 .rv{font-size:32px;font-weight:800;text-align:right;font-variant-numeric:tabular-nums}
+
+.s4{display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}
+.s4 .big{font-size:220px;font-weight:900;line-height:1;margin:20px 0;letter-spacing:-.03em}
+.s4 .tiles{display:grid;grid-template-columns:repeat(6,1fr);gap:22px;margin-top:40px;width:100%}
+.s4 .t{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:28px 10px;opacity:0;animation:pop .6s forwards}
+.s4 .t .n{font-size:58px;font-weight:800;font-variant-numeric:tabular-nums}
+.s4 .t .l{font-size:26px;color:var(--dim);display:flex;justify-content:center;align-items:center;gap:10px}
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;div class=&quot;view&quot; id=&quot;view&quot; &gt;&lt;div class=&quot;stage&quot; id=&quot;stage&quot;&gt;&lt;div class=&quot;grid&quot;&gt;&lt;/div&gt;
+
+&lt;section class=&quot;scene s0 on&quot; data-d=&quot;6&quot;&gt;
+  &lt;div class=&quot;kick rise&quot;&gt;전남광주통합특별시교육청&lt;/div&gt;
+  &lt;div class=&quot;h rise&quot; style=&quot;animation-delay:.2s&quot;&gt;우리 지역 학교 현황&lt;/div&gt;
+  &lt;div class=&quot;big rise&quot; style=&quot;animation-delay:.5s&quot;&gt;&lt;span class=&quot;cnt&quot; data-to=&quot;1905&quot; data-at=&quot;.6&quot; data-dur=&quot;2.2&quot;&gt;0&lt;/span&gt;&lt;small&gt; 교&lt;/small&gt;&lt;/div&gt;
+  &lt;div class=&quot;sub rise&quot; style=&quot;animation-delay:1s&quot;&gt;유치원부터 각종학교까지 · 분교장 36교 별도&lt;/div&gt;
+  &lt;svg class=&quot;ring&quot; id=&quot;ring&quot; viewBox=&quot;0 0 520 520&quot;&gt;&lt;/svg&gt;
+&lt;/section&gt;
+
+&lt;section class=&quot;scene s1&quot; data-d=&quot;9&quot;&gt;
+  &lt;div class=&quot;kick rise&quot;&gt;학교급별 현황&lt;/div&gt;
+  &lt;div class=&quot;h rise&quot; style=&quot;animation-delay:.15s&quot;&gt;유치원 748곳, 초등학교 581교&lt;/div&gt;
+  &lt;div class=&quot;rows&quot; id=&quot;lvRows&quot;&gt;&lt;/div&gt;
+&lt;/section&gt;
+
+&lt;section class=&quot;scene s2&quot; data-d=&quot;9&quot;&gt;
+  &lt;div class=&quot;kick rise&quot;&gt;&lt;span style=&quot;color:var(--gj)&quot;&gt;광주&lt;/span&gt; 5개 자치구&lt;/div&gt;
+  &lt;div class=&quot;h rise&quot; style=&quot;animation-delay:.15s&quot;&gt;북구 182교, 가장 많아&lt;/div&gt;
+  &lt;div class=&quot;legend rise&quot; style=&quot;animation-delay:.4s&quot; id=&quot;lg1&quot;&gt;&lt;/div&gt;
+  &lt;div class=&quot;cols&quot; id=&quot;gjCols&quot;&gt;&lt;/div&gt;
+&lt;/section&gt;
+
+&lt;section class=&quot;scene s3&quot; data-d=&quot;11&quot;&gt;
+  &lt;div class=&quot;kick rise&quot;&gt;&lt;span style=&quot;color:var(--jn)&quot;&gt;전남&lt;/span&gt; 22개 시·군 · 학교 수 순&lt;/div&gt;
+  &lt;div class=&quot;h rise&quot; style=&quot;animation-delay:.15s&quot;&gt;여수 151교, 순천 131교, 목포 110교&lt;/div&gt;
+  &lt;div class=&quot;legend rise&quot; style=&quot;animation-delay:.4s&quot; id=&quot;lg2&quot;&gt;&lt;/div&gt;
+  &lt;div class=&quot;list&quot; id=&quot;jnList&quot;&gt;&lt;/div&gt;
+&lt;/section&gt;
+
+&lt;section class=&quot;scene s4&quot; data-d=&quot;7&quot;&gt;
+  &lt;div class=&quot;kick rise&quot;&gt;전남광주통합특별시교육청 학교 총계&lt;/div&gt;
+  &lt;div class=&quot;big rise&quot; style=&quot;animation-delay:.2s&quot;&gt;&lt;span class=&quot;cnt&quot; data-to=&quot;1905&quot; data-at=&quot;.3&quot; data-dur=&quot;1.6&quot;&gt;0&lt;/span&gt;교&lt;/div&gt;
+  &lt;div class=&quot;sub rise&quot; style=&quot;font-size:34px;color:var(--dim);animation-delay:.5s&quot;&gt;광주 5개 자치구 · 전남 22개 시·군&lt;/div&gt;
+  &lt;div class=&quot;tiles&quot; id=&quot;tiles&quot;&gt;&lt;/div&gt;
+&lt;/section&gt;
+
+&lt;div class=&quot;foot&quot;&gt;&lt;span&gt;※ ( )는 분교장 수로, 본 수에 미포함&lt;/span&gt;&lt;span id=&quot;sceneNo&quot;&gt;&lt;/span&gt;&lt;/div&gt;
+&lt;/div&gt;&lt;div class=&quot;prog&quot;&gt;&lt;i id=&quot;bar&quot;&gt;&lt;/i&gt;&lt;/div&gt;&lt;/div&gt;
+
+&lt;script&gt;
+{
+const L=[[&#x27;유&#x27;,&#x27;유치원&#x27;,&#x27;var(--yu)&#x27;],[&#x27;초&#x27;,&#x27;초등학교&#x27;,&#x27;var(--cho)&#x27;],[&#x27;중&#x27;,&#x27;중학교&#x27;,&#x27;var(--jung)&#x27;],[&#x27;고&#x27;,&#x27;고등학교&#x27;,&#x27;var(--go)&#x27;],[&#x27;특&#x27;,&#x27;특수학교&#x27;,&#x27;var(--teuk)&#x27;],[&#x27;각&#x27;,&#x27;각종학교&#x27;,&#x27;var(--gak)&#x27;]];
+const LV=[[748,0],[581,31],[342,5],[211,0],[15,0],[8,0]];
+const GJ=[[&#x27;동구&#x27;,16,11,6,5,0,0],[&#x27;서구&#x27;,47,30,15,8,1,1],[&#x27;남구&#x27;,36,23,16,17,1,2],[&#x27;북구&#x27;,83,47,28,21,2,1],[&#x27;광산구&#x27;,76,46,26,17,2,0]];
+const JN=[[&#x27;목포&#x27;,44,33,16,15,1,1],[&#x27;여수&#x27;,63,48,24,15,1,0],[&#x27;순천&#x27;,52,41,22,15,1,0],[&#x27;나주&#x27;,29,24,16,12,1,0],[&#x27;광양&#x27;,34,29,15,9,1,1],[&#x27;담양&#x27;,15,14,7,4,0,1],[&#x27;곡성&#x27;,8,8,3,4,0,0],[&#x27;구례&#x27;,11,10,5,2,0,0],[&#x27;고흥&#x27;,18,17,15,4,0,0],[&#x27;보성&#x27;,14,16,11,6,0,0],[&#x27;화순&#x27;,19,16,10,4,0,0],[&#x27;장흥&#x27;,15,14,9,4,0,0],[&#x27;강진&#x27;,13,13,9,4,1,1],[&#x27;해남&#x27;,20,19,11,4,0,0],[&#x27;영암&#x27;,15,16,11,6,2,0],[&#x27;무안&#x27;,22,20,12,5,0,0],[&#x27;함평&#x27;,11,11,7,4,1,1],[&#x27;영광&#x27;,15,13,10,6,0,0],[&#x27;장성&#x27;,15,13,7,4,0,0],[&#x27;완도&#x27;,23,20,12,6,0,0],[&#x27;진도&#x27;,13,10,7,4,0,0],[&#x27;신안&#x27;,21,19,12,6,0,0]];
+const sum=r=&gt;r.slice(1).reduce((a,b)=&gt;a+b,0);
+const fmt=n=&gt;n.toLocaleString(&#x27;ko-KR&#x27;);
+const $=id=&gt;document.getElementById(id);
+const legend=L.map(l=&gt;`&lt;span&gt;&lt;b style=&quot;background:${l[2]}&quot;&gt;&lt;/b&gt;${l[0]}&lt;/span&gt;`).join(&#x27;&#x27;);
+$(&#x27;lg1&#x27;).innerHTML=legend;$(&#x27;lg2&#x27;).innerHTML=legend;
+
+{let out=&#x27;&#x27;;const tot=LV.reduce((s,x)=&gt;s+x[0],0),R=210,C=2*Math.PI*R;
+out+=`&lt;circle cx=&quot;260&quot; cy=&quot;260&quot; r=&quot;${R}&quot; fill=&quot;none&quot; stroke=&quot;#ffffff10&quot; stroke-width=&quot;56&quot;/&gt;`;
+let off=0;LV.forEach((x,i)=&gt;{const len=C*x[0]/tot;out+=`&lt;circle cx=&quot;260&quot; cy=&quot;260&quot; r=&quot;${R}&quot; fill=&quot;none&quot; stroke-width=&quot;56&quot; stroke-dasharray=&quot;0 ${C}&quot; transform=&quot;rotate(-90 260 260)&quot; data-len=&quot;${len}&quot; data-off=&quot;${off}&quot; style=&quot;stroke:${L[i][2]}&quot;/&gt;`;off+=len});
+out+=`&lt;text x=&quot;260&quot; y=&quot;250&quot; text-anchor=&quot;middle&quot; fill=&quot;#8a95bd&quot; font-size=&quot;30&quot; font-weight=&quot;600&quot;&gt;학교급 6종&lt;/text&gt;&lt;text x=&quot;260&quot; y=&quot;300&quot; text-anchor=&quot;middle&quot; fill=&quot;#eef2ff&quot; font-size=&quot;44&quot; font-weight=&quot;800&quot;&gt;구성비&lt;/text&gt;`;
+$(&#x27;ring&#x27;).innerHTML=out}
+
+const mx=LV[0][0];
+$(&#x27;lvRows&#x27;).innerHTML=LV.map((x,i)=&gt;`&lt;div class=&quot;row&quot; style=&quot;animation-delay:${.4+i*.18}s&quot;&gt;&lt;div class=&quot;nm&quot;&gt;&lt;span class=&quot;chip&quot; style=&quot;background:${L[i][2]}&quot;&gt;${L[i][0]}&lt;/span&gt;${L[i][1]}&lt;/div&gt;&lt;div class=&quot;track&quot;&gt;&lt;div class=&quot;bar&quot; style=&quot;width:${x[0]/mx*100}%;background:${L[i][2]};animation-delay:${.6+i*.18}s&quot;&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class=&quot;v&quot;&gt;&lt;span class=&quot;cnt&quot; data-to=&quot;${x[0]}&quot; data-at=&quot;${.6+i*.18}&quot; data-dur=&quot;1.4&quot;&gt;0&lt;/span&gt;${x[1]?`&lt;small&gt;(${x[1]})&lt;/small&gt;`:&#x27;&#x27;}&lt;/div&gt;&lt;/div&gt;`).join(&#x27;&#x27;);
+
+const gmax=Math.max(...GJ.map(sum)),H=470;
+$(&#x27;gjCols&#x27;).innerHTML=GJ.map((r,i)=&gt;{const t=sum(r),d=.5+i*.22;return`&lt;div class=&quot;col&quot;&gt;&lt;div class=&quot;tot&quot; style=&quot;animation-delay:${d+1}s&quot;&gt;${t}&lt;small&gt;교&lt;/small&gt;&lt;/div&gt;&lt;div class=&quot;stack&quot; style=&quot;height:${t/gmax*H}px;animation-delay:${d}s&quot;&gt;${r.slice(1).map((v,k)=&gt;v?`&lt;i style=&quot;height:${v/t*100}%;background:${L[k][2]}&quot;&gt;${v&gt;=8?v:&#x27;&#x27;}&lt;/i&gt;`:&#x27;&#x27;).join(&#x27;&#x27;)}&lt;/div&gt;&lt;div class=&quot;lab&quot;&gt;${r[0]}&lt;/div&gt;&lt;/div&gt;`}).join(&#x27;&#x27;);
+
+const js=[...JN].sort((a,b)=&gt;sum(b)-sum(a)),jmax=sum(js[0]);
+$(&#x27;jnList&#x27;).innerHTML=js.map((r,i)=&gt;{const t=sum(r),d=.5+i*.08;return`&lt;div class=&quot;r&quot; style=&quot;animation-delay:${d}s&quot;&gt;&lt;span class=&quot;rk&quot;&gt;${i+1}&lt;/span&gt;&lt;span class=&quot;rn&quot;&gt;${r[0]}&lt;/span&gt;&lt;div&gt;&lt;div class=&quot;sb&quot; style=&quot;width:${t/jmax*100}%;animation-delay:${d+.1}s&quot;&gt;${r.slice(1).map((v,k)=&gt;v?`&lt;i style=&quot;width:${v/t*100}%;background:${L[k][2]}&quot;&gt;&lt;/i&gt;`:&#x27;&#x27;).join(&#x27;&#x27;)}&lt;/div&gt;&lt;/div&gt;&lt;span class=&quot;rv&quot;&gt;${t}&lt;/span&gt;&lt;/div&gt;`}).join(&#x27;&#x27;);
+
+$(&#x27;tiles&#x27;).innerHTML=LV.map((x,i)=&gt;`&lt;div class=&quot;t&quot; style=&quot;animation-delay:${.8+i*.12}s&quot;&gt;&lt;div class=&quot;n&quot;&gt;${fmt(x[0])}&lt;/div&gt;&lt;div class=&quot;l&quot;&gt;&lt;span class=&quot;chip&quot; style=&quot;background:${L[i][2]};width:32px;height:32px;font-size:16px&quot;&gt;${L[i][0]}&lt;/span&gt;${L[i][1]}${x[1]?` (${x[1]})`:&#x27;&#x27;}&lt;/div&gt;&lt;/div&gt;`).join(&#x27;&#x27;);
+
+const scenes=[...document.querySelectorAll(&#x27;.scene&#x27;)],durs=scenes.map(s=&gt;+s.dataset.d),starts=[];let acc=0;durs.forEach(d=&gt;{starts.push(acc);acc+=d});const total=acc;
+const stage=$(&#x27;stage&#x27;),view=$(&#x27;view&#x27;);
+/* 칸 크기에 맞춰 16:9 무대를 축소하고 가운데 정렬 */
+const fit=()=&gt;{const w=view.clientWidth,h=view.clientHeight,s=Math.min(w/1920,h/1080);stage.style.transform=`translate(${(w-1920*s)/2}px,${(h-1080*s)/2}px) scale(${s})`};
+new ResizeObserver(fit).observe(view);fit();
+let t=0,cur=-1,last=performance.now();
+function enter(i){scenes.forEach(s=&gt;s.classList.remove(&#x27;on&#x27;));void stage.offsetWidth;scenes[i].classList.add(&#x27;on&#x27;);cur=i;$(&#x27;sceneNo&#x27;).textContent=`${i+1} / ${scenes.length}`}
+const ease=x=&gt;1-Math.pow(1-x,3);
+function render(){
+  let i=starts.findLastIndex(s=&gt;t&gt;=s);if(i&lt;0)i=0;if(i!==cur)enter(i);
+  const lt=t-starts[i];
+  scenes[i].querySelectorAll(&#x27;.cnt&#x27;).forEach(c=&gt;{const p=Math.min(1,Math.max(0,(lt-+c.dataset.at)/+c.dataset.dur));c.textContent=fmt(Math.round(+c.dataset.to*ease(p)))});
+  if(i===0)$(&#x27;ring&#x27;).querySelectorAll(&#x27;[data-len]&#x27;).forEach((c,k)=&gt;{const p=Math.min(1,Math.max(0,(lt-1-k*.25)/1.2));const len=+c.dataset.len*ease(p),C=2*Math.PI*210;c.setAttribute(&#x27;stroke-dasharray&#x27;,`${len} ${C}`);c.setAttribute(&#x27;stroke-dashoffset&#x27;,-c.dataset.off)});
+  $(&#x27;bar&#x27;).style.width=(t/total*100)+&#x27;%&#x27;;
+}
+function tick(now){const dt=Math.min(.25,(now-last)/1000);last=now;t+=dt;if(t&gt;=total){t=0;cur=-1}render();requestAnimationFrame(tick)}
+requestAnimationFrame(tick);
+const big=window.name===&#x27;mg-big&#x27;;
+view.title=big?&#x27;누르면 다음 장면&#x27;:&#x27;누르면 크게 보기&#x27;;
+view.addEventListener(&#x27;click&#x27;,()=&gt;{if(!big&amp;&amp;window.parent!==window){parent.postMessage(&#x27;mg-open&#x27;,&#x27;*&#x27;);return}t=starts[(cur+1)%scenes.length];cur=-1});
+document.addEventListener(&#x27;keydown&#x27;,e=&gt;{if(!big)return;if(e.key===&#x27;Escape&#x27;)parent.postMessage(&#x27;mg-close&#x27;,&#x27;*&#x27;);if(e.key===&#x27;ArrowRight&#x27;){t=starts[(cur+1)%scenes.length];cur=-1}if(e.key===&#x27;ArrowLeft&#x27;){t=starts[Math.max(0,cur-1)];cur=-1}});
+}
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+"></iframe>
       </section>
     </div>
 
@@ -1264,13 +1463,25 @@
     </div>
 
     <!-- ③ 업무 도구 (상단 드롭다운·아래 탭에서 선택) -->
-    <section class="panel" id="tools" aria-label="바로가기와 주요 자료">
+    <section class="panel" id="tools" aria-label="D-day, 메뉴 통합검색, 바로가기와 주요 자료">
+      <div class="hub-sec hub-dday">
+        <div class="dday" id="dday" aria-live="polite">
+          <div class="dd-top"><span class="eyebrow" id="dday-title">D-day</span><span class="dday-date" id="dday-date"></span></div>
+          <div class="dd-mid"><b class="dday-num" id="dday-num">D-</b><span class="dday-sub" id="dday-sub"></span></div>
+          <div class="dday-bar" aria-hidden="true"><i id="dday-bar"></i></div>
+        </div>
+      </div>
+      <div class="hub-sec hub-menu">
+        <span class="eyebrow">Menu Search</span>
+        <button type="button" class="find-btn" id="cmd-open" aria-label="메뉴 통합검색 열기">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
+          <span class="ph">메뉴·edu 문서 내용 검색</span><kbd>Ctrl K</kbd>
+        </button>
+      </div>
       <div class="hub-sec hub-pc">
-        <div class="hub-head"><b>바로가기</b><span>윈도 PC</span></div>
         <div class="hub-grid" id="hub-launch"></div>
       </div>
       <div class="hub-sec">
-        <div class="hub-head"><b>주요 자료</b><span>업무 자료</span></div>
         <div class="hub-grid" id="hub-links"></div>
       </div>
     </section>
@@ -2450,6 +2661,32 @@ document.getElementById('rchart').addEventListener('click', () => window.open(RA
 const _showLeft = showLeft; showLeft = function(i){ _showLeft(i); syncRaw(); };
 showLeft(0);
 showRight(0);
+})();
+</script>
+<div class="mg-modal" id="mg-modal" hidden role="dialog" aria-modal="true" aria-label="학교 현황 모션그래픽 크게 보기">
+  <div class="mg-box" id="mg-box"><button type="button" class="mg-close" id="mg-close" aria-label="닫기">✕</button></div>
+</div>
+<script>
+(function(){
+  var modal=document.getElementById('mg-modal'), box=document.getElementById('mg-box'), small=document.querySelector('.mg-frame'), back=null;
+  function open(){
+    if(!modal.hidden||!small) return;
+    back=document.activeElement;
+    var f=document.createElement('iframe'); f.name='mg-big'; f.title='학교 현황 모션그래픽 크게 보기';
+    f.srcdoc=small.getAttribute('srcdoc'); box.appendChild(f);
+    modal.hidden=false; document.documentElement.style.overflow='hidden';
+    document.getElementById('mg-close').focus();
+  }
+  function close(){
+    if(modal.hidden) return;
+    var f=box.querySelector('iframe'); if(f) f.remove();
+    modal.hidden=true; document.documentElement.style.overflow='';
+    if(back&&back.focus) try{ back.focus(); }catch(e){}
+  }
+  window.addEventListener('message',function(e){ if(e.data==='mg-open') open(); else if(e.data==='mg-close') close(); });
+  document.getElementById('mg-close').addEventListener('click',close);
+  modal.addEventListener('click',function(e){ if(e.target===modal) close(); });
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&!modal.hidden){ e.stopPropagation(); close(); } },true);
 })();
 </script>
 </body>
