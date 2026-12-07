@@ -1063,6 +1063,21 @@
     .feat-quick a.qk{ justify-content:flex-start; height:44px; }
     .feat-quick a.qk .t{ white-space:nowrap; }
   }
+  /* ---------- 바로가기 아래: 학교검색 화면 넣기 ---------- */
+  .p-embed{ display:flex; flex-direction:column; gap:10px; padding:14px 16px 16px; }
+  .embed-head{ display:flex; align-items:center; gap:10px; margin:0 4px; }
+  .embed-head b{ font-size:14.5px; font-weight:800; letter-spacing:-.02em; color:var(--ink); }
+  .embed-head a{ margin-left:auto; padding:4px 12px; border-radius:999px; background:#141414; color:#eef25a; font-size:12.5px; font-weight:700; transition:background .12s, color .12s; }
+  .embed-head a:hover{ background:#eef25a; color:#141414; }
+  .embed-frame{ display:block; width:100%; height:720px; border:0; border-radius:16px; background:#fff; }
+  /* 스크롤이 자연스럽도록: 학교검색 칸이 화면 한 장 높이를 꽉 채우고, 칸으로 스크롤하면 화면에 딱 맞춰 멈춤 */
+  html{ scroll-snap-type:y proximity; }
+  .p-embed{ scroll-snap-align:start; scroll-margin-top:12px; }
+  .embed-frame{ height:calc(100dvh - 92px); min-height:480px; }
+  @media (max-width:760px), (orientation:landscape) and (max-height:500px) and (pointer:coarse){
+    .p-embed{ grid-column:1 / -1; padding:12px; order:2; }
+    .embed-frame{ height:calc(100dvh - 150px); min-height:420px; border-radius:12px; }
+  }
   @media (prefers-reduced-motion:reduce){ *{ transition:none !important; animation:none !important; } html{ scroll-behavior:auto; } }
 </style>
 </head>
@@ -1195,6 +1210,11 @@
         <div class="hub-head"><b>주요 자료</b><span>업무 자료</span></div>
         <div class="hub-grid" id="hub-links"></div>
       </div>
+    </section>
+    <!-- ④ 학교검색 화면을 페이지 안에 바로 보여 줌 -->
+    <section class="panel p-embed" aria-label="학교검색">
+      <div class="embed-head"><b>학교검색</b><a href="https://sevendog7.github.io/edu/JG-sc.html" target="_blank" rel="noopener">새 창으로 열기 ↗</a></div>
+      <iframe class="embed-frame" id="sc-frame" src="https://sevendog7.github.io/edu/JG-sc.html" title="학교검색" loading="lazy"></iframe>
     </section>
     <footer class="site-foot"><span class="foot-warn"> [UBUNTU·V3] [byST]· </span>이 페이지가 외부로 유출되지 않도록 해주세요. · ☎ <a href="tel:0623804670">062)380-4670</a> · <a href="https://www.mois.go.kr/frt/sub/popup/p_taegugki_banner/screen.do" target="_blank" rel="noopener">국가상징</a> · <a href="https://sevendog7.github.io/protocol/index.html" target="_blank" rel="noopener">의전매뉴얼</a></footer>
   </main>
@@ -2054,6 +2074,24 @@ var ICON_OF = {feature:'star', chatbot:'chat', search:'search', policy:'doc', au
     }).catch(function(){ L1.fail(); L2.fail(); });
   }
   load(); setInterval(load, 5*60*1000);
+})();
+
+/* ===== 학교검색 칸: 처음 열 때 시·군·구 버튼은 접힌 상태로 시작 =====
+   (같은 누리집(sevendog7.github.io)에서 열었을 때만 동작, 파일로 직접 열면 안쪽 화면을 건드릴 수 없음) */
+(function(){
+  var f=document.getElementById('sc-frame'); if(!f) return;
+  function fold(){
+    var d; try{ d=f.contentDocument; }catch(e){ return true; }
+    if(!d || !d.body) return false;
+    var btn=[].slice.call(d.querySelectorAll('button, a, [role="button"], summary, span, div')).filter(function(el){
+      var t=(el.textContent||'').replace(/\s+/g,' ').trim(); return t.length<30 && /시.?군.?구/.test(t) && /접기/.test(t);
+    })[0];
+    if(btn){ btn.click(); return true; }
+    return false;
+  }
+  f.addEventListener('load', function(){
+    var n=0; (function retry(){ if(fold() || ++n>10) return; setTimeout(retry, 300); })();
+  });
 })();
 
 /* ===== D-day: 다음 해 1월 1일까지 (제목 연도는 해가 바뀌면 자동으로 다음 해) ===== */
