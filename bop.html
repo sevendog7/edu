@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>교육감 오찬·만찬 장소 지도</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<style>
+:root{--ink:#1d232b;--sub:#5d6875;--line:#dde2e8;--soft:#f4f6f8;--lunch:#e8742a;--dinner:#24408e;--mix:#7a4fa3}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%}
+body{font:15px/1.5 "Noto Sans KR","Malgun Gothic",sans-serif;color:var(--ink);background:#fff;display:grid;grid-template-columns:360px 1fr;height:100vh;overflow:hidden}
+aside{border-right:1px solid var(--line);display:flex;flex-direction:column;overflow:hidden}
+.hd{padding:14px 16px 10px;border-bottom:1px solid var(--line)}
+h1{font-size:18px;margin:0}
+.hd p{margin:2px 0 0;font-size:13px;color:var(--sub)}
+.ctl{padding:10px 16px;border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}
+.ctl label{display:flex;align-items:center;gap:5px;font-size:14px;cursor:pointer}
+.ctl input[type=checkbox]{width:18px;height:18px}
+select,input[type=search]{font:inherit;font-size:14px;padding:6px 8px;border:1px solid var(--line);border-radius:6px;min-height:36px}
+input[type=search]{flex:1 1 100%}
+#stat{padding:7px 16px;font-size:13px;color:var(--sub);border-bottom:1px solid var(--line)}
+ol{list-style:none;margin:0;padding:0;overflow-y:auto;flex:1}
+li{padding:8px 16px;border-bottom:1px solid var(--soft);cursor:pointer}
+li:hover,li.on{background:var(--soft)}
+li .d{font-size:13px;color:var(--sub)}
+li .p{font-weight:600}
+.tag{display:inline-block;font-size:12px;font-weight:600;color:#fff;border-radius:4px;padding:0 6px;margin-right:6px;vertical-align:1px}
+.t-점심{background:var(--lunch)}.t-저녁{background:var(--dinner)}
+#map{height:100vh}
+.pin{border-radius:50%;border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.45);color:#fff;font:700 12px/1 "Noto Sans KR",sans-serif;display:flex;align-items:center;justify-content:center}
+.leaflet-popup-content{font:14px/1.55 "Noto Sans KR",sans-serif;margin:10px 14px}
+.pop b{display:block;font-size:15px;margin-bottom:2px}
+.pop a,a.nv{color:#03a94f;text-decoration:underline;text-underline-offset:3px}
+.pop a:hover,a.nv:hover{color:#027a39}
+.pop small{display:block;color:var(--sub);margin-bottom:6px}
+.pop div{white-space:nowrap}
+.lbl{background:rgba(255,255,255,.92);border:1px solid var(--line);border-radius:4px;padding:1px 5px;font:600 12px "Noto Sans KR",sans-serif;box-shadow:none}
+.lbl:before{display:none}
+.legend{background:#fff;padding:6px 10px;border-radius:6px;box-shadow:0 1px 4px rgba(0,0,0,.3);font-size:13px;line-height:1.8}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+@media(max-width:800px){body{grid-template-columns:1fr;grid-template-rows:50vh 1fr}#map{height:50vh;grid-row:1}aside{grid-row:2;border-right:0;border-top:1px solid var(--line)}}
+</style>
+</head>
+<body>
+<aside>
+  <div class="hd"><h1>교육감 오찬·만찬 장소 지도</h1><p>2026. 7. 1.~12. 8. · 99건 · 상호명을 누르면 네이버지도에서 열림</p></div>
+  <div class="ctl">
+    <label><input type="checkbox" id="fL" checked><span class="tag t-점심">점심</span></label>
+    <label><input type="checkbox" id="fD" checked><span class="tag t-저녁">저녁</span></label>
+    <select id="fM" aria-label="월 선택"><option value="">전체 월</option><option value="7">7월</option><option value="8">8월</option><option value="9">9월</option><option value="10">10월</option><option value="11">11월</option><option value="12">12월</option></select>
+    <input type="search" id="fQ" placeholder="장소명 검색" aria-label="장소명 검색">
+  </div>
+  <div id="stat"></div>
+  <ol id="list"></ol>
+</aside>
+<div id="map"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script>
+{
+const DATA=[["2026-07-02", "점심", "구내식당(광주청사)", "전남광주통합특별시 서구 화운로 93", 35.147512, 126.879602, "전남광주통합특별시교육청 광주청사"], ["2026-07-06", "점심", "화정떡갈비", "전남광주통합특별시 광산구 광산로29번길 6", 35.139261, 126.794947, "광주 광산구 화정떡갈비"], ["2026-07-09", "점심", "광주ACC회참치", "전남광주통합특별시 동구 금남로 226-11", 35.148675, 126.916482, "광주 동구 ACC회참치"], ["2026-07-10", "점심", "명성계절한정식", "전남광주통합특별시 서구 상무대로 722", 35.14353, 126.84318, "광주 서구 계절한정식명성"], ["2026-07-16", "점심", "광주북구 넝쿨채", "전남광주통합특별시 북구 매곡로 32-7", 35.188012, 126.895374, "광주 북구 건강한밥상이 넝쿨채"], ["2026-07-16", "저녁", "목포 일등한우식당", "전남광주통합특별시 목포시 평화로101번길 7", 34.798328, 126.434973, "목포시 일등한우식육식당"], ["2026-07-20", "저녁", "거궁 일산점", "경기 고양시 일산서구 한류월드로 300", 37.664563, 126.754069, "경기 고양시 거궁 일산점"], ["2026-07-21", "점심", "광주개마고원", "전남광주통합특별시 서구 상무대로 1094", 35.152583, 126.881442, "광주 서구 개마고원1997"], ["2026-07-21", "저녁", "목포 송미네밥상", "전남광주통합특별시 목포시 원형서로 46", 34.796249, 126.430485, "목포시 송미네밥상"], ["2026-07-22", "저녁", "남악 시골집", "전남광주통합특별시 무안군 삼향읍 오룡3길 11", 34.816485, 126.458536, "무안군 시골집"], ["2026-07-23", "점심", "조선옥삼계탕", "전남광주통합특별시 목포시 복산길6번길 31-1", 34.805628, 126.436204, "목포시 조선옥삼계탕"], ["2026-07-24", "점심", "광주쌍학", "전남광주통합특별시 동구 구성로152번길 13", 35.149508, 126.911889, "광주 동구 쌍학"], ["2026-07-27", "점심", "연화식당 용봉점", "전남광주통합특별시 북구 설죽로217번길 34-8", 35.17965, 126.894335, "광주 북구 연화식당 용봉점"], ["2026-07-28", "점심", "남악 해송", "전남광주통합특별시 무안군 삼향읍 남악3로82번가길 34", 34.813458, 126.463697, "무안군 해송"], ["2026-07-31", "점심", "광주 동구 백운산한정식", "전남광주통합특별시 동구 중앙로196번길 20", 35.149412, 126.91753, "광주 동구 백운산 한정식"], ["2026-08-10", "점심", "포르코로쏘 세컨드키친", "전남광주통합특별시 서구 화운로83번길 26-7", 35.147359, 126.877855, "광주 서구 포르코로쏘 세컨드키친"], ["2026-08-11", "점심", "송하회관", "전남광주통합특별시 동구 문화전당로35번길 28-5", 35.144857, 126.916021, "광주 동구 송하회관"], ["2026-08-11", "저녁", "남도소반", "전남광주통합특별시 서구 금호만호길 45-1", 35.132972, 126.850714, "광주 서구 남도소반"], ["2026-08-13", "점심", "광주가매일식", "전남광주통합특별시 서구 상무대로 1104-26", 35.152531, 126.883813, "광주 서구 가매일식"], ["2026-08-13", "저녁", "목포갯벌낙지", "전남광주통합특별시 서구 상일로24번길 13-1", 35.15766, 126.864651, "광주 서구 목포갯벌낙지"], ["2026-08-15", "점심", "광주밥집", "전남광주통합특별시 서구 상무화원로11번길 8", 35.145248, 126.841803, "광주 서구 광주밥집"], ["2026-08-19", "점심", "옥과한우촌", "전남광주통합특별시 서구 내방로 39-1", 35.159594, 126.845072, "광주 서구 옥과한우촌"], ["2026-08-19", "저녁", "백년미가 유촌점", "전남광주통합특별시 서구 유덕로28번길 18", 35.165478, 126.852981, "광주 서구 백년미가 유촌점"], ["2026-08-20", "점심", "구내식당", "전남광주통합특별시 서구 화운로 93", 35.147512, 126.879602, "전남광주통합특별시교육청 광주청사"], ["2026-08-24", "저녁", "송도컨벤시아", "인천 연수구 센트럴로 123", 37.388142, 126.645554, "인천 연수구 송도컨벤시아"], ["2026-08-25", "저녁", "섬진강계절한정식", "전남광주통합특별시 서구 신촌길 20", 35.143934, 126.855131, "광주 서구 섬진강"], ["2026-08-26", "점심", "쌍학", "전남광주통합특별시 동구 구성로152번길 13", 35.149508, 126.911889, "광주 동구 쌍학"], ["2026-08-26", "저녁", "광주 서구 홍아네", "전남광주통합특별시 서구 마륵복개로150번길 7", 35.146675, 126.852572, "광주 서구 홍아네"], ["2026-08-27", "저녁", "락향", "전남광주통합특별시 무안군 삼향읍 남악4로60번가길 30", 34.811517, 126.467714, "무안군 낙향식당"], ["2026-08-28", "점심", "제주물항1950 광주점", "전남광주 동구 필문대로 200", 35.153029, 126.93089, "광주 동구 제주물항1950 광주점"], ["2026-09-01", "점심", "가리회정식", "전남광주 무안군 삼향읍 오룡3길 39 1층 가리회정식&칡냉면", 34.816338, 126.456369, "무안군 가리회정식"], ["2026-09-03", "저녁", "영암매실한우직판장(광주 북구)", "전남광주통합특별시 북구 저불로 88", 35.182388, 126.895759, "광주 북구 영암매실한우직판장"], ["2026-09-11", "점심", "다미식당", "전남광주통합특별시 나주시 남평읍 나주호로 556", 34.970382, 126.872708, "나주시 다미식당"], ["2026-09-11", "저녁", "광주 고담", "전남광주통합특별시 서구 상무연하로 16", 35.149593, 126.850578, "광주 서구 한정식고담"], ["2026-09-12", "점심", "바다로활어관", "전남광주 북구 대천로 124-7 주님의교회", 35.185353, 126.920845, "광주 북구 바다로활어관"], ["2026-09-14", "점심", "가매일식", "전남광주통합특별시 서구 상무대로 1104-26", 35.152531, 126.883813, "광주 서구 가매일식"], ["2026-09-14", "저녁", "거궁(대구 수성못점)", "대구광역시 수성구 두산동 888-2 2층", 35.824096, 128.618408, "대구 수성구 거궁 대구점"], ["2026-09-15", "점심", "호텔수성", "대구 수성구 용학로 106-7", 35.824096, 128.618408, "대구 수성구 호텔수성"], ["2026-09-15", "저녁", "섬진강계절음식전문점", "전남광주통합특별시 서구 신촌길 20", 35.143934, 126.855131, "광주 서구 섬진강"], ["2026-09-16", "점심", "진도예가", "전남광주통합특별시 서구 마륵복개로 53-1", 35.144467, 126.845557, "광주 서구 진도예가"], ["2026-09-17", "점심", "호텔 마띠유", "전남광주통합특별시 여수시 오동도로 20", 34.745157, 127.744732, "여수시 호텔마띠유"], ["2026-09-18", "점심", "국민식당", "전남광주통합특별시 여수시 돌산읍 강남9길 17", 34.719467, 127.752274, "여수시 국민식당"], ["2026-09-19", "점심", "석천한정식", "전남광주통합특별시 강진군 강진읍 영랑로 7", 34.63669, 126.769545, "강진군 석천한정식"], ["2026-09-20", "점심", "예원식당", "전남광주통합특별시 남구 중앙로107번길 16 예원", 35.146446, 126.910014, "광주 남구 예원식당"], ["2026-09-21", "저녁", "남악 오룡한상", "전남광주통합특별시 무안군 삼향읍 남악4로60번가길 40-1", 34.811529, 126.468811, "무안군 오룡한상"], ["2026-09-28", "점심", "하당 장모님밥상", "전남광주통합특별시 목포시 평화로95번길 11", 34.798315, 126.434348, "목포시 장모님밥상"], ["2026-09-28", "저녁", "광주 한정식 고담", "전남광주통합특별시 서구 상무연하로 16", 35.149593, 126.850578, "광주 서구 한정식고담"], ["2026-09-29", "점심", "홍아네", "전남광주통합특별시 서구 마륵복개로150번길 7", 35.146675, 126.852572, "광주 서구 홍아네"], ["2026-09-29", "저녁", "하당 명지횟집", "전남광주통합특별시 목포시 하당남부로 98", 34.801787, 126.434294, "목포시 명지"], ["2026-10-06", "저녁", "아리랑한정식", "전남광주통합특별시 서구 천변좌하로 270", 35.159615, 126.844347, "광주 서구 아리랑한정식"], ["2026-10-07", "점심", "남악참숯갈비", "전남광주통합특별시 무안군 삼향읍 남악5로52번길 29-13", 34.809796, 126.474737, "무안군 남악참숯갈비"], ["2026-10-12", "점심", "남원추어탕", "전남광주통합특별시 무안군 삼향읍 남악2로74번가길 14", 34.813553, 126.458267, "무안군 3대째남원추어탕"], ["2026-10-13", "점심", "남도뜨락", "전남광주통합특별시 무안군 일로읍 양지길 73-33", 34.80869, 126.491081, "무안군 남도뜨락"], ["2026-10-14", "점심", "해송", "전남광주통합특별시 무안군 삼향읍 남악3로82번가길 34", 34.813458, 126.463697, "무안군 해송"], ["2026-10-15", "점심", "낙향식당", "전남광주통합특별시 무안군 삼향읍 남악4로60번가길 30", 34.811517, 126.467714, "무안군 낙향식당"], ["2026-10-16", "점심", "순천 등대식당", "전남광주통합특별시 순천시 왕지4길 10-8", 34.968959, 127.525182, "순천시 등대식당"], ["2026-10-17", "점심", "장흥 명희네식당", "전남광주통합특별시 장흥군 장흥읍 토요시장2길 3-6", 34.675079, 126.902505, "장흥군 명희네음식점"], ["2026-10-21", "점심", "다미정", "전남광주통합특별시 서구 풍암순환로128번길 73", 35.128452, 126.885317, "광주 서구 다미정"], ["2026-10-22", "점심", "나주 해미연", "전남광주통합특별시 나주시 석전2길 20", 35.023933, 126.778843, "나주시 해미연"], ["2026-10-23", "점심", "김근호한정식", "전남광주통합특별시 목포시 정의로 4-3", 34.81211, 126.444637, "목포시 김근호한정식"], ["2026-10-24", "점심", "순천복집", "전남광주통합특별시 순천시 중앙3길 14", 34.949939, 127.486416, "순천시 순천복집"], ["2026-10-26", "점심", "한양식당", "전남광주통합특별시 신안군 지도읍 서촌길 17-10", 35.060412, 126.2051, "신안군 한양"], ["2026-10-26", "저녁", "가족회관", "전남광주통합특별시 동구 동명로 50", 35.151321, 126.925948, "광주 동구 가족회관"], ["2026-10-27", "점심", "진도예가", "전남광주통합특별시 서구 마륵복개로 53-1", 35.144467, 126.845557, "광주 서구 진도예가"], ["2026-10-28", "점심", "영미오리탕 상무점", "전남광주통합특별시 서구 상무중앙로104번길 10", 35.15598, 126.849548, "광주 서구 영미오리탕 상무점"], ["2026-10-29", "점심", "장흥 문수헌", "전남광주통합특별시 장흥군 장흥읍 외평길 152", 34.664013, 126.913122, "장흥군 장흥문수헌"], ["2026-10-30", "점심", "진월다슬기", "전남광주통합특별시 남구 서문대로701번길 6", 35.122442, 126.897819, "광주 남구 진월다슬기"], ["2026-10-31", "점심", "나눔도토리", "전남광주통합특별시 북구 능안로 25", 35.187521, 126.916943, "광주 북구 나눔도토리요리전문점"], ["2026-11-02", "점심", "삼대원조나주곰탕", "전남광주통합특별시 무안군 삼향읍 오룡2길 14", 34.816092, 126.45853, "무안군 삼대원조나주곰탕"], ["2026-11-03", "점심", "원조나주곰탕", "전남광주 동구 산수길35번길 30-2", 35.158788, 126.925994, "광주 동구 원조나주곰탕"], ["2026-11-04", "점심", "국회 의원회관 2층 제3식당", "서울 영등포구 의사당대로 1", 37.531863, 126.914101, "국회의원회관 제3식당"], ["2026-11-05", "점심", "고향보쌈칼국수 광천농성점", "전남광주통합특별시 서구 내방로 396", 35.157637, 126.883806, "광주 서구 고향보쌈칼국수 광천농성점"], ["2026-11-06", "점심", "광주 해동활어", "전남광주통합특별시 서구 상무대로 653-1", 35.141869, 126.836221, "광주 서구 해동활어"], ["2026-11-09", "점심", "남평부영식육식당 상무점", "전남광주통합특별시 서구 상무대로 639", 35.141388, 126.83498, "광주 서구 남평부영식육식당 상무점"], ["2026-11-09", "저녁", "정원(동구 금동)", "전남광주통합특별시 동구 백서로125번길 3", 35.14223, 126.91881, "광주 동구 정원"], ["2026-11-10", "점심", "나주 광성회관", "전남광주통합특별시 나주시 중앙로 45", 35.033411, 126.71907, "나주시 광성회관"], ["2026-11-11", "점심", "천추남원추어탕", "전남광주통합특별시 순천시 해룡면 매안로 83 1층", 34.934028, 127.555396, "순천시 천추남원추어탕"], ["2026-11-11", "저녁", "육전한옥", "전남광주통합특별시 서구 내방로 29 2층", 35.159434, 126.843777, "광주 서구 육전한옥"], ["2026-11-12", "저녁", "광주고담", "전남광주통합특별시 서구 상무연하로 16", 35.149593, 126.850578, "광주 서구 한정식고담"], ["2026-11-16", "점심", "서해안식당", "전남광주통합특별시 목포시 후광대로143번안길 51-1", 34.813167, 126.447843, "목포시 서해안식당"], ["2026-11-16", "저녁", "남악 오룡한상", "전남광주통합특별시 무안군 삼향읍 남악4로60번가길 40-1", 34.811529, 126.468811, "무안군 오룡한상"], ["2026-11-17", "점심", "진도예가", "전남광주통합특별시 서구 마륵복개로 53-1", 35.144467, 126.845557, "광주 서구 진도예가"], ["2026-11-17", "저녁", "임마중추어탕", "전남광주통합특별시 서구 화운로155번길 7", 35.152506, 126.875915, "광주 서구 임마중추어탕"], ["2026-11-19", "점심", "구내식당", "전남광주통합특별시 서구 화운로 93", 35.147512, 126.879602, "전남광주통합특별시교육청 광주청사"], ["2026-11-21", "점심", "경복궁블랙 잠원점", "서울 서초구 신반포로33길 27", 37.510367, 127.010044, "서울 서초구 경복궁블랙 잠원점"], ["2026-11-24", "점심", "송하회관", "전남광주통합특별시 동구 문화전당로35번길 28-5", 35.144857, 126.916021, "광주 동구 송하회관"], ["2026-11-25", "점심", "백년미가 유촌점", "전남광주통합특별시 서구 유덕로28번길 18", 35.165478, 126.852981, "광주 서구 백년미가 유촌점"], ["2026-11-26", "점심", "인천 팔진향 한옥마을점", "인천 연수구 테크노파크로 180", 37.390825, 126.638915, "인천 연수구 팔진향 한옥마을점"], ["2026-11-26", "저녁", "경원재바이워커힐", "인천 연수구 테크노파크로 200", 37.392289, 126.63786, "인천 연수구 경원재바이워커힐"], ["2026-11-30", "저녁", "남도소반", "전남광주통합특별시 서구 금호만호길 45-1", 35.132972, 126.850714, "광주 서구 남도소반"], ["2026-12-01", "점심", "다미정(광주 서구)", "전남광주통합특별시 서구 풍암순환로128번길 73", 35.128452, 126.885317, "광주 서구 다미정"], ["2026-12-01", "저녁", "송학한정식", "전남광주통합특별시 서구 상무중앙로 101 2층 201호", 35.155859, 126.847608, "광주 서구 송학한정식"], ["2026-12-02", "점심", "고향에봄", "전남광주통합특별시 서구 무진대로 919", 35.162371, 126.880528, "광주 서구 고향에봄"], ["2026-12-02", "저녁", "쌍학", "전남광주통합특별시 동구 구성로152번길 13", 35.149508, 126.911889, "광주 동구 쌍학"], ["2026-12-03", "점심", "목포갯벌낙지", "전남광주통합특별시 서구 상일로24번길 13-1", 35.15766, 126.864651, "광주 서구 목포갯벌낙지"], ["2026-12-03", "저녁", "갈비연 델리룸(상무지구)", "전남광주통합특별시 서구 상무누리로 30", 35.146699, 126.840443, "광주 서구 갈비연"], ["2026-12-04", "점심", "남악 해송", "전남광주통합특별시 무안군 삼향읍 남악3로82번가길 34", 34.813458, 126.463697, "무안군 해송"], ["2026-12-08", "점심", "순천 무진미가", "전남광주통합특별시 순천시 대석1길 35", 34.947274, 127.523156, "순천시 무진미가"], ["2026-12-08", "저녁", "고담", "전남광주통합특별시 서구 상무연하로 16", 35.149593, 126.850578, "광주 서구 한정식고담"]];
+const W='일월화수목금토';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id);
+const nv=q=>'https://map.naver.com/p/search/'+encodeURIComponent(q);
+const rows=DATA.map(([d,k,p,a,lat,lng,nq],i)=>{const[y,m,dd]=d.split('-').map(Number);const dt=new Date(y,m-1,dd);
+  return{i,m,k,p,a,nq,ll:[lat,lng],label:`${y}. ${m}. ${dd}.(${W[dt.getDay()]})`}});
+
+const map=L.map('map',{preferCanvas:false}).setView([35.0,126.8],9);
+const bases={
+  '위성 사진':L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{maxZoom:19,attribution:'Tiles &copy; Esri'}),
+  '일반 지도':L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}',{maxZoom:19,attribution:'Tiles &copy; Esri'}),
+  'OpenStreetMap':L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; OpenStreetMap contributors'})
+};
+const labels=L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}',{maxZoom:19,pane:'overlayPane'});
+bases['위성 사진'].addTo(map);labels.addTo(map);
+let tileErr=0;bases['위성 사진'].on('tileerror',()=>{if(++tileErr===6&&map.hasLayer(bases['위성 사진'])){map.removeLayer(bases['위성 사진']);map.removeLayer(labels);bases['OpenStreetMap'].addTo(map)}});
+L.control.layers(bases,{'지명·경계 표시':labels},{position:'topright',collapsed:true}).addTo(map);
+const lg=L.control({position:'bottomright'});
+lg.onAdd=()=>{const d=L.DomUtil.create('div','legend');d.innerHTML='<i style="background:#e8742a"></i>점심<br><i style="background:#24408e"></i>저녁<br><i style="background:#7a4fa3"></i>점심·저녁 모두<br><span style="color:#5d6875">숫자: 방문 횟수<br>상호명을 누르면 네이버지도</span>';return d};
+lg.addTo(map);
+
+const layer=L.layerGroup().addTo(map);
+const LABEL_ZOOM=14;
+let groups=[];
+function draw(){
+  layer.clearLayers();
+  const fL=$('fL').checked,fD=$('fD').checked,fM=$('fM').value,q=$('fQ').value.trim();
+  const vis=rows.filter(r=>(r.k==='점심'?fL:fD)&&(!fM||r.m===+fM)&&(!q||r.p.includes(q)||r.a.includes(q)));
+  const gm=new Map();
+  for(const r of vis){const key=r.ll.join(',');if(!gm.has(key))gm.set(key,[]);gm.get(key).push(r)}
+  groups=[...gm.values()];
+  const showLbl=map.getZoom()>=LABEL_ZOOM;
+  for(const g of groups){
+    const L1=g.every(r=>r.k==='점심'),D1=g.every(r=>r.k==='저녁');
+    const col=L1?'#e8742a':D1?'#24408e':'#7a4fa3';const s=g.length>1?24:18;
+    const icon=L.divIcon({className:'',html:`<div class="pin" style="width:${s}px;height:${s}px;background:${col}">${g.length>1?g.length:''}</div>`,iconSize:[s,s],iconAnchor:[s/2,s/2],popupAnchor:[0,-s/2]});
+    const names=[...new Set(g.map(r=>r.p))];const links=[...new Map(g.map(r=>[r.p,r.nq])).entries()];
+    const mk=L.marker(g[0].ll,{icon,title:names.join(', ')});
+    mk.bindPopup(`<div class="pop"><b>${links.map(([p,q])=>`<a href="${nv(q)}" target="_blank" rel="noopener">${esc(p)}</a>`).join(' / ')}</b><small>${esc(g[0].a)}</small>`+g.map(r=>`<div><span class="tag t-${r.k}">${r.k}</span>${esc(r.label)}</div>`).join('')+'</div>',{maxWidth:320});
+    mk.bindTooltip(esc(names[0])+(g.length>1?` (${g.length})`:''),{permanent:showLbl,direction:'right',offset:[s/2,0],className:'lbl'});
+    mk.addTo(layer);g.forEach(r=>r.mk=mk);
+  }
+  $('list').innerHTML=vis.map(r=>`<li data-i="${r.i}"><div class="d">${esc(r.label)}</div><div class="p"><span class="tag t-${r.k}">${r.k}</span><a class="nv" href="${nv(r.nq)}" target="_blank" rel="noopener" title="네이버지도에서 보기">${esc(r.p)}</a></div></li>`).join('')||'<li>조건에 맞는 일정이 없습니다.</li>';
+  const nl=vis.filter(r=>r.k==='점심').length;
+  $('stat').textContent=`${vis.length}건(점심 ${nl}, 저녁 ${vis.length-nl}) · 장소 ${groups.length}곳`;
+  return vis;
+}
+function fit(vis){const pts=(vis||rows).map(r=>r.ll);if(pts.length)map.fitBounds(pts,{padding:[30,30],maxZoom:15})}
+$('list').addEventListener('click',e=>{if(e.target.closest('a'))return;const li=e.target.closest('li[data-i]');if(!li)return;const r=rows[+li.dataset.i];
+  document.querySelectorAll('li.on').forEach(x=>x.classList.remove('on'));li.classList.add('on');
+  map.setView(r.ll,Math.max(map.getZoom(),16));r.mk&&r.mk.openPopup()});
+['fL','fD','fM'].forEach(id=>$(id).addEventListener('change',()=>fit(draw())));
+$('fQ').addEventListener('input',()=>draw());
+let lastLbl=null;map.on('zoomend',()=>{const s=map.getZoom()>=LABEL_ZOOM;if(s!==lastLbl){lastLbl=s;draw()}});
+draw();fit(rows.filter(r=>r.ll[0]<35.6&&r.ll[1]<128));
+}
+</script>
+</body>
+</html>
