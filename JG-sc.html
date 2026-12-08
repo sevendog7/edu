@@ -273,7 +273,7 @@ a.tel:hover,a.web:hover{background:var(--accent);color:var(--accent-ink)}
 
     <div class="list-meta"><span id="listTitle">관내 학교 목록</span><span id="listCount" aria-live="polite">총 0곳</span></div>
     <div id="list"></div>
-    <details class="foot"><summary>자료 출처 보기</summary><p>출처: 학교알리미 2026년 공시(학교기본정보, 학년별·학급별 학생수 — 2026.4.1. 기준), 유치원알리미 2026년 1차 공시(일반현황), 공공데이터포털 전국초중등학교위치표준데이터(2026.10.1. 기준). 2026.10.11. 수집. 폐교·휴교 및 2026년 공시 실적이 없는 학교, 사립유치원은 제외. 교육행정기관: 교육청 누리집 기관 목록·카카오맵 주소, 브이월드 주소 좌표 변환(2026.12.8. 기준). 배경지도: 브이월드(국토교통부).</p></details>
+    <details class="foot"><summary>자료 출처 보기</summary><p>출처: 학교알리미 2026년 공시(학교기본정보, 학년별·학급별 학생수 — 2026.4.1. 기준), 유치원알리미 2026년 1차 공시(일반현황), 공공데이터포털 전국초중등학교위치표준데이터(2026.10.1. 기준). 2026.10.11. 수집. 폐교·휴교 및 2026년 공시 실적이 없는 학교, 사립유치원은 제외. 교육행정기관: 교육청 누리집 기관 목록·카카오맵 주소, 브이월드 주소 좌표 변환(2026.12.8. 기준). 학교 홈페이지: 나이스 교육정보 개방 포털 학교기본정보(창을 열 때 조회). 배경지도: 브이월드(국토교통부).</p></details>
   </aside>
 
   <main id="mapWrap">
@@ -995,9 +995,53 @@ function openModal(s){
     ['소재지 주소', s.addr ? esc(s.addr) : na],
     ['학급수', fmtNum(s.classes, '학급')],
     ['학생수', fmtNum(s.students, '명') + (s.level === '유치원' ? ' <span class="na">(원아수)</span>' : '')],
-    ['대표 연락처', s.tel ? telHtml(s.tel, s.district) : na]
+    ['대표 연락처', s.tel ? telHtml(s.tel, s.district) : na],
+    ['홈페이지', '<span id="mHome" class="na">확인 중…</span>']
   ], s.approx ? `※ 위치정보가 없어 본교(${s.approx}) 위치에 표시했습니다.`
     : (s.lat == null ? '※ 위치정보(위도·경도)가 없어 지도에는 표시되지 않습니다.' : ''));
+  fillHome(s);
+}
+/* 학교 홈페이지: 나이스 교육정보 개방 포털(학교기본정보)에서 학교명으로 조회.
+   병설유치원은 본교 홈페이지로 연결. 단설유치원은 나이스 자료가 없어 표시하지 않음. */
+const HOME_CACHE = new Map();
+function normUrl(u){
+  u = String(u || '').trim().replace(/^https?;\/\//i, 'https://').replace(/\s+/g, '');
+  if (!u) return '';
+  if (!/^https?:\/\//i.test(u)) u = 'http://' + u;
+  return u;
+}
+async function lookupHome(s){
+  let name = s.name, viaParent = false;
+  if (s.level === '유치원'){
+    if (!/병설유치원$/.test(name)) return {url:'', note:'단설유치원은 홈페이지 자료가 없습니다(유치원알리미에서 확인)'};
+    name = name.replace(/병설유치원$/, ''); viaParent = true;
+  }
+  const code = String(s.district || '').startsWith('광주') ? 'F10' : 'Q10';
+  const key = code + '|' + name;
+  if (!HOME_CACHE.has(key)){
+    HOME_CACHE.set(key, (async () => {
+      const r = await fetch('https://open.neis.go.kr/hub/schoolInfo?Type=json&pSize=5&ATPT_OFCDC_SC_CODE=' + code + '&SCHUL_NM=' + encodeURIComponent(name));
+      const j = await r.json();
+      const rows = j.schoolInfo ? j.schoolInfo[1].row : [];
+      const m = rows.find(x => x.SCHUL_NM === name);
+      return m ? normUrl(m.HMPG_ADRES) : '';
+    })().catch(() => { HOME_CACHE.delete(key); return null; }));
+  }
+  const url = await HOME_CACHE.get(key);
+  if (url === null) return {url:'', note:'홈페이지 정보를 불러오지 못했습니다(인터넷 연결 확인)'};
+  return {url, viaParent};
+}
+async function fillHome(s){
+  const res = await lookupHome(s);
+  const el = $('mHome');
+  if (!el || $('mName').textContent !== s.name) return;   // 다른 학교 창으로 바뀐 경우
+  if (res.url){
+    el.className = '';
+    el.innerHTML = `<a class="web" href="${esc(res.url)}" target="_blank" rel="noopener">${ICON_WEB}${res.viaParent ? '본교 홈페이지 열기' : '홈페이지 열기'}</a>`;
+  } else {
+    el.className = 'na';
+    el.textContent = res.note || '자료 없음';
+  }
 }
 function openInstModal(o){
   fillModal(star(o.cat), o.name, [
