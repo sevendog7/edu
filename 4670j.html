@@ -1063,7 +1063,103 @@
     .feat-quick a.qk{ justify-content:flex-start; height:44px; }
     .feat-quick a.qk .t{ white-space:nowrap; }
   }
+  /* ---------- 교육여건 추이 위젯 (바로가기 칸 바로 위) ---------- */
+  .edw{ --edw-panel:var(--panel); --edw-line:var(--line); --edw-pill:var(--card); --edw-pill-on:#eef25a;
+    --edw-fg:var(--ink); --edw-muted:var(--mute); --edw-grid:var(--line);
+    --edw-gj:#4f8ff7; --edw-jn:#f08a24; --edw-tot:#2fbf86; --edw-nat:#8d8d93; --edw-el:#2fbf86; --edw-se:#a678f0; }
+  @media (prefers-color-scheme:dark){ .edw{ --edw-el:#6fe0b0; --edw-se:#c79bff; } }
+  .edw *{ box-sizing:border-box; }
+  .edw{box-sizing:border-box;display:flex;align-items:stretch;gap:18px;height:132px;padding:14px 20px;background:var(--edw-panel);border:1px solid var(--edw-line);border-radius:22px;max-width:1400px;margin:0 auto;overflow:hidden}
+  .edw-sec{display:flex;align-items:stretch;gap:10px;min-width:0}
+  .edw-left{flex:1 1 0}
+  .edw-right{flex:1 1 0}
+  .edw-head{display:flex;flex-direction:column;justify-content:center;gap:3px;min-width:0}
+  .edw-head b{font-size:14px;font-weight:700;letter-spacing:-.01em;white-space:nowrap}
+  .edw-head span{font-size:11px;color:var(--edw-muted);white-space:nowrap}
+  .edw-lhead{width:150px;flex:none}
+  .edw-right .edw-head{width:150px;flex:none}
+  .edw-chart{position:relative;flex:1;min-width:0}
+  .edw-chart svg{display:block;width:100%;height:100%;overflow:visible}
+  .edw-div{width:1px;background:var(--edw-line);margin:2px 0}
+  .edw-dots{display:flex;gap:5px;margin-top:4px}
+  .edw-dots button{width:18px;height:4px;border:0;border-radius:2px;background:#3a3a3d;padding:0;cursor:pointer;position:relative;overflow:hidden}
+  .edw-dots button.on::after{content:"";position:absolute;inset:0;background:var(--edw-fg);transform-origin:left;animation:edw-prog var(--dur,6s) linear forwards}
+  .edw-dots.paused button.on::after{animation:none;transform:scaleX(1)}
+  @keyframes edw-prog{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+  .edw-tip{position:absolute;pointer-events:none;background:#202022;border:1px solid #3a3a3d;border-radius:10px;padding:6px 9px;font-size:11.5px;line-height:1.55;white-space:nowrap;z-index:5;box-shadow:0 6px 18px rgba(0,0,0,.45)}
+  .edw-tip .k{color:var(--edw-muted)}
+  .edw-view{position:absolute;inset:0;transition:opacity .45s ease,transform .45s ease}
+  .edw-view.out{opacity:0;transform:translateY(6px);pointer-events:none}
+  .edw text{font-family:inherit}
+  .edw{ height:172px; width:100%; max-width:none; margin:0; border-radius:26px; color:var(--edw-fg); box-shadow:var(--shadow); }
+  .edw-pill:hover{ background:var(--card-h); }
+  .edw-pill i{ background:rgba(127,127,127,.18); }
+  .edw-pill.on{ color:#141414; }
+  .edw-pill.on i{ background:rgba(20,20,20,.12); }
+  .edw-dots button{ background:rgba(127,127,127,.35); }
+  .edw-tip{ background:#202022; color:#f3f3f3; border-color:#3a3a3d; }
+  .edw-tip .k{ color:#a3a3aa; }
+  @media (max-width:760px), (orientation:landscape) and (max-height:500px) and (pointer:coarse){
+    .edw{ order:2; grid-column:1 / -1; flex-direction:column; height:auto; gap:14px; padding:14px; border-radius:20px; }
+    .edw-sec{ flex-wrap:wrap; gap:10px; }
+    .edw-head, .edw-lhead, .edw-right .edw-head{ width:auto; flex:1 1 100%; flex-direction:row; align-items:center; justify-content:flex-start; gap:8px; min-width:0; }
+    .edw-dots{ margin:0 0 0 auto; }
+    .edw-chart{ height:130px; }
+    .edw-div{ width:auto; height:1px; margin:0; }
+  }
+  /* 위젯 그래프를 누르면 원자료 누리집으로 이동 */
+  .edw-chart{ cursor:pointer; }
+  .edw-raw{ align-self:flex-start; margin-top:3px; padding:1px 8px; border-radius:999px; background:#141414; color:#eef25a; font-size:10.5px; font-weight:700; line-height:1.6; white-space:nowrap; transition:background .12s, color .12s; }
+  .edw-raw:hover{ background:#eef25a; color:#141414; }
+  /* ---------- v35: 아래 업무 칸 3단(D-day·메뉴서치 | 바로가기 | 주요 자료), 뉴스 오른쪽은 학교 현황 모션그래픽 ---------- */
+  /* v36: 아래 칸 4단(D-day | 메뉴서치 | 바로가기 | 주요 자료), 높이 맞춤, 도구 단추는 글자 길이에 맞춤 */
+  #tools{ grid-template-columns:minmax(180px,1fr) minmax(200px,1.3fr) auto auto; align-items:stretch; padding:16px 18px; }
+  #tools .hub-sec{ padding:0 20px; min-height:82px; }
+  #tools .hub-sec:first-child{ padding-left:4px; }
+  #tools .hub-sec:last-child{ padding-right:4px; }
+  #tools .hub-dday, #tools .hub-menu{ flex-direction:column; align-items:stretch; justify-content:space-between; gap:6px; }
+  #tools .hub-dday .dday{ flex:1; justify-content:space-between; gap:4px; padding:0; margin:0; border-bottom:0; }
+  #tools .hub-menu .eyebrow{ margin:0 2px; }
+  #tools .hub-menu .find-btn{ margin:0; }
+  #tools .hub-grid{ grid-template-columns:repeat(2, max-content); align-content:center; }
+  #tools a.hub-tile .ht{ flex:none; }
+  #tools .dd-top, #tools .dd-mid{ flex-wrap:nowrap; min-width:0; }
+  #tools .dday-num, #tools .dday-date, #tools #dday-title{ white-space:nowrap; }
+  #tools .dday-sub{ min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  #tools .find-btn .ph{ min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  @media (max-width:1440px){ #tools .find-btn kbd{ display:none; } }
+  .info .p-mg{ padding:0 !important; overflow:hidden; background:#060a1a; border-color:#1f2a52; justify-content:stretch; min-height:220px; }
+  .mg-frame{ display:block; width:100%; height:100%; flex:1 1 auto; min-height:220px; border:0; background:#060a1a; }
+  @media (max-width:760px), (orientation:landscape) and (max-height:500px) and (pointer:coarse){
+    #tools{ grid-template-columns:1fr; }
+    #tools .hub-sec, #tools .hub-sec + .hub-sec{ padding:0; }
+    #tools .hub-sec{ min-height:0; }
+    #tools .hub-dday, #tools .hub-menu{ padding-bottom:14px; margin-bottom:12px; border-bottom:1px solid var(--line); }
+    #tools .hub-grid{ grid-template-columns:1fr 1fr; }
+    #tools a.hub-tile .ht{ flex:1; }
+    .info .p-mg, .mg-frame{ min-height:0; }
+    .mg-frame{ height:auto; aspect-ratio:16/9; }
+  }
+  @media (hover:none) and (pointer:coarse) and (min-width:761px){
+    #tools{ grid-template-columns:minmax(180px,1fr) minmax(200px,1.1fr) auto; }
+    #tools .hub-sec + .hub-sec{ border-left:1px solid var(--line); padding-left:20px; }
+  }
+  /* 모션그래픽 크게 보기 */
+  .mg-modal{ position:fixed; inset:0; z-index:9999; display:grid; place-items:center; padding:min(4vh,40px) min(4vw,40px); background:rgba(3,6,16,.78); backdrop-filter:blur(4px); }
+  .mg-modal[hidden]{ display:none; }
+  .mg-box{ position:relative; width:min(100%, calc((100dvh - 80px) * 16 / 9)); aspect-ratio:16/9; border-radius:16px; overflow:hidden; background:#060a1a; box-shadow:0 30px 80px rgba(0,0,0,.5); }
+  .mg-box iframe{ display:block; width:100%; height:100%; border:0; }
+  .mg-close{ position:absolute; top:10px; right:10px; z-index:2; width:40px; height:40px; border-radius:50%; border:0; background:rgba(255,255,255,.12); color:#fff; font-size:22px; line-height:1; cursor:pointer; }
+  .mg-close:hover, .mg-close:focus-visible{ background:#eef25a; color:#141414; outline:none; }
+  .p-mg iframe{ cursor:zoom-in; }
   @media (prefers-reduced-motion:reduce){ *{ transition:none !important; animation:none !important; } html{ scroll-behavior:auto; } }
+  /* 교육여건 추이 위젯은 PC 설정과 관계없이 움직임 유지 */
+  @media (prefers-reduced-motion:reduce){
+    .edw .edw-view{ transition:opacity .45s ease, transform .45s ease !important; }
+    .edw .edw-dots button.on::after{ animation:edw-prog var(--dur,6s) linear forwards !important; }
+    .edw .edw-dots.paused button.on::after{ animation:none !important; transform:scaleX(1); }
+    .edw .edw-pill{ transition:background .2s, color .2s !important; }
+  }
 </style>
 </head>
 <body>
@@ -1096,7 +1192,7 @@
         </div>
         <div class="ws-links" aria-label="자주 쓰는 누리집">
           <a href="https://www.jge.go.kr/jgemain/main.do" target="_blank" rel="noopener" title="전남광주통합특별시교육청 누리집"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3.5" width="14" height="17" rx="2"/><path d="M9 8h2M13 8h2M9 12h2M13 12h2M10 20.5v-4h4v4"/></svg><span>교육청</span></a>
-          <a href="https://jne.eduptl.kr/bpm_lgn_lg00_001.do?noEpSession" target="_blank" rel="noopener" title="업무포털(전남)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4.5" width="17" height="12" rx="2"/><path d="M8.5 20h7M12 16.5V20"/></svg><span>업무포털</span></a>
+          <a href="https://gen.eduptl.kr/bpm_lgn_lg00_001.do?noEpSession" target="_blank" rel="noopener" title="업무포털(광주)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4.5" width="17" height="12" rx="2"/><path d="M8.5 20h7M12 16.5V20"/></svg><span>업무포털</span></a>
           <a href="https://mail.korea.kr/" target="_blank" rel="noopener" title="공직자 통합메일"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5.5" width="17" height="13" rx="2"/><path d="M4 7l8 6 8-6"/></svg><span>공직메일</span></a>
           <a href="https://www.jge.go.kr/jgemain/na/ntt/selectNttList.do?mi=3017&amp;bbsId=1106" target="_blank" rel="noopener" title="교육감에게 바란다"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.8"/><path d="M4.5 20.5c.8-4 3.8-6.2 7.5-6.2s6.7 2.2 7.5 6.2"/></svg><span>교육감</span></a>
         </div>
@@ -1171,28 +1267,299 @@
           <span class="news-ctrl"><button type="button" id="jg2-prev" aria-label="이전 기관·학교 소식">‹</button><button type="button" id="jg2-next" aria-label="다음 기관·학교 소식">›</button></span>
         </div>
       </section>
-      <section class="panel p-find" aria-label="D-day와 메뉴 통합검색">
+      <section class="panel p-find p-mg" aria-label="2026 교육통계 모션그래픽">
+        <iframe class="mg-frame" title="2026 교육통계 모션그래픽(누르면 크게 보기)" srcdoc="&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;ko&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,initial-scale=1&quot;&gt;
+&lt;title&gt;2026 교육통계 모션그래픽&lt;/title&gt;
+&lt;link rel=&quot;stylesheet&quot; href=&quot;https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.css&quot;&gt;
+&lt;style&gt;
+:root{color-scheme:dark;--bg:#060a1a;--panel:#0e1530;--line:#1f2a52;--ink:#eef2ff;--dim:#8a95bd;--yu:#f5a54a;--cho:#4fd08a;--jung:#4fb8f0;--go:#c9a874;--teuk:#f07a6a;--gak:#b69cf5;--gj:#5b8cff;--jn:#3fd0c0}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:16px/1.5 Pretendard,&quot;Apple SD Gothic Neo&quot;,&quot;Malgun Gothic&quot;,sans-serif;overflow:hidden}
+.view{position:absolute;inset:0;overflow:hidden;background:var(--bg);cursor:pointer}
+.stage{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;background:radial-gradient(1200px 700px at 80% -10%,#16245a 0,transparent 60%),radial-gradient(900px 600px at 0% 110%,#0b2a3a 0,transparent 60%),var(--bg)}
+.grid{position:absolute;inset:0;background-image:linear-gradient(#ffffff08 1px,transparent 1px),linear-gradient(90deg,#ffffff08 1px,transparent 1px);background-size:80px 80px}
+.scene{position:absolute;inset:0;padding:90px 120px;opacity:0;visibility:hidden;transition:opacity .6s,visibility .6s}
+.scene.on{opacity:1;visibility:visible}
+.scene:not(.on) *{animation:none!important}
+.kick{font-size:28px;color:var(--dim);font-weight:600}
+.h{font-size:66px;font-weight:800;line-height:1.1;letter-spacing:-.02em;margin:10px 0 0}
+.rise{opacity:0;animation:rise .8s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes rise{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
+@keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes growy{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+@keyframes pop{0%{opacity:0;transform:scale(.6)}70%{transform:scale(1.08)}100%{opacity:1;transform:none}}
+.chip{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:50%;font-size:22px;font-weight:800;color:#0a0f22;flex:none}
+.legend{position:absolute;right:120px;top:120px;display:flex;gap:28px;font-size:24px;color:var(--dim)}
+.legend span{display:flex;align-items:center;gap:10px}
+.legend b{width:22px;height:22px;border-radius:6px}
+.foot{position:absolute;left:120px;right:120px;bottom:44px;display:flex;justify-content:space-between;font-size:22px;color:var(--dim)}
+.num{font-variant-numeric:tabular-nums}
+.prog{position:absolute;left:0;right:0;bottom:0;height:3px;background:#ffffff14}
+.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gj),var(--jn))}
+
+.s0 .kpis{display:grid;grid-template-columns:1.5fr repeat(4,1fr);gap:24px;margin-top:90px}
+.s0 .k{background:#0e1530cc;border:1px solid var(--line);border-radius:20px;padding:30px 28px;opacity:0;animation:rise .8s cubic-bezier(.2,.8,.2,1) forwards}
+.s0 .k .l{font-size:26px;color:var(--dim);font-weight:600}
+.s0 .k .v{font-size:52px;font-weight:800;line-height:1.15;margin-top:8px;white-space:nowrap}
+.s0 .k .v small{font-size:24px;color:var(--dim);margin-left:6px}
+.s0 .k .d{font-size:22px;margin-top:6px;color:var(--dim)}
+.s0 .k.main{border-color:#3a4f9a;background:linear-gradient(160deg,#1a2a66,#0e1530)}
+.s0 .k.main .v{font-size:110px;line-height:1}
+.down{color:#ff9a8a}.up{color:#7fe0a8}
+.s0 .date{display:inline-block;margin-top:24px;font-size:28px;padding:8px 20px;border:1px solid var(--line);border-radius:40px;color:var(--dim)}
+
+.s1 .rows{margin-top:56px;display:grid;gap:20px}
+.s1 .row{display:grid;grid-template-columns:300px 1fr 230px 150px;align-items:center;gap:28px;opacity:0;animation:rise .7s cubic-bezier(.2,.8,.2,1) forwards}
+.s1 .nm{white-space:nowrap;font-size:38px;font-weight:700;display:flex;align-items:center;gap:16px}
+.s1 .track{position:relative;height:56px;background:#ffffff0a;border-radius:10px}
+.s1 .ghost{position:absolute;left:0;top:0;bottom:0;border-radius:10px;border:2px dashed #8a95bd88}
+.s1 .bar{position:absolute;left:0;top:8px;bottom:8px;border-radius:8px;transform-origin:left;transform:scaleX(0);animation:grow 1.4s cubic-bezier(.2,.8,.2,1) forwards}
+.s1 .v{font-size:54px;font-weight:800;text-align:right}
+.s1 .v small{font-size:24px;color:var(--dim);font-weight:600;margin-left:6px}
+.s1 .dl{font-size:30px;font-weight:700;opacity:0;animation:pop .6s forwards}
+.s1 .flat{color:var(--dim)}
+.s1 .key{position:absolute;right:120px;top:120px;font-size:24px;color:var(--dim);display:flex;gap:30px}
+.s1 .key i{display:inline-block;width:40px;height:20px;border-radius:5px;vertical-align:-3px;margin-right:10px}
+
+.s2 .wrapc{position:absolute;left:120px;right:620px;top:290px;bottom:150px;display:grid;grid-template-columns:repeat(10,1fr);gap:22px;align-items:end}
+.s2 .yc{display:flex;flex-direction:column;align-items:center;height:100%;justify-content:flex-end}
+.s2 .yv{font-size:24px;font-weight:700;color:var(--dim);opacity:0;animation:pop .5s forwards;margin-bottom:10px}
+.s2 .yb{width:100%;border-radius:10px 10px 0 0;background:linear-gradient(180deg,#7aa2ff,#2b4bb8);transform-origin:bottom;transform:scaleY(0);animation:growy 1s cubic-bezier(.2,.8,.2,1) forwards}
+.s2 .yc:last-child .yb{background:linear-gradient(180deg,#ffd07a,#f08a3a)}
+.s2 .yc:last-child .yv{color:var(--ink);font-size:28px}
+.s2 .yl{font-size:24px;color:var(--dim);margin-top:12px;padding-top:10px;border-top:2px solid var(--line);width:100%;text-align:center}
+.s2 .ins{position:absolute;right:120px;top:290px;width:440px;display:grid;gap:22px}
+.s2 .in{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:24px 28px;opacity:0;animation:rise .7s forwards}
+.s2 .in .n{font-size:56px;font-weight:800}
+.s2 .in .t{font-size:22px;color:var(--dim);margin-top:4px}
+
+.s3 .ring{position:absolute;left:150px;top:270px;width:640px;height:640px}
+.s3 .tlist{position:absolute;left:900px;right:120px;top:320px;display:grid;gap:22px}
+.s3 .tr{display:grid;grid-template-columns:30px 280px 1fr 170px;align-items:center;gap:22px;opacity:0;animation:rise .6s forwards}
+.s3 .tr b{width:30px;height:30px;border-radius:8px}
+.s3 .tr .n{font-size:36px;font-weight:700}
+.s3 .tr .t{height:24px;background:#ffffff0a;border-radius:6px;overflow:hidden}
+.s3 .tr .t i{display:block;height:100%;transform-origin:left;transform:scaleX(0);animation:grow 1.2s cubic-bezier(.2,.8,.2,1) forwards}
+.s3 .tr .v{font-size:40px;font-weight:800;text-align:right}
+
+.s4 .cols{position:absolute;left:120px;right:120px;top:290px;bottom:200px;display:grid;grid-template-columns:repeat(5,1fr);gap:50px;align-items:end}
+.col{display:flex;flex-direction:column;align-items:center;height:100%;justify-content:flex-end}
+.col .tot{font-size:52px;font-weight:800;opacity:0;animation:pop .6s forwards;white-space:nowrap}
+.col .tot small{font-size:24px;color:var(--dim);font-weight:600}
+.col .stack{width:150px;display:flex;flex-direction:column-reverse;border-radius:12px 12px 0 0;overflow:hidden;transform-origin:bottom;transform:scaleY(0);animation:growy 1.3s cubic-bezier(.2,.8,.2,1) forwards;margin-top:14px}
+.col .stack i{font-style:normal;font-size:20px;font-weight:700;color:#0a0f22;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.col .lab{font-size:40px;font-weight:700;padding-top:14px;border-top:2px solid var(--line);width:100%;text-align:center}
+
+.s5 .h{font-size:60px}
+.s5 .list{position:absolute;left:120px;right:120px;top:270px;bottom:110px;display:grid;grid-template-columns:1fr 1fr;grid-auto-flow:column;grid-template-rows:repeat(11,1fr);column-gap:80px;row-gap:8px}
+.s5 .r{display:grid;grid-template-columns:44px 100px 1fr 150px;align-items:center;gap:14px;opacity:0;animation:rise .5s forwards}
+.s5 .rk{font-size:22px;color:var(--dim);font-weight:700;text-align:right}
+.s5 .rn{font-size:30px;font-weight:700}
+.s5 .sb{display:flex;height:34px;border-radius:6px;overflow:hidden;transform-origin:left;transform:scaleX(0);animation:grow 1s cubic-bezier(.2,.8,.2,1) forwards}
+.s5 .sb i{display:block;height:100%}
+.s5 .rv{font-size:32px;font-weight:800;text-align:right;white-space:nowrap}
+.s5 .rv small{font-size:20px;color:var(--dim);font-weight:600;margin-left:4px}
+
+.s6 .gs{position:absolute;left:120px;right:120px;top:320px;display:grid;grid-template-columns:repeat(4,1fr);gap:36px}
+.s6 .g{background:var(--panel);border:1px solid var(--line);border-radius:24px;padding:36px 24px 30px;text-align:center;opacity:0;animation:rise .7s forwards}
+.s6 .g svg{width:300px;height:300px;display:block;margin:0 auto}
+.s6 .g h3{font-size:29px;white-space:nowrap;margin:18px 0 6px}
+.s6 .g .m{font-size:24px;color:var(--dim)}
+
+.s7{display:flex;flex-direction:column;justify-content:center}
+.s7 .split{display:grid;grid-template-columns:583fr 1322fr;height:150px;border-radius:20px;overflow:hidden;margin-top:60px}
+.s7 .split div{display:flex;align-items:center;padding:0 40px;font-size:44px;font-weight:800;color:#06101f;transform-origin:left;transform:scaleX(0);animation:grow 1.2s cubic-bezier(.2,.8,.2,1) forwards}
+.s7 .split small{font-size:26px;font-weight:700;margin-left:14px;opacity:.75}
+.s7 .src{margin-top:60px;font-size:24px;color:var(--dim);line-height:1.6}
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;div class=&quot;view&quot; id=&quot;view&quot;&gt;&lt;div class=&quot;stage&quot; id=&quot;stage&quot;&gt;&lt;div class=&quot;grid&quot;&gt;&lt;/div&gt;
+
+&lt;section class=&quot;scene s0 on&quot; data-d=&quot;7&quot;&gt;
+  &lt;div class=&quot;kick rise&quot;&gt;전남광주통합특별시교육청&lt;/div&gt;
+  &lt;div class=&quot;h rise&quot; style=&quot;font-size:96px;animation-delay:.15s&quot;&gt;2026 교육통계 주요지표&lt;/div&gt;
+  &lt;div class=&quot;date rise&quot; style=&quot;animation-delay:.35s&quot;&gt;2026 교육기본통계조사 · 2026. 4. 1. 기준&lt;/div&gt;
+  &lt;div class=&quot;kpis&quot; id=&quot;kpis&quot;&gt;&lt;/div&gt;
+&lt;/section&gt;
+
+&lt;section class=&quot;scene s1&quot; data-d=&quot;9&quot;&gt;
+  &lt;div class=&quot;kick rise&quot;&gt;학교급별 학교 수 · 전년 대비&lt;/div&gt;
+  &lt;div class=&quot;h rise&quot; style=&quot;animation-delay:.15s&quot;&gt;유치원 12곳 줄고, 초·중·각종학교는 늘어&lt;/div&gt;
+  &lt;div class=&quot;key rise&quot; style=&quot;animation-delay:.4s&quot;&gt;&lt;span&gt;&lt;i style=&quot;border:2px dashed #8a95bd&quot;&gt;&lt;/i&gt;2025&lt;/span&gt;&lt;span&gt;&lt;i style=&quot;background:linear-gradient(90deg,var(--yu),var(--cho))&quot;&gt;&lt;/i&gt;2026&lt;/span&gt;&lt;/div&gt;
+  &lt;div class=&quot;rows&quot; id=&quot;lvRows&quot;&gt;&lt;/div&gt;
+&lt;/section&gt;
+
+&lt;section class=&quot;scene s2&quot; data-d=&quot;10&quot;&gt;
+  &lt;div class=&quot;kick rise&quot;&gt;학생 수 10년 추이 · 2017–2026&lt;/div&gt;
+  &lt;div class=&quot;h rise&quot; style=&quot;animation-delay:.15s&quot;&gt;10년 새 학생 10만 명, 22.7% 감소&lt;/div&gt;
+  &lt;div class=&quot;wrapc&quot; id=&quot;trend&quot;&gt;&lt;/div&gt;
+  &lt;div class=&quot;ins&quot; id=&quot;ins&quot;&gt;&lt;/div&gt;
+&lt;/section&gt;
+
+&lt;section class=&quot;scene s3&quot; data-d=&quot;9&quot;&gt;
+  &lt;div class=&quot;kick rise&quot;&gt;교직원 현황 · 정원 기준(사립유치원 교원·교육공무직원은 현원)&lt;/div&gt;
+  &lt;div class=&quot;h rise&quot; style=&quot;animation-delay:.15s&quot;&gt;교직원 &lt;span class=&quot;cnt num&quot; data-to=&quot;54361&quot; data-at=&quot;.3&quot; data-dur=&quot;1.8&quot;&gt;0&lt;/span&gt;명, 교원이 60.6%&lt;/div&gt;
+  &lt;svg class=&quot;ring&quot; id=&quot;staffRing&quot; viewBox=&quot;0 0 640 640&quot;&gt;&lt;/svg&gt;
+  &lt;div class=&quot;tlist&quot; id=&quot;staffList&quot;&gt;&lt;/div&gt;
+&lt;/section&gt;
+
+&lt;section class=&quot;scene s4&quot; data-d=&quot;9&quot;&gt;
+  &lt;div class=&quot;kick rise&quot;&gt;&lt;span style=&quot;color:var(--gj)&quot;&gt;광주&lt;/span&gt; 5개 자치구 · 583교 (분교장 1교 별도)&lt;/div&gt;
+  &lt;div class=&quot;h rise&quot; style=&quot;animation-delay:.15s&quot;&gt;북구 181교, 광산구 166교 순&lt;/div&gt;
+  &lt;div class=&quot;legend rise&quot; style=&quot;animation-delay:.4s&quot; id=&quot;lg1&quot;&gt;&lt;/div&gt;
+  &lt;div class=&quot;cols&quot; id=&quot;gjCols&quot;&gt;&lt;/div&gt;
+&lt;/section&gt;
+
+&lt;section class=&quot;scene s5&quot; data-d=&quot;11&quot;&gt;
+  &lt;div class=&quot;kick rise&quot;&gt;&lt;span style=&quot;color:var(--jn)&quot;&gt;전남&lt;/span&gt; 22개 시·군 · 1,322교 (분교장 35교 별도)&lt;/div&gt;
+  &lt;div class=&quot;h rise&quot; style=&quot;animation-delay:.15s&quot;&gt;여수 151교, 순천 131교, 목포 110교&lt;/div&gt;
+  &lt;div class=&quot;legend rise&quot; style=&quot;animation-delay:.4s&quot; id=&quot;lg2&quot;&gt;&lt;/div&gt;
+  &lt;div class=&quot;list&quot; id=&quot;jnList&quot;&gt;&lt;/div&gt;
+&lt;/section&gt;
+
+&lt;section class=&quot;scene s6&quot; data-d=&quot;9&quot;&gt;
+  &lt;div class=&quot;kick rise&quot;&gt;초·중·고 학교 특성지표 · 분교장 포함 1,170교 기준&lt;/div&gt;
+  &lt;div class=&quot;h rise&quot; style=&quot;animation-delay:.15s&quot;&gt;절반 넘는 55.4%가 농어촌학교&lt;/div&gt;
+  &lt;div class=&quot;gs&quot; id=&quot;gauges&quot;&gt;&lt;/div&gt;
+&lt;/section&gt;
+
+&lt;section class=&quot;scene s7&quot; data-d=&quot;8&quot;&gt;
+  &lt;div class=&quot;kick rise&quot;&gt;2026. 4. 1. 기준 · 전남광주통합특별시교육청&lt;/div&gt;
+  &lt;div class=&quot;h rise&quot; style=&quot;font-size:150px;animation-delay:.15s&quot;&gt;&lt;span class=&quot;cnt num&quot; data-to=&quot;1905&quot; data-at=&quot;.3&quot; data-dur=&quot;1.6&quot;&gt;0&lt;/span&gt;교 · &lt;span class=&quot;cnt num&quot; data-to=&quot;347720&quot; data-at=&quot;.3&quot; data-dur=&quot;1.6&quot;&gt;0&lt;/span&gt;명&lt;/div&gt;
+  &lt;div class=&quot;split&quot;&gt;&lt;div style=&quot;background:var(--gj);animation-delay:.9s&quot;&gt;광주 583&lt;small&gt;교&lt;/small&gt;&lt;/div&gt;&lt;div style=&quot;background:var(--jn);animation-delay:1.1s&quot;&gt;전남 1,322&lt;small&gt;교&lt;/small&gt;&lt;/div&gt;&lt;/div&gt;
+  &lt;div class=&quot;src rise&quot; style=&quot;animation-delay:1.6s&quot;&gt;출처: 전남광주통합특별시교육청 「2026 교육통계 주요지표」(발간등록번호 전남광주교육2026-7140000-001241-10)&lt;br&gt;통계 확정 전 각급 학교의 오류 수정으로 공표 자료와 다를 수 있음&lt;/div&gt;
+&lt;/section&gt;
+
+&lt;div class=&quot;foot&quot;&gt;&lt;span&gt;※ ( )는 분교장 수로, 본교 수에 미포함&lt;/span&gt;&lt;span id=&quot;sceneNo&quot;&gt;&lt;/span&gt;&lt;/div&gt;
+&lt;/div&gt;&lt;div class=&quot;prog&quot;&gt;&lt;i id=&quot;bar&quot;&gt;&lt;/i&gt;&lt;/div&gt;&lt;/div&gt;
+
+&lt;script&gt;
+{
+const L=[[&#x27;유&#x27;,&#x27;유치원&#x27;,&#x27;var(--yu)&#x27;],[&#x27;초&#x27;,&#x27;초등학교&#x27;,&#x27;var(--cho)&#x27;],[&#x27;중&#x27;,&#x27;중학교&#x27;,&#x27;var(--jung)&#x27;],[&#x27;고&#x27;,&#x27;고등학교&#x27;,&#x27;var(--go)&#x27;],[&#x27;특&#x27;,&#x27;특수학교&#x27;,&#x27;var(--teuk)&#x27;],[&#x27;각&#x27;,&#x27;각종학교&#x27;,&#x27;var(--gak)&#x27;]];
+const SCH25=[760,579,341,211,15,7],SCH26=[748,581,342,211,15,8],BR26=[0,31,5,0,0,0];
+const SUM={sch:1905,br:36,cls:19604,stu:347720,tch:32749,staff:54361};
+const PREV={cls:[2253,8956,4014,4056,520,44],stu:[32175,149055,90759,87226,2696,726],tch:[3147,12721,7657,8496,820,97]};
+const YRS=[2017,2018,2019,2020,2021,2022,2023,2024,2025,2026];
+const STU=[[45364,44279,41934,41109,39474,37283,35369,33600,32175,30886],[181422,182756,183942,178824,176227,174167,168776,160245,149055,140079],[97542,92707,88731,89465,90913,90412,88655,88904,90759,87791],[122607,112140,101803,94724,90475,86606,87208,87923,87226,85454],[2042,2079,2137,2134,2157,2264,2366,2545,2696,2785],[610,695,715,779,763,782,780,743,726,725]];
+const STAFF_T=[&#x27;정무직&#x27;,&#x27;교원&#x27;,&#x27;교육전문직원&#x27;,&#x27;일반직&#x27;,&#x27;교육공무직원&#x27;],SC=[&#x27;#ffd166&#x27;,&#x27;#3fd8f7&#x27;,&#x27;#9b7bff&#x27;,&#x27;#1fc8a8&#x27;,&#x27;#ff8a5c&#x27;];
+const STAFF={본청:[1,27,256,776,95],직속기관:[0,0,124,680,336],교육지원청:[0,178,275,1385,341],학교:[0,32749,141,4766,12231]};
+const GJ={북구:[83,47,1,28,0,21,2,0],광산구:[76,45,0,26,0,17,2,0],서구:[47,31,0,15,0,8,1,1],남구:[36,23,0,16,0,17,1,2],동구:[16,11,0,6,0,5,0,0]};
+const JN={영광:[15,13,1,10,0,6,0,0],장성:[15,13,0,7,0,4,0,0],담양:[15,14,0,7,0,4,0,1],곡성:[8,8,0,3,0,4,0,0],구례:[11,10,0,5,0,2,0,0],함평:[11,11,0,7,0,4,1,1],광양:[34,29,0,15,0,9,1,1],나주:[29,24,0,16,1,12,1,0],화순:[19,16,1,10,0,4,0,0],순천:[52,41,1,22,0,15,1,0],무안:[22,20,1,12,0,5,0,0],목포:[44,33,1,16,0,15,1,1],영암:[15,16,0,11,0,6,2,0],장흥:[15,14,0,9,0,4,0,0],보성:[14,16,0,11,0,6,0,0],여수:[63,48,6,24,1,15,1,0],신안:[21,19,6,12,1,6,0,0],강진:[13,13,0,9,0,4,1,1],고흥:[18,17,2,15,0,4,0,0],해남:[20,19,2,11,0,4,0,0],진도:[13,10,7,7,0,4,0,0],완도:[23,20,2,12,2,6,0,0]};
+const SMB=1170,SM=[[&#x27;6학급 이하 소규모 학교&#x27;,[342,163,152,27],&#x27;#3fd8f7&#x27;],[&#x27;학생수 60명 이하 작은 학교&#x27;,[430,285,126,19],&#x27;#9b7bff&#x27;],[&#x27;농어촌학교&#x27;,[648,353,204,91],&#x27;#c9a874&#x27;],[&#x27;도서·벽지 학교&#x27;,[107,66,31,10],&#x27;#f07a6a&#x27;]];
+
+const sum=a=&gt;a.reduce((x,y)=&gt;x+y,0),fmt=n=&gt;n.toLocaleString(&#x27;ko-KR&#x27;),$=id=&gt;document.getElementById(id);
+const parts=v=&gt;[v[0],v[1],v[3],v[5],v[6],v[7]],tot=v=&gt;sum(parts(v)),brn=v=&gt;v[2]+v[4];
+const sg=(v,d=0)=&gt;(v&gt;0?&#x27;+&#x27;:v&lt;0?&#x27;−&#x27;:&#x27;±&#x27;)+Math.abs(v).toLocaleString(&#x27;ko-KR&#x27;,{minimumFractionDigits:d,maximumFractionDigits:d});
+const dcl=v=&gt;v&gt;0?&#x27;up&#x27;:v&lt;0?&#x27;down&#x27;:&#x27;flat&#x27;;
+const legend=L.map(l=&gt;`&lt;span&gt;&lt;b style=&quot;background:${l[2]}&quot;&gt;&lt;/b&gt;${l[0]}&lt;/span&gt;`).join(&#x27;&#x27;);$(&#x27;lg1&#x27;).innerHTML=legend;$(&#x27;lg2&#x27;).innerHTML=legend;
+
+const d=(a,b)=&gt;`전년 대비 ${sg(b-a)}`;
+const K=[[&#x27;학교수&#x27;,SUM.sch,&#x27;교&#x27;,`${d(sum(SCH25),sum(SCH26))} · 분교장 ${SUM.br}교 별도`,1],[&#x27;학급수&#x27;,SUM.cls,&#x27;학급&#x27;,d(sum(PREV.cls),SUM.cls)],[&#x27;학생수&#x27;,SUM.stu,&#x27;명&#x27;,d(sum(PREV.stu),SUM.stu)],[&#x27;교원수(정원)&#x27;,SUM.tch,&#x27;명&#x27;,d(sum(PREV.tch),SUM.tch)],[&#x27;교직원 총계&#x27;,SUM.staff,&#x27;명&#x27;,&#x27;본청·기관·학교 포함&#x27;]];
+$(&#x27;kpis&#x27;).innerHTML=K.map((k,i)=&gt;`&lt;div class=&quot;k${k[4]?&#x27; main&#x27;:&#x27;&#x27;}&quot; style=&quot;animation-delay:${.6+i*.15}s&quot;&gt;&lt;div class=&quot;l&quot;&gt;${k[0]}&lt;/div&gt;&lt;div class=&quot;v num&quot;&gt;&lt;span class=&quot;cnt&quot; data-to=&quot;${k[1]}&quot; data-at=&quot;${.8+i*.15}&quot; data-dur=&quot;1.8&quot;&gt;0&lt;/span&gt;&lt;small&gt;${k[2]}&lt;/small&gt;&lt;/div&gt;&lt;div class=&quot;d&quot;&gt;${k[3]}&lt;/div&gt;&lt;/div&gt;`).join(&#x27;&#x27;);
+
+const mx=Math.max(...SCH25,...SCH26);
+$(&#x27;lvRows&#x27;).innerHTML=SCH26.map((x,i)=&gt;{const dv=x-SCH25[i],de=.6+i*.18;return`&lt;div class=&quot;row&quot; style=&quot;animation-delay:${.4+i*.18}s&quot;&gt;&lt;div class=&quot;nm&quot;&gt;&lt;span class=&quot;chip&quot; style=&quot;background:${L[i][2]}&quot;&gt;${L[i][0]}&lt;/span&gt;${L[i][1]}&lt;/div&gt;&lt;div class=&quot;track&quot;&gt;&lt;div class=&quot;ghost&quot; style=&quot;width:${SCH25[i]/mx*100}%&quot;&gt;&lt;/div&gt;&lt;div class=&quot;bar&quot; style=&quot;width:${x/mx*100}%;background:${L[i][2]};animation-delay:${de}s&quot;&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class=&quot;v num&quot;&gt;&lt;span class=&quot;cnt&quot; data-to=&quot;${x}&quot; data-at=&quot;${de}&quot; data-dur=&quot;1.4&quot;&gt;0&lt;/span&gt;${BR26[i]?`&lt;small&gt;(${BR26[i]})&lt;/small&gt;`:&#x27;&#x27;}&lt;/div&gt;&lt;div class=&quot;dl ${dcl(dv)}&quot; style=&quot;animation-delay:${de+1.3}s&quot;&gt;${dv?sg(dv):&#x27;변동 없음&#x27;}&lt;/div&gt;&lt;/div&gt;`}).join(&#x27;&#x27;);
+
+const yt=YRS.map((_,j)=&gt;sum(STU.map(r=&gt;r[j]))),ymax=Math.max(...yt);
+$(&#x27;trend&#x27;).innerHTML=yt.map((v,j)=&gt;`&lt;div class=&quot;yc&quot;&gt;&lt;div class=&quot;yv num&quot; style=&quot;animation-delay:${.6+j*.12+.9}s&quot;&gt;${(v/10000).toFixed(1)}만&lt;/div&gt;&lt;div class=&quot;yb&quot; style=&quot;height:${v/ymax*82}%;animation-delay:${.6+j*.12}s&quot;&gt;&lt;/div&gt;&lt;div class=&quot;yl&quot;&gt;${YRS[j]}&lt;/div&gt;&lt;/div&gt;`).join(&#x27;&#x27;);
+const pc=(a,b)=&gt;(b-a)/a*100;
+const IN=[[`${sg(pc(yt[0],yt[9]),1)}%`,`전체 학생 ${fmt(yt[0])} → ${fmt(yt[9])}명`],[`${sg(pc(STU[1][0],STU[1][9]),1)}%`,`초등학생 ${fmt(STU[1][0])} → ${fmt(STU[1][9])}명`],[`${sg(pc(STU[4][0],STU[4][9]),1)}%`,`특수학교 학생 ${fmt(STU[4][0])} → ${fmt(STU[4][9])}명`]];
+$(&#x27;ins&#x27;).innerHTML=IN.map((x,i)=&gt;`&lt;div class=&quot;in&quot; style=&quot;animation-delay:${2+i*.3}s&quot;&gt;&lt;div class=&quot;n ${x[0].startsWith(&#x27;+&#x27;)?&#x27;up&#x27;:&#x27;down&#x27;}&quot;&gt;${x[0]}&lt;/div&gt;&lt;div class=&quot;t&quot;&gt;${x[1]}&lt;/div&gt;&lt;/div&gt;`).join(&#x27;&#x27;);
+
+const st=STAFF_T.map((_,i)=&gt;sum(Object.values(STAFF).map(o=&gt;o[i]))),stt=sum(st);
+{let out=&#x27;&#x27;,off=0;const R=250,C=2*Math.PI*R;out+=`&lt;circle cx=&quot;320&quot; cy=&quot;320&quot; r=&quot;${R}&quot; fill=&quot;none&quot; stroke=&quot;#ffffff10&quot; stroke-width=&quot;80&quot;/&gt;`;
+st.forEach((v,i)=&gt;{const len=C*v/stt;out+=`&lt;circle cx=&quot;320&quot; cy=&quot;320&quot; r=&quot;${R}&quot; fill=&quot;none&quot; stroke=&quot;${SC[i]}&quot; stroke-width=&quot;80&quot; stroke-dasharray=&quot;0 ${C}&quot; transform=&quot;rotate(-90 320 320)&quot; data-len=&quot;${len}&quot; data-off=&quot;${off}&quot;/&gt;`;off+=len});
+out+=`&lt;text x=&quot;320&quot; y=&quot;305&quot; text-anchor=&quot;middle&quot; fill=&quot;#8a95bd&quot; font-size=&quot;34&quot; font-weight=&quot;600&quot;&gt;교직원 총계&lt;/text&gt;&lt;text x=&quot;320&quot; y=&quot;370&quot; text-anchor=&quot;middle&quot; fill=&quot;#eef2ff&quot; font-size=&quot;64&quot; font-weight=&quot;800&quot;&gt;${fmt(stt)}&lt;/text&gt;`;$(&#x27;staffRing&#x27;).innerHTML=out}
+const smx=Math.max(...st);
+$(&#x27;staffList&#x27;).innerHTML=st.map((v,i)=&gt;`&lt;div class=&quot;tr&quot; style=&quot;animation-delay:${.6+i*.15}s&quot;&gt;&lt;b style=&quot;background:${SC[i]}&quot;&gt;&lt;/b&gt;&lt;span class=&quot;n&quot;&gt;${STAFF_T[i]}&lt;/span&gt;&lt;span class=&quot;t&quot;&gt;&lt;i style=&quot;width:${v/smx*100}%;background:${SC[i]};animation-delay:${.8+i*.15}s&quot;&gt;&lt;/i&gt;&lt;/span&gt;&lt;span class=&quot;v num&quot;&gt;${fmt(v)}&lt;/span&gt;&lt;/div&gt;`).join(&#x27;&#x27;);
+
+const gmax=Math.max(...Object.values(GJ).map(tot)),H=470;
+$(&#x27;gjCols&#x27;).innerHTML=Object.entries(GJ).sort((a,b)=&gt;tot(b[1])-tot(a[1])).map(([k,v],i)=&gt;{const t=tot(v),dl=.5+i*.22;return`&lt;div class=&quot;col&quot;&gt;&lt;div class=&quot;tot num&quot; style=&quot;animation-delay:${dl+1}s&quot;&gt;${t}&lt;small&gt;교${brn(v)?` (${brn(v)})`:&#x27;&#x27;}&lt;/small&gt;&lt;/div&gt;&lt;div class=&quot;stack&quot; style=&quot;height:${t/gmax*H}px;animation-delay:${dl}s&quot;&gt;${parts(v).map((p,j)=&gt;p?`&lt;i style=&quot;height:${p/t*100}%;background:${L[j][2]}&quot;&gt;${p&gt;=8?p:&#x27;&#x27;}&lt;/i&gt;`:&#x27;&#x27;).join(&#x27;&#x27;)}&lt;/div&gt;&lt;div class=&quot;lab&quot;&gt;${k}&lt;/div&gt;&lt;/div&gt;`}).join(&#x27;&#x27;);
+
+const js=Object.entries(JN).sort((a,b)=&gt;tot(b[1])-tot(a[1])),jmax=tot(js[0][1]);
+$(&#x27;jnList&#x27;).innerHTML=js.map(([k,v],i)=&gt;{const t=tot(v),dl=.5+i*.08;return`&lt;div class=&quot;r&quot; style=&quot;animation-delay:${dl}s&quot;&gt;&lt;span class=&quot;rk&quot;&gt;${i+1}&lt;/span&gt;&lt;span class=&quot;rn&quot;&gt;${k}&lt;/span&gt;&lt;div&gt;&lt;div class=&quot;sb&quot; style=&quot;width:${t/jmax*100}%;animation-delay:${dl+.1}s&quot;&gt;${parts(v).map((p,j)=&gt;p?`&lt;i style=&quot;width:${p/t*100}%;background:${L[j][2]}&quot;&gt;&lt;/i&gt;`:&#x27;&#x27;).join(&#x27;&#x27;)}&lt;/div&gt;&lt;/div&gt;&lt;span class=&quot;rv num&quot;&gt;${t}${brn(v)?`&lt;small&gt;(${brn(v)})&lt;/small&gt;`:&#x27;&#x27;}&lt;/span&gt;&lt;/div&gt;`}).join(&#x27;&#x27;);
+
+$(&#x27;gauges&#x27;).innerHTML=SM.map((s,i)=&gt;{const p=s[1][0]/SMB*100;return`&lt;div class=&quot;g&quot; style=&quot;animation-delay:${.5+i*.2}s&quot;&gt;&lt;svg viewBox=&quot;0 0 300 300&quot;&gt;&lt;circle cx=&quot;150&quot; cy=&quot;150&quot; r=&quot;120&quot; fill=&quot;none&quot; stroke=&quot;#ffffff12&quot; stroke-width=&quot;26&quot;/&gt;&lt;circle class=&quot;gc&quot; cx=&quot;150&quot; cy=&quot;150&quot; r=&quot;120&quot; fill=&quot;none&quot; stroke=&quot;${s[2]}&quot; stroke-width=&quot;26&quot; stroke-linecap=&quot;round&quot; transform=&quot;rotate(-90 150 150)&quot; stroke-dasharray=&quot;0 999&quot; data-p=&quot;${p}&quot; data-at=&quot;${.8+i*.2}&quot;/&gt;&lt;text x=&quot;150&quot; y=&quot;150&quot; text-anchor=&quot;middle&quot; fill=&quot;#eef2ff&quot; font-size=&quot;58&quot; font-weight=&quot;800&quot; class=&quot;gp&quot; data-p=&quot;${p}&quot; data-at=&quot;${.8+i*.2}&quot;&gt;0%&lt;/text&gt;&lt;text x=&quot;150&quot; y=&quot;196&quot; text-anchor=&quot;middle&quot; fill=&quot;#8a95bd&quot; font-size=&quot;26&quot;&gt;${fmt(s[1][0])}교 / ${fmt(SMB)}&lt;/text&gt;&lt;/svg&gt;&lt;h3&gt;${s[0]}&lt;/h3&gt;&lt;div class=&quot;m&quot;&gt;초 ${s[1][1]} · 중 ${s[1][2]} · 고 ${s[1][3]}&lt;/div&gt;&lt;/div&gt;`}).join(&#x27;&#x27;);
+
+const scenes=[...document.querySelectorAll(&#x27;.scene&#x27;)],starts=[];let acc=0;scenes.forEach(s=&gt;{starts.push(acc);acc+=+s.dataset.d});const total=acc;
+const stage=$(&#x27;stage&#x27;),view=$(&#x27;view&#x27;);
+/* 칸 크기에 맞춰 16:9 무대를 축소하고 가운데 정렬 */
+const fit=()=&gt;{const w=view.clientWidth,h=view.clientHeight,s=Math.min(w/1920,h/1080);stage.style.transform=`translate(${(w-1920*s)/2}px,${(h-1080*s)/2}px) scale(${s})`};
+new ResizeObserver(fit).observe(view);fit();
+let t=0,cur=-1,last=performance.now();
+function enter(i){scenes.forEach(s=&gt;s.classList.remove(&#x27;on&#x27;));void stage.offsetWidth;scenes[i].classList.add(&#x27;on&#x27;);cur=i;$(&#x27;sceneNo&#x27;).textContent=`${i+1} / ${scenes.length}`}
+const ease=x=&gt;1-Math.pow(1-x,3),prog=(lt,at,dur)=&gt;ease(Math.min(1,Math.max(0,(lt-at)/dur)));
+function render(){
+  let i=0;for(let k=0;k&lt;starts.length;k++)if(t&gt;=starts[k])i=k;if(i!==cur)enter(i);
+  const lt=t-starts[i],sc=scenes[i];
+  sc.querySelectorAll(&#x27;.cnt&#x27;).forEach(c=&gt;{c.textContent=fmt(Math.round(+c.dataset.to*prog(lt,+c.dataset.at,+c.dataset.dur)))});
+  if(i===3)$(&#x27;staffRing&#x27;).querySelectorAll(&#x27;[data-len]&#x27;).forEach((c,k)=&gt;{const C=2*Math.PI*250;c.setAttribute(&#x27;stroke-dasharray&#x27;,`${+c.dataset.len*prog(lt,.5+k*.2,1.2)} ${C}`);c.setAttribute(&#x27;stroke-dashoffset&#x27;,-c.dataset.off)});
+  if(i===6){const C=2*Math.PI*120;sc.querySelectorAll(&#x27;.gc&#x27;).forEach(c=&gt;{c.setAttribute(&#x27;stroke-dasharray&#x27;,`${C*c.dataset.p/100*prog(lt,+c.dataset.at,1.5)} ${C}`)});sc.querySelectorAll(&#x27;.gp&#x27;).forEach(c=&gt;{c.textContent=(c.dataset.p*prog(lt,+c.dataset.at,1.5)).toFixed(1)+&#x27;%&#x27;})}
+  $(&#x27;bar&#x27;).style.width=(t/total*100)+&#x27;%&#x27;;
+}
+function tick(now){const dt=Math.min(.1,(now-last)/1000);last=now;t+=dt;if(t&gt;=total){t=0;cur=-1}render();requestAnimationFrame(tick)}
+requestAnimationFrame(tick);
+const go=i=&gt;{t=starts[(i+scenes.length)%scenes.length];cur=-1};
+const big=window.name===&#x27;mg-big&#x27;;
+view.title=big?&#x27;누르면 다음 장면&#x27;:&#x27;누르면 크게 보기&#x27;;
+view.addEventListener(&#x27;click&#x27;,()=&gt;{if(!big&amp;&amp;window.parent!==window){parent.postMessage(&#x27;mg-open&#x27;,&#x27;*&#x27;);return}go(cur+1)});
+document.addEventListener(&#x27;keydown&#x27;,e=&gt;{if(!big)return;if(e.key===&#x27;Escape&#x27;)parent.postMessage(&#x27;mg-close&#x27;,&#x27;*&#x27;);if(e.key===&#x27;ArrowRight&#x27;)go(cur+1);if(e.key===&#x27;ArrowLeft&#x27;&amp;&amp;cur&gt;0)go(cur-1)});
+}
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+"></iframe>
+      </section>
+    </div>
+
+    <!-- 교육여건 추이 위젯 -->
+    <div class="edw" id="edw">
+      <div class="edw-sec edw-left">
+        <div class="edw-head edw-lhead">
+          <b id="ltitle">전체 학생수 추이</b>
+          <span id="lsub">유·초·중·고·특수 2011~2026</span>
+          <a class="edw-raw" id="lraw" href="https://kess.kedi.re.kr" target="_blank" rel="noopener">원자료 ↗</a>
+          <div class="edw-dots" id="ldots"><button aria-label="전체 학생수"></button><button aria-label="학급당 학생수"></button><button aria-label="학급당 교원수"></button></div>
+        </div>
+        <div class="edw-chart" id="lchart"></div>
+      </div>
+      <div class="edw-div"></div>
+      <div class="edw-sec edw-right">
+        <div class="edw-head">
+          <b id="rtitle">시군구 학생수 증감률</b>
+          <span id="rsub">유·초·중·고 2011→2026</span>
+          <a class="edw-raw" id="rraw" href="https://kess.kedi.re.kr" target="_blank" rel="noopener">원자료 ↗</a>
+          <div class="edw-dots" id="dots"><button aria-label="학생수 증감률"></button><button aria-label="학급 규모"></button><button aria-label="교원 배치"></button></div>
+        </div>
+        <div class="edw-chart" id="rchart"></div>
+      </div>
+    </div>
+
+    <!-- ③ 업무 도구 (상단 드롭다운·아래 탭에서 선택) -->
+    <section class="panel" id="tools" aria-label="D-day, 메뉴 통합검색, 바로가기와 주요 자료">
+      <div class="hub-sec hub-dday">
         <div class="dday" id="dday" aria-live="polite">
           <div class="dd-top"><span class="eyebrow" id="dday-title">D-day</span><span class="dday-date" id="dday-date"></span></div>
           <div class="dd-mid"><b class="dday-num" id="dday-num">D-</b><span class="dday-sub" id="dday-sub"></span></div>
           <div class="dday-bar" aria-hidden="true"><i id="dday-bar"></i></div>
         </div>
+      </div>
+      <div class="hub-sec hub-menu">
         <span class="eyebrow">Menu Search</span>
         <button type="button" class="find-btn" id="cmd-open" aria-label="메뉴 통합검색 열기">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
           <span class="ph">메뉴·edu 문서 내용 검색</span><kbd>Ctrl K</kbd>
         </button>
-      </section>
-    </div>
-
-    <!-- ③ 업무 도구 (상단 드롭다운·아래 탭에서 선택) -->
-    <section class="panel" id="tools" aria-label="바로가기와 주요 자료">
+      </div>
       <div class="hub-sec hub-pc">
-        <div class="hub-head"><b>바로가기</b><span>윈도 PC</span></div>
         <div class="hub-grid" id="hub-launch"></div>
       </div>
       <div class="hub-sec">
-        <div class="hub-head"><b>주요 자료</b><span>업무 자료</span></div>
         <div class="hub-grid" id="hub-links"></div>
       </div>
     </section>
@@ -1237,33 +1604,32 @@
 var QUICK = [
   ['직원&분장검색','https://sevendog7.github.io/edu/jikweon.html','索'],
   ['행정용어','https://sevendog7.github.io/edu/dic/index.html','辭'],
+  ['행정운영편람','https://sevendog7.github.io/edu/haeng/index.html','行'],  
   ['27주요업무','https://sevendog7.github.io/edu/2027.html','27'],
   ['공약사업','https://sevendog7.github.io/edu/ggs.html','約'],
-  ['교육통계','https://sevendog7.github.io/edu/tong.html','統'],
-  ['학교검색','https://sevendog7.github.io/edu/JG-sc.html','校'],
-  ['자치법규','https://sevendog7.github.io/edu/law.html','法'],
   ['27의회일정','https://sevendog7.github.io/edu/27coum.html','議']
 ];
 /* 특집: 상단 바로가기 8개 바로 아래 한 줄로 표시 */
 var FEATURE = [
     ['행감-정례회 일정','https://sevendog7.github.io/edu/gamsa.html'],
     ['26 1회추경','https://sevendog7.github.io/edu/26-1chu.html'],
-    ['27 본예산','https://sevendog7.github.io/edu/27bon.html']
+    ['27 본예산','https://sevendog7.github.io/edu/27bon.html'],   
 ];
 var SECTIONS = [
   { id:'chatbot', nav:'챗봇', title:'챗봇', cap:'업무별 챗봇', icon:'chat', items:[
     ['복무 챗봇','https://notebook.google.com/notebook/ad1f4045-0d32-4bed-9d77-e1f2a45659b0/preview'],
     ['업무추진비 챗봇','https://notebook.google.com/notebook/168efab2-d9a6-449d-8060-db14aef62f72/preview'],
-    ['선거법 챗봇','https://notebook.google.com/notebook/0e342cf9-37ba-45c1-93f9-7c35361e08f1/preview']
+    ['선거법 챗봇','https://notebook.google.com/notebook/0e342cf9-37ba-45c1-93f9-7c35361e08f1/preview'],
   ]},
   { id:'search', nav:'검색', title:'검색', cap:'직원·법규·학교·예산 검색자료', icon:'search', items:[
     ['직원&분장검색','https://sevendog7.github.io/edu/jikweon.html'],
-    ['행정용어사전','https://sevendog7.github.io/edu/dic/index.html'],
-    ['행정운영편람','https://claude.ai/artifact/AWwVqcimaopDnKL8u6vUNH#sec-basics'],   
+    ['식당이용현황','https://sevendog7.github.io/edu/bop.html'],    
     ['자치법규','https://sevendog7.github.io/edu/law.html'],
     ['학교검색','https://sevendog7.github.io/edu/JG-sc.html'],
+    ['어린이집검색(광주)','https://sevendog7.github.io/edu/jgai.html'],
     ['관사폐교현황','https://sevendog7.github.io/edu/gwansa.html'],
     ['예산편성지침','https://sevendog7.github.io/edu/budget.html'],
+    ['학교회계 예산편성 지침(광주)','https://sevendog7.github.io/edu/27hakkyo.html'],
     ['업무추진비','https://sevendog7.github.io/edu/upmu.html']    
   ]},
   { id:'policy', nav:'정책자료', title:'정책자료', cap:'주요업무·공약·정책', icon:'doc', items:[
@@ -1284,6 +1650,8 @@ var SECTIONS = [
     ['자치법규','https://www.elis.go.kr/edulaw/eduLawList']
   ]},
   { id:'civil', nav:'지방공무원', title:'지방공무원', cap:'복무·정원·연수·문서검색', icon:'user', items:[
+    ['행정용어사전','https://sevendog7.github.io/edu/dic/index.html'],    
+    ['행정운영편람','https://sevendog7.github.io/edu/haeng/index.html'],        
     ['지방공무원 복무','https://sevendog7.github.io/edu/bok.html'],
     ['지방공무원정원','https://sevendog7.github.io/edu/saram.html'],
     ['광주교육연수원','https://eduup.gen.go.kr/'],
@@ -1299,6 +1667,7 @@ var SECTIONS = [
     ['연합 비주얼뉴스','https://www.yna.co.kr/graphic/index']
   ]},
   { id:'election', nav:'선거의회', title:'선거의회', cap:'선거법·의회·국회', icon:'ballot', items:[
+    ['의원현황','https://sevendog7.github.io/edu/1cou.html'],    
     ['공직선거법','https://sevendog7.github.io/edu/sungeo.html'],
     ['선관위 질의응답','https://www.nec.go.kr/site/nec/law/lawList.do'],
     ['통합특별시의회','https://council.jeonnam-gwangju.go.kr/jngjassem/main'],
@@ -1325,6 +1694,7 @@ var SECTIONS = [
   ]},
   { id:'random', nav:'랜덤뽑기', title:'랜덤뽑기', cap:'카트레이스·사다리·핀볼', icon:'dice', items:[
     ['카트레이스','https://sevendog7.github.io/edu/kart/index.html'],
+    ['장애물달리기','https://sevendog7.github.io/edu/run/index.html'],   
     ['사다리타기','https://sevendog7.github.io/edu/ladder/index.html'],
     ['핀볼 뽑기','https://sevendog7.github.io/edu/pinball/index.html'],
     ['해적 룰렛','https://sevendog7.github.io/edu/pirate/index.html'],
@@ -2085,6 +2455,313 @@ var ICON_OF = {feature:'star', chatbot:'chat', search:'search', policy:'doc', au
   window.addEventListener('scroll', function(){ clearTimeout(t); t=setTimeout(function(){
     var r=document.getElementById('tools').getBoundingClientRect(); on(r.top < window.innerHeight*0.45 ? 'tools' : 'home');
   }, 80); }, {passive:true});
+})();
+</script>
+<script>
+/* ===== 교육여건 추이 위젯 ===== */
+(function(){
+const D = {"years":[2011,2012,2013,2014,2015,2016,2017,2018,2019,2020,2021,2022,2023,2024,2025,2026],"kids":{"광주":[128309,123357,118731,115451,115603,113885,112843,113231,112242,109639,107196,104927,101641,97031,91129,86144],"전남":[133404,125652,118101,114671,114351,113782,113943,113804,113634,110294,108505,106523,102504,96814,90101,84821],"광주·전남 통합":[261713,249009,236832,230122,229954,227667,226786,227035,225876,219933,215701,211450,204145,193845,181230,170965]},"cls":{"광주":[30.11,29.01,28.13,26.83,26.16,25.23,24.43,23.45,22.84,22.35,22.21,21.79,21.46,21.04,20.69,20.12],"전남":[23.75,23.35,22.89,22.29,21.67,21.18,20.64,19.94,19.23,18.62,18.48,17.93,17.59,17.29,17.01,16.49],"전국":[28.35,27.58,26.77,25.81,25.2,24.55,23.94,23.18,22.53,22.11,22.14,21.63,21.38,21.11,20.91,20.45]},"tpc":{"광주":[1.42,1.47,1.49,1.5,1.49,1.51,1.51,1.5,1.49,1.5,1.49,1.5,1.52,1.51,1.54,1.55],"전남":[1.47,1.51,1.56,1.58,1.59,1.59,1.58,1.58,1.58,1.6,1.61,1.62,1.63,1.7,1.69,1.71],"광주·전남 통합":[1.45,1.49,1.53,1.55,1.55,1.56,1.55,1.55,1.54,1.55,1.56,1.57,1.58,1.62,1.62,1.64],"전국":[1.47,1.49,1.51,1.52,1.52,1.53,1.53,1.53,1.52,1.53,1.54,1.54,1.55,1.58,1.59,1.6]},"sub":[{"n":"광산구","s":"광주","chg":-30.3,"k11":74766,"k26":52140,"cls":20.3,"spc":18.09,"tpc":1.55,"st":21398,"tpcE":1.55,"tpcS":2.07,"tcE":1833,"clE":1183,"tcS":2177,"clS":1051},{"n":"남구","s":"광주","chg":-35.0,"k11":47263,"k26":30700,"cls":20.83,"spc":20.3,"tpc":1.48,"st":11792,"tpcE":1.48,"tpcS":2.08,"tcE":862,"clE":581,"tcS":1490,"clS":718},{"n":"동구","s":"광주","chg":-38.2,"k11":14379,"k26":8891,"cls":18.64,"spc":16.53,"tpc":1.59,"st":3472,"tpcE":1.6,"tpcS":2.16,"tcE":335,"clE":210,"tcS":449,"clS":208},{"n":"북구","s":"광주","chg":-39.2,"k11":80091,"k26":48698,"cls":19.9,"spc":17.97,"tpc":1.57,"st":19729,"tpcE":1.57,"tpcS":2.12,"tcE":1723,"clE":1098,"tcS":2212,"clS":1045},{"n":"서구","s":"광주","chg":-42.9,"k11":48620,"k26":27765,"cls":19.92,"spc":17.97,"tpc":1.54,"st":12273,"tpcE":1.54,"tpcS":2.03,"tcE":1050,"clE":683,"tcS":1045,"clS":516},{"n":"강진군","s":"전남","chg":-48.2,"k11":4567,"k26":2364,"cls":10.89,"spc":8.21,"tpc":1.78,"st":895,"tpcE":1.78,"tpcS":2.6,"tcE":194,"clE":109,"tcS":239,"clS":92},{"n":"고흥군","s":"전남","chg":-53.4,"k11":6457,"k26":3006,"cls":10.97,"spc":8.57,"tpc":1.83,"st":1209,"tpcE":1.83,"tpcS":2.64,"tcE":258,"clE":141,"tcS":293,"clS":111},{"n":"곡성군","s":"전남","chg":-47.2,"k11":3405,"k26":1798,"cls":12.23,"spc":8.27,"tpc":1.81,"st":579,"tpcE":1.81,"tpcS":2.55,"tcE":127,"clE":70,"tcS":163,"clS":64},{"n":"광양시","s":"전남","chg":-33.9,"k11":26487,"k26":17516,"cls":19.04,"spc":16.65,"tpc":1.61,"st":7559,"tpcE":1.61,"tpcS":2.25,"tcE":729,"clE":454,"tcS":874,"clS":388},{"n":"구례군","s":"전남","chg":-48.8,"k11":2915,"k26":1493,"cls":10.44,"spc":8.16,"tpc":1.85,"st":612,"tpcE":1.85,"tpcS":2.55,"tcE":139,"clE":75,"tcS":140,"clS":55},{"n":"나주시","s":"전남","chg":30.9,"k11":10714,"k26":14027,"cls":17.4,"spc":16.31,"tpc":1.71,"st":5726,"tpcE":1.71,"tpcS":2.37,"tcE":600,"clE":351,"tcS":830,"clS":350},{"n":"담양군","s":"전남","chg":-35.3,"k11":4938,"k26":3196,"cls":13.1,"spc":9.73,"tpc":1.84,"st":1119,"tpcE":1.84,"tpcS":2.4,"tcE":212,"clE":115,"tcS":254,"clS":106},{"n":"목포시","s":"전남","chg":-43.0,"k11":46616,"k26":26585,"cls":20.03,"spc":17.67,"tpc":1.62,"st":10092,"tpcE":1.62,"tpcS":2.09,"tcE":926,"clE":571,"tcS":1263,"clS":603},{"n":"무안군","s":"전남","chg":32.2,"k11":8787,"k26":11618,"cls":19.01,"spc":16.66,"tpc":1.71,"st":5182,"tpcE":1.71,"tpcS":2.28,"tcE":533,"clE":311,"tcS":514,"clS":225},{"n":"보성군","s":"전남","chg":-53.8,"k11":5196,"k26":2399,"cls":10.62,"spc":7.58,"tpc":1.82,"st":803,"tpcE":1.82,"tpcS":2.58,"tcE":193,"clE":106,"tcS":274,"clS":106},{"n":"순천시","s":"전남","chg":-36.6,"k11":51386,"k26":32594,"cls":19.86,"spc":18.45,"tpc":1.63,"st":13688,"tpcE":1.63,"tpcS":2.19,"tcE":1209,"clE":742,"tcS":1575,"clS":718},{"n":"신안군","s":"전남","chg":-45.9,"k11":2860,"k26":1547,"cls":7.26,"spc":4.8,"tpc":1.82,"st":552,"tpcE":1.82,"tpcS":2.85,"tcE":209,"clE":115,"tcS":225,"clS":79},{"n":"여수시","s":"전남","chg":-41.3,"k11":46230,"k26":27116,"cls":18.26,"spc":16.49,"tpc":1.63,"st":11195,"tpcE":1.63,"tpcS":2.2,"tcE":1109,"clE":679,"tcS":1375,"clS":624},{"n":"영광군","s":"전남","chg":-42.3,"k11":7277,"k26":4201,"cls":13.86,"spc":11.93,"tpc":1.82,"st":1646,"tpcE":1.82,"tpcS":2.32,"tcE":251,"clE":138,"tcS":320,"clS":138},{"n":"영암군","s":"전남","chg":-43.2,"k11":7163,"k26":4066,"cls":12.99,"spc":10.9,"tpc":1.77,"st":1712,"tpcE":1.77,"tpcS":2.52,"tcE":278,"clE":157,"tcS":318,"clS":126},{"n":"완도군","s":"전남","chg":-39.0,"k11":5921,"k26":3612,"cls":11.73,"spc":9.83,"tpc":1.76,"st":1534,"tpcE":1.76,"tpcS":2.66,"tcE":275,"clE":156,"tcS":295,"clS":111},{"n":"장성군","s":"전남","chg":-38.5,"k11":5570,"k26":3426,"cls":13.76,"spc":11.02,"tpc":1.83,"st":1344,"tpcE":1.83,"tpcS":2.56,"tcE":223,"clE":122,"tcS":243,"clS":95},{"n":"장흥군","s":"전남","chg":-53.8,"k11":4945,"k26":2283,"cls":11.14,"spc":8.77,"tpc":1.84,"st":930,"tpcE":1.84,"tpcS":2.74,"tcE":195,"clE":106,"tcS":211,"clS":77},{"n":"진도군","s":"전남","chg":-45.0,"k11":3520,"k26":1937,"cls":10.82,"spc":8.47,"tpc":1.72,"st":788,"tpcE":1.72,"tpcS":2.48,"tcE":160,"clE":93,"tcS":164,"clS":66},{"n":"함평군","s":"전남","chg":-51.9,"k11":4020,"k26":1933,"cls":11.37,"spc":7.43,"tpc":1.97,"st":587,"tpcE":1.97,"tpcS":2.62,"tcE":156,"clE":79,"tcS":215,"clS":82},{"n":"해남군","s":"전남","chg":-49.8,"k11":8879,"k26":4456,"cls":12.8,"spc":10.31,"tpc":1.76,"st":1824,"tpcE":1.76,"tpcS":2.39,"tcE":311,"clE":177,"tcS":327,"clS":137},{"n":"화순군","s":"전남","chg":-50.3,"k11":9738,"k26":4843,"cls":14.08,"spc":11.15,"tpc":1.82,"st":1839,"tpcE":1.82,"tpcS":2.35,"tcE":301,"clE":165,"tcS":345,"clS":147}],"natCls26":20.45,"totChg":-36.6,"tot11":542710,"tot26":344210,"tpcE26":1.64,"tpcS26":2.22,"all":{"광주·전남 통합":[544593,527094,510986,493964,479710,463700,448977,433961,418547,406256,399246,390732,382374,373217,361911,346995],"광주":[266115,258832,252246,243771,237110,228718,220687,213571,205385,199683,195868,191296,187368,182964,177264,169663],"전남":[278478,268262,258740,250193,242600,234982,228290,220390,213162,206573,203378,199436,195006,190253,184647,177332]},"allLv":{"광주":{"2011":[18549,109760,68761,68049,996],"2012":[20445,102912,66937,67576,962],"2013":[22676,96055,65124,67374,1017],"2014":[22288,93163,61682,65636,1002],"2015":[23741,91862,56563,63937,1007],"2016":[24790,89095,51511,62357,965],"2017":[24654,88189,47900,58976,968],"2018":[24609,88622,45437,53891,1012],"2019":[23252,88990,43068,49048,1027],"2020":[23220,86419,43415,45612,1017],"2021":[22198,84998,43942,43694,1036],"2022":[20998,83929,43586,41693,1090],"2023":[19911,81730,42605,41952,1170],"2024":[18924,78107,42440,42189,1304],"2025":[18185,72944,43212,41505,1418],"2026":[17480,68664,41770,40280,1469]},"전남":{"2011":[17854,115550,71837,72350,887],"2012":[18519,107133,69647,72106,857],"2013":[18895,99206,67888,71790,961],"2014":[18951,95720,64300,70238,984],"2015":[19983,94368,58806,68407,1036],"2016":[20801,92981,53181,66973,1046],"2017":[20710,93233,49642,63631,1074],"2018":[19670,94134,47270,58249,1067],"2019":[18682,94952,45663,52755,1110],"2020":[17889,92405,46050,49112,1117],"2021":[17276,91229,46971,46781,1121],"2022":[16285,90238,46826,44913,1174],"2023":[15458,87046,46050,45256,1196],"2024":[14676,82138,46464,45734,1241],"2025":[13990,76111,47547,45721,1278],"2026":[13406,71415,46021,45174,1316]}}};
+const NS = 'http://www.w3.org/2000/svg';
+const MOTION = true; // PC의 '애니메이션 효과 끄기' 설정과 관계없이 항상 모션 적용
+const C = { '광주': 'var(--edw-gj)', '전남': 'var(--edw-jn)', '광주·전남 통합': 'var(--edw-tot)', '전국': 'var(--edw-nat)' };
+const el = (tag, attrs = {}, parent) => { const n = document.createElementNS(NS, tag); for (const k in attrs) n.setAttribute(k, attrs[k]); if (parent) parent.appendChild(n); return n; };
+const fmt = (v, d = 1) => v >= 1000 ? Math.round(v).toLocaleString('ko-KR') : (+v).toFixed(d);
+const man = v => v >= 10000 ? (v / 10000).toFixed(1).replace(/\.0$/, '') + '만' : v.toLocaleString('ko-KR');
+
+function tip(box) {
+  let t = box.querySelector('.edw-tip');
+  if (!t) { t = document.createElement('div'); t.className = 'edw-tip'; t.hidden = true; box.appendChild(t); }
+  return {
+    show(rows, x, y) {
+      t.replaceChildren();
+      rows.forEach(([k, v, c]) => {
+        const r = document.createElement('div');
+        if (c) { const i = document.createElement('i'); i.style.cssText = `display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:5px;background:${c}`; r.appendChild(i); }
+        const a = document.createElement('span'); a.className = 'k'; a.textContent = k; r.appendChild(a);
+        if (v != null) { const b = document.createElement('b'); b.textContent = ' ' + v; r.appendChild(b); }
+        t.appendChild(r);
+      });
+      t.hidden = false;
+      const W = box.clientWidth, H = box.clientHeight;
+      t.style.left = Math.max(0, Math.min(W - t.offsetWidth, x + 12)) + 'px';
+      t.style.top = Math.max(-8, Math.min(H - t.offsetHeight + 8, y - t.offsetHeight / 2)) + 'px';
+    },
+    hide() { t.hidden = true; }
+  };
+}
+
+/* ---------- 왼쪽: 선택형 추이 그래프 ---------- */
+const LEFT = {
+  all:  { unit: '명', fmtv: v => man(v), series: [['광주·전남 통합', '통합'], ['전남', '전남'], ['광주', '광주']], data: D.all, area: '광주·전남 통합', levels: true },
+  cls:  { unit: '명', fmtv: v => fmt(v, 1), series: [['광주', '광주'], ['전남', '전남'], ['전국', '전국']], data: D.cls },
+  tpc:  { unit: '명', fmtv: v => fmt(v, 2), series: [['광주·전남 통합', '통합'], ['광주', '광주'], ['전남', '전남'], ['전국', '전국']], data: D.tpc }
+};
+let leftKey = 'all';
+function drawLeft(animate) {
+  const box = document.getElementById('lchart');
+  const cfg = LEFT[leftKey];
+  box.querySelectorAll('svg').forEach(s => s.remove());
+  const W = box.clientWidth, H = box.clientHeight;
+  const m = { t: 8, r: 70, b: 16, l: 34 }, iw = W - m.l - m.r, ih = H - m.t - m.b;
+  const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': '선택한 지표의 2011~2026년 추이' });
+  box.prepend(svg);
+  const all = cfg.series.flatMap(([k]) => cfg.data[k]);
+  let lo = Math.min(...all), hi = Math.max(...all);
+  if (cfg.area) lo = 0;
+  const pad = (hi - lo) * 0.1 || 1; lo = cfg.area ? 0 : lo - pad; hi += pad;
+  const x = i => m.l + i / (D.years.length - 1) * iw;
+  const y = v => m.t + (1 - (v - lo) / (hi - lo)) * ih;
+  const g = el('g', {}, svg);
+  [0, 0.5, 1].forEach(f => {
+    const v = lo + (hi - lo) * f;
+    el('line', { x1: m.l, x2: m.l + iw, y1: y(v), y2: y(v), stroke: 'var(--edw-grid)', 'stroke-width': 1 }, g);
+    const t = el('text', { x: m.l - 6, y: y(v) + 3.5, 'text-anchor': 'end', 'font-size': 10, fill: 'var(--edw-muted)' }, g); t.textContent = cfg.fmtv(v);
+  });
+  (iw < 220 ? [0, 15] : [0, 5, 10, 15]).forEach(i => { const t = el('text', { x: x(i), y: H - 2, 'text-anchor': i === 0 ? 'start' : i === 15 ? 'end' : 'middle', 'font-size': 10, fill: 'var(--edw-muted)' }, g); t.textContent = D.years[i]; });
+  const lines = el('g', {}, svg);
+  const ends = [];
+  cfg.series.forEach(([k, label], si) => {
+    const vals = cfg.data[k];
+    const d = vals.map((v, i) => (i ? 'L' : 'M') + x(i).toFixed(1) + ',' + y(v).toFixed(1)).join('');
+    if (cfg.area === k) {
+      const a = el('path', { d: d + `L${x(15)},${y(lo)}L${x(0)},${y(lo)}Z`, fill: C[k], 'fill-opacity': .16 }, lines);
+      if (animate && MOTION) { a.style.opacity = 0; a.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 900, delay: 500, fill: 'forwards', easing: 'ease-out' }); }
+    }
+    const p = el('path', { d, fill: 'none', stroke: C[k], 'stroke-width': k === '전국' ? 1.6 : 2.4, 'stroke-dasharray': k === '전국' ? '4 3' : null, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' }, lines);
+    if (animate && MOTION && k !== '전국') {
+      const L = p.getTotalLength(); p.style.strokeDasharray = `${L} ${L}`; p.style.strokeDashoffset = L;
+      p.animate([{ strokeDashoffset: L }, { strokeDashoffset: 0 }], { duration: 1400, delay: si * 120, easing: 'cubic-bezier(.3,.7,.2,1)', fill: 'forwards' });
+    }
+    const dot = el('circle', { cx: x(15), cy: y(vals[15]), r: 3.2, fill: C[k] }, lines);
+    if (animate && MOTION) { dot.style.opacity = 0; dot.animate([{ opacity: 0, r: 0 }, { opacity: 1, r: 3.2 }], { duration: 300, delay: 1300 + si * 120, fill: 'forwards' }); }
+    ends.push({ k, label, v: vals[15], y: y(vals[15]) });
+  });
+  ends.sort((a, b) => a.y - b.y);
+  for (let i = 1; i < ends.length; i++) if (ends[i].y - ends[i - 1].y < 12) ends[i].y = ends[i - 1].y + 12;
+  const lab = el('g', {}, svg);
+  ends.forEach(e => {
+    const t = el('text', { x: m.l + iw + 7, y: e.y + 3.5, 'font-size': 10.5, fill: C[e.k] }, lab);
+    const a = el('tspan', { 'font-weight': 700 }, t); a.textContent = cfg.fmtv(e.v);
+    const b = el('tspan', { dx: 3, fill: 'var(--edw-muted)' }, t); b.textContent = e.label;
+  });
+  if (animate && MOTION) lab.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 400, delay: 1300, fill: 'backwards' });
+  const guide = el('line', { y1: m.t, y2: m.t + ih, stroke: 'var(--edw-fg)', 'stroke-opacity': .35, visibility: 'hidden' }, svg);
+  const tt = tip(box);
+  const hit = el('rect', { x: m.l, y: m.t, width: iw, height: ih, fill: 'transparent' }, svg);
+  hit.addEventListener('mousemove', ev => {
+    const r = svg.getBoundingClientRect();
+    const px = ev.clientX - r.left;
+    const i = Math.max(0, Math.min(15, Math.round((px - m.l) / iw * 15)));
+    guide.setAttribute('x1', x(i)); guide.setAttribute('x2', x(i)); guide.setAttribute('visibility', 'visible');
+    const big = leftKey === 'all';
+    let rows = [[D.years[i] + '년', null]].concat(cfg.series.map(([k, label]) => [label, (big ? cfg.data[k][i].toLocaleString('ko-KR') : cfg.fmtv(cfg.data[k][i])) + cfg.unit, C[k]]));
+    if (cfg.levels) {
+      const y0 = D.years[i], lv = ['유', '초', '중', '고', '특수'];
+      const sum = lv.map((_, n) => D.allLv['광주'][y0][n] + D.allLv['전남'][y0][n]);
+      rows.push(['통합 학교급별', lv.map((l, n) => l + ' ' + (sum[n] / 10000).toFixed(1) + '만').join(' · ')]);
+    }
+    tt.show(rows, x(i), ev.clientY - r.top);
+  });
+  hit.addEventListener('mouseleave', () => { guide.setAttribute('visibility', 'hidden'); tt.hide(); });
+}
+/* 왼쪽도 오른쪽처럼 3개 지표를 순서대로 보여 줌 */
+const LSEQ = [
+  { k: 'all', title: '전체 학생수 추이', sub: '유·초·중·고·특수 2011~2026' },
+  { k: 'cls', title: '학급당 학생수 추이', sub: '학교급 전체 2011~2026' },
+  { k: 'tpc', title: '학급당 교원수 추이', sub: '초등학교 2011~2026' }
+];
+let li = 0, ltimer = null, lpaused = false;
+function showLeft(i) {
+  li = (i + LSEQ.length) % LSEQ.length;
+  leftKey = LSEQ[li].k;
+  const box = document.getElementById('lchart');
+  box.animate([{ opacity: 0, transform: 'translateY(6px)' }, { opacity: 1, transform: 'none' }], { duration: MOTION ? 450 : 0, easing: 'ease' });
+  drawLeft(true);
+  document.getElementById('ltitle').textContent = LSEQ[li].title;
+  document.getElementById('lsub').textContent = LSEQ[li].sub;
+  const dots = document.getElementById('ldots');
+  dots.style.setProperty('--dur', DUR + 'ms');
+  [...dots.children].forEach((d, k) => { d.classList.remove('on'); void d.offsetWidth; d.classList.toggle('on', k === li); });
+  clearTimeout(ltimer); if (!lpaused) ltimer = setTimeout(() => showLeft(li + 1), DUR);
+}
+const left = document.querySelector('.edw-left');
+left.addEventListener('mouseenter', () => { lpaused = true; clearTimeout(ltimer); document.getElementById('ldots').classList.add('paused'); });
+left.addEventListener('mouseleave', () => { lpaused = false; document.getElementById('ldots').classList.remove('paused'); showLeft(li + 1); });
+document.getElementById('ldots').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; showLeft([...b.parentNode.children].indexOf(b)); });
+
+/* ---------- 오른쪽: 순서대로 넘어가는 시군구 그래프 ---------- */
+const SUBC = s => s === '광주' ? 'var(--edw-gj)' : 'var(--edw-jn)';
+const RIGHT = [
+  { title: '시군구 학생수 증감률', sub: '유·초·중·고 2011→2026', draw: drawChange },
+  { title: '시군구 학급 규모', sub: '학급당 학생수 2026', draw: drawClass },
+  { title: '시군구 교원 배치', sub: '학급당 교원수 2026 · 초등/중등', draw: drawTeach }
+];
+function frame(box) {
+  const v = document.createElement('div'); v.className = 'edw-view out'; box.appendChild(v);
+  const W = box.clientWidth, H = box.clientHeight;
+  const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img' }); v.appendChild(svg);
+  return { v, svg, W, H };
+}
+function barsChart(box, items, opt) {
+  const { v, svg, W, H } = frame(box);
+  svg.setAttribute('aria-label', opt.aria);
+  const m = { t: 12, r: 8, b: 16, l: 30 }, iw = W - m.l - m.r, ih = H - m.t - m.b;
+  const lo = opt.lo, hi = opt.hi;
+  const y = val => m.t + (1 - (val - lo) / (hi - lo)) * ih;
+  const bw = iw / items.length;
+  opt.ticks.forEach(tv => {
+    el('line', { x1: m.l, x2: m.l + iw, y1: y(tv), y2: y(tv), stroke: 'var(--edw-grid)' }, svg);
+    const t = el('text', { x: m.l - 5, y: y(tv) + 3.5, 'text-anchor': 'end', 'font-size': 10, fill: 'var(--edw-muted)' }, svg); t.textContent = opt.tickFmt(tv);
+  });
+  const base = y(opt.base);
+  const g = el('g', {}, svg);
+  items.forEach((d, i) => {
+    const yy = y(d.v), h = Math.abs(yy - base), top = Math.min(yy, base);
+    const r = el('rect', { x: m.l + i * bw + 1.5, y: top, width: Math.max(1, bw - 3), height: Math.max(1, h), rx: 2, fill: SUBC(d.s), 'fill-opacity': .9 }, g);
+    r.dataset.i = i;
+    if (MOTION) { r.style.transformBox = 'view-box'; r.style.transformOrigin = `0 ${base}px`; r.animate([{ transform: 'scaleY(0)' }, { transform: 'scaleY(1)' }], { duration: 650, delay: 200 + i * 22, easing: 'cubic-bezier(.3,.7,.2,1)', fill: 'backwards' }); }
+  });
+  if (opt.ref != null) {
+    el('line', { x1: m.l, x2: m.l + iw, y1: y(opt.ref), y2: y(opt.ref), stroke: 'var(--edw-fg)', 'stroke-dasharray': '3 3', 'stroke-opacity': .7 }, svg);
+    const t = el('text', { x: m.l + iw, y: y(opt.ref) - 4, 'text-anchor': 'end', 'font-size': 10, 'font-weight': 700, fill: 'var(--edw-fg)', stroke: 'var(--edw-panel)', 'stroke-width': 3, 'paint-order': 'stroke' }, svg); t.textContent = opt.refLabel;
+  }
+  [0, items.length - 1].forEach(i => {
+    const d = items[i];
+    const t = el('text', { x: m.l + i * bw + bw / 2, y: H - 3, 'text-anchor': i ? 'end' : 'start', 'font-size': 10, fill: 'var(--edw-muted)' }, svg);
+    t.textContent = d.n + ' ' + opt.valFmt(d.v);
+  });
+  const tt = tip(box);
+  svg.addEventListener('mousemove', ev => {
+    const r = svg.getBoundingClientRect(); const i = Math.floor((ev.clientX - r.left - m.l) / bw);
+    if (i < 0 || i >= items.length) { tt.hide(); return; }
+    const d = items[i]; tt.show(opt.tipRows(d), ev.clientX - r.left, ev.clientY - r.top);
+  });
+  svg.addEventListener('mouseleave', () => tt.hide());
+  return v;
+}
+function drawChange(box) {
+  const items = D.sub.map(d => ({ ...d, v: d.chg })).sort((a, b) => a.v - b.v);
+  const lo = Math.min(-60, Math.floor(Math.min(...items.map(d => d.v)) / 10) * 10), hi = Math.max(10, Math.ceil(Math.max(...items.map(d => d.v)) / 10) * 10);
+  return barsChart(box, items, { lo, hi, base: 0, ticks: [lo, 0], tickFmt: v => v + '%', ref: D.totChg, refLabel: '통합 ' + D.totChg + '%', valFmt: v => (v > 0 ? '+' : '') + v + '%',
+    aria: '광주 자치구·전남 시군 유치원·초·중·고 학생수 2011년 대비 2026년 증감률',
+    tipRows: d => [[d.s + ' ' + d.n, null], ['2011년', d.k11.toLocaleString('ko-KR') + '명'], ['2026년', d.k26.toLocaleString('ko-KR') + '명'], ['증감률', (d.v > 0 ? '+' : '') + d.v + '%', SUBC(d.s)]] });
+}
+function drawClass(box) {
+  const items = D.sub.map(d => ({ ...d, v: d.cls })).sort((a, b) => b.v - a.v);
+  return barsChart(box, items, { lo: 0, hi: 25, base: 0, ticks: [0, 10, 20], tickFmt: v => v, ref: D.natCls26, refLabel: '전국 ' + D.natCls26 + '명', valFmt: v => v.toFixed(1) + '명',
+    aria: '광주 자치구·전남 시군 학교급 전체 학급당 학생수 2026년',
+    tipRows: d => [[d.s + ' ' + d.n, null], ['학급당 학생수', d.v.toFixed(2) + '명', SUBC(d.s)]] });
+}
+function drawTeach(box) {
+  const { v, svg, W, H } = frame(box);
+  svg.setAttribute('aria-label', '광주 자치구·전남 시군 초등학교와 중등학교(중·고) 학급당 교원수, 2026년');
+  const m = { t: 12, r: 8, b: 16, l: 30 }, iw = W - m.l - m.r, ih = H - m.t - m.b;
+  const items = [...D.sub].sort((a, b) => b.tpcS - a.tpcS);
+  const all = items.flatMap(d => [d.tpcE, d.tpcS]);
+  const lo = Math.floor(Math.min(...all) * 5) / 5 - 0.1, hi = Math.ceil(Math.max(...all) * 5) / 5 + 0.05;
+  const y = val => m.t + (1 - (val - lo) / (hi - lo)) * ih;
+  const bw = iw / items.length;
+  [1.5, 2.0, 2.5, 3.0].filter(t => t > lo && t < hi).forEach(tv => {
+    el('line', { x1: m.l, x2: m.l + iw, y1: y(tv), y2: y(tv), stroke: 'var(--edw-grid)' }, svg);
+    const t = el('text', { x: m.l - 5, y: y(tv) + 3.5, 'text-anchor': 'end', 'font-size': 10, fill: 'var(--edw-muted)' }, svg); t.textContent = tv.toFixed(1);
+  });
+  [['tpcE26', 'var(--edw-el)', '초등 평균 '], ['tpcS26', 'var(--edw-se)', '중등 평균 ']].forEach(([k, c, lab]) => {
+    el('line', { x1: m.l, x2: m.l + iw, y1: y(D[k]), y2: y(D[k]), stroke: c, 'stroke-dasharray': '3 3', 'stroke-opacity': .8 }, svg);
+    const t = el('text', { x: m.l + bw * 1.2, y: y(D[k]) + (k === 'tpcS26' ? -5 : 12), 'text-anchor': 'start', 'font-size': 10, 'font-weight': 700, fill: c, stroke: 'var(--edw-panel)', 'stroke-width': 3, 'paint-order': 'stroke' }, svg); t.textContent = lab + D[k].toFixed(2) + '명';
+  });
+  const g = el('g', {}, svg);
+  items.forEach((d, i) => {
+    const cx = m.l + i * bw + bw / 2;
+    const ln = el('line', { x1: cx, x2: cx, y1: y(d.tpcE), y2: y(d.tpcS), stroke: d.s === '광주' ? 'var(--edw-gj)' : 'var(--edw-jn)', 'stroke-opacity': .55, 'stroke-width': 2 }, g);
+    const a = el('circle', { cx, cy: y(d.tpcE), r: 3.6, fill: 'var(--edw-el)' }, g);
+    const b = el('circle', { cx, cy: y(d.tpcS), r: 3.6, fill: 'var(--edw-se)' }, g);
+    if (MOTION) {
+      const dl = 200 + i * 22;
+      [a, b].forEach(c => c.animate([{ r: 0 }, { r: 3.6 }], { duration: 450, delay: dl, fill: 'backwards' }));
+      ln.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 450, delay: dl + 200, fill: 'backwards' });
+    }
+  });
+  const f = items[0], z = items[items.length - 1];
+  const t1 = el('text', { x: m.l, y: H - 3, 'font-size': 10, fill: 'var(--edw-muted)' }, svg);
+  [['● ', 'var(--edw-el)'], ['초등  ', null], ['● ', 'var(--edw-se)'], ['중등(중·고)', null]].forEach(([tx, c]) => { const sp = el('tspan', c ? { fill: c } : {}, t1); sp.textContent = tx; });
+  const t2 = el('text', { x: m.l + iw, y: H - 3, 'text-anchor': 'end', 'font-size': 10, fill: 'var(--edw-muted)' }, svg); t2.textContent = '중등 높은 순: ' + f.n + ' → ' + z.n;
+  const tt = tip(box);
+  svg.addEventListener('mousemove', ev => {
+    const r = svg.getBoundingClientRect(); const i = Math.floor((ev.clientX - r.left - m.l) / bw);
+    if (i < 0 || i >= items.length) { tt.hide(); return; }
+    const d = items[i];
+    tt.show([[d.s + ' ' + d.n + ' · 2026년', null], ['초등', d.tpcE.toFixed(2) + '명 (교원 ' + d.tcE.toLocaleString('ko-KR') + ' / 학급 ' + d.clE.toLocaleString('ko-KR') + ')', 'var(--edw-el)'], ['중등', d.tpcS.toFixed(2) + '명 (교원 ' + d.tcS.toLocaleString('ko-KR') + ' / 학급 ' + d.clS.toLocaleString('ko-KR') + ')', 'var(--edw-se)']], ev.clientX - r.left, ev.clientY - r.top);
+  });
+  svg.addEventListener('mouseleave', () => tt.hide());
+  return v;
+}
+
+let ri = 0, timer = null, paused = false;
+const DUR = 6000;
+function showRight(i) {
+  ri = (i + RIGHT.length) % RIGHT.length;
+  const box = document.getElementById('rchart');
+  const old = [...box.querySelectorAll('.edw-view')];
+  old.forEach(o => { o.classList.add('out'); setTimeout(() => o.remove(), 450); });
+  const v = RIGHT[ri].draw(box);
+  requestAnimationFrame(() => requestAnimationFrame(() => v.classList.remove('out')));
+  document.getElementById('rtitle').textContent = RIGHT[ri].title;
+  document.getElementById('rsub').textContent = RIGHT[ri].sub;
+  const dots = document.getElementById('dots');
+  dots.style.setProperty('--dur', DUR + 'ms');
+  [...dots.children].forEach((d, k) => { d.classList.remove('on'); void d.offsetWidth; d.classList.toggle('on', k === ri); });
+  schedule();
+}
+function schedule() { clearTimeout(timer); if (!paused) timer = setTimeout(() => showRight(ri + 1), DUR); }
+const right = document.querySelector('.edw-right');
+right.addEventListener('mouseenter', () => { paused = true; clearTimeout(timer); document.getElementById('dots').classList.add('paused'); });
+right.addEventListener('mouseleave', () => { paused = false; document.getElementById('dots').classList.remove('paused'); showRight(ri + 1); });
+document.getElementById('dots').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; showRight([...b.parentNode.children].indexOf(b)); });
+
+let rw = document.getElementById('edw').clientWidth;
+new ResizeObserver(() => {
+  const w = document.getElementById('edw').clientWidth; if (Math.abs(w - rw) < 2) return; rw = w;
+  drawLeft(false);
+  const box = document.getElementById('rchart'); box.querySelectorAll('.edw-view').forEach(o => o.remove());
+  const v = RIGHT[ri].draw(box); v.classList.remove('out');
+}).observe(document.getElementById('edw'));
+
+/* 원자료 연결: 그래프나 '원자료' 단추를 누르면 해당 지표의 원자료 누리집이 새 창으로 열림 */
+const RAW_KESS = 'https://kess.kedi.re.kr';                            // 교육통계서비스(한국교육개발원) - 학교별·시군구 자료, 전체 학생수
+const RAW_EIDX = 'https://kosis.kr/visual/eRegionIndex/index.do';      // e-지방지표 - 학급당 학생수·교원수 추이
+const LRAW = { all: RAW_KESS, cls: RAW_EIDX, tpc: RAW_EIDX };
+function syncRaw(){ document.getElementById('lraw').href = LRAW[leftKey] || RAW_KESS; document.getElementById('rraw').href = RAW_KESS; }
+document.getElementById('lchart').addEventListener('click', () => window.open(LRAW[leftKey] || RAW_KESS, '_blank', 'noopener'));
+document.getElementById('rchart').addEventListener('click', () => window.open(RAW_KESS, '_blank', 'noopener'));
+const _showLeft = showLeft; showLeft = function(i){ _showLeft(i); syncRaw(); };
+showLeft(0);
+showRight(0);
+})();
+</script>
+<div class="mg-modal" id="mg-modal" hidden role="dialog" aria-modal="true" aria-label="2026 교육통계 모션그래픽 크게 보기">
+  <div class="mg-box" id="mg-box"><button type="button" class="mg-close" id="mg-close" aria-label="닫기">✕</button></div>
+</div>
+<script>
+(function(){
+  var modal=document.getElementById('mg-modal'), box=document.getElementById('mg-box'), small=document.querySelector('.mg-frame'), back=null;
+  function open(){
+    if(!modal.hidden||!small) return;
+    back=document.activeElement;
+    var f=document.createElement('iframe'); f.name='mg-big'; f.title='2026 교육통계 모션그래픽 크게 보기';
+    f.srcdoc=small.getAttribute('srcdoc'); box.appendChild(f);
+    modal.hidden=false; document.documentElement.style.overflow='hidden';
+    document.getElementById('mg-close').focus();
+  }
+  function close(){
+    if(modal.hidden) return;
+    var f=box.querySelector('iframe'); if(f) f.remove();
+    modal.hidden=true; document.documentElement.style.overflow='';
+    if(back&&back.focus) try{ back.focus(); }catch(e){}
+  }
+  window.addEventListener('message',function(e){ if(e.data==='mg-open') open(); else if(e.data==='mg-close') close(); });
+  document.getElementById('mg-close').addEventListener('click',close);
+  modal.addEventListener('click',function(e){ if(e.target===modal) close(); });
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&!modal.hidden){ e.stopPropagation(); close(); } },true);
 })();
 </script>
 </body>
