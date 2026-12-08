@@ -3,221 +3,301 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>전남광주 학교 지리정보</title>
+<title>전남광주 학교·교육기관 현황 지도</title>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
 :root{
-  --national:#2563eb; --public:#059669; --private:#ea580c;
-  --ink:#0f172a; --ink2:#334155; --muted:#64748b; --line:#cbd5e1; --soft:#f1f5f9; --accent:#2563eb;
+  --bg:#060b16; --bg2:#0b1324; --panel:rgba(15,23,42,.72); --panel2:rgba(30,41,59,.55);
+  --line:rgba(148,163,184,.16); --line2:rgba(148,163,184,.28);
+  --ink:#e6edf7; --ink2:#c3cede; --muted:#8b9ab0; --dim:#64748b;
+  --accent:#22d3ee; --accent2:#38bdf8; --accent-ink:#04222b; --glow:0 0 0 1px rgba(34,211,238,.55),0 0 18px rgba(34,211,238,.28);
+  --star:#facc15; --star-ink:#3b2a00;
+  --r:12px; --r-sm:8px;
+  --ease:cubic-bezier(.2,.7,.2,1);
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html,body{height:100%;overflow:hidden;overscroll-behavior:none;font-family:-apple-system,BlinkMacSystemFont,"Malgun Gothic","맑은 고딕","Apple SD Gothic Neo",sans-serif;color:var(--ink);background:#fff}
+html,body{height:100%;overflow:hidden;overscroll-behavior:none;font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Malgun Gothic","맑은 고딕","Apple SD Gothic Neo",sans-serif;color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 #app{display:flex;height:100vh;width:100vw}
 
-/* 사이드바 */
-#sidebar{width:430px;min-width:430px;display:flex;flex-direction:column;border-right:1px solid var(--line);background:#fff;z-index:1000;box-shadow:2px 0 10px rgba(0,0,0,.06)}
-.sb-head{padding:14px 18px;background:var(--ink);color:#fff}
-.sb-head h1{font-size:1.08rem;font-weight:700}
-.sb-head p{font-size:.78rem;color:#94a3b8;margin-top:3px}
-.sb-head .meta{font-size:.72rem;color:#cbd5e1;margin-top:6px;line-height:1.45;word-break:keep-all}
+/* ===== 사이드 패널 ===== */
+#sidebar{width:440px;min-width:440px;display:flex;flex-direction:column;z-index:1000;position:relative;
+  background:
+    radial-gradient(120% 60% at 0% 0%,rgba(34,211,238,.10),transparent 60%),
+    radial-gradient(100% 50% at 100% 100%,rgba(99,102,241,.10),transparent 60%),
+    linear-gradient(180deg,#0a1222,#060b16);
+  border-right:1px solid var(--line);box-shadow:8px 0 30px rgba(0,0,0,.35)}
+#sidebar::before{content:'';position:absolute;inset:0;pointer-events:none;opacity:.35;
+  background-image:linear-gradient(rgba(148,163,184,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(148,163,184,.05) 1px,transparent 1px);
+  background-size:22px 22px;mask-image:linear-gradient(180deg,#000,transparent 40%)}
+:where(#sidebar > *){position:relative}
+.sb-head{padding:18px 20px 14px;display:flex;align-items:center;gap:12px}
+.brand-mark{width:38px;height:38px;flex-shrink:0;border-radius:10px;display:grid;place-items:center;
+  background:linear-gradient(135deg,rgba(34,211,238,.25),rgba(99,102,241,.25));border:1px solid rgba(34,211,238,.45);box-shadow:0 0 16px rgba(34,211,238,.25)}
+.brand-mark svg{width:22px;height:22px}
+.sb-title{min-width:0}
+.sb-head h1{font-size:1.06rem;font-weight:800;letter-spacing:-.01em;line-height:1.3}
+.sb-head p{font-size:.76rem;color:var(--muted);margin-top:2px}
 .sheet-hint{display:none}
-.toolbar{display:flex;flex-wrap:wrap;gap:6px;padding:10px 14px;border-bottom:1px solid var(--line);background:#f8fafc}
-.btn{font:inherit;font-size:.76rem;font-weight:600;padding:6px 10px;border-radius:6px;border:1px solid var(--line);background:#fff;color:var(--ink2);cursor:pointer;display:inline-flex;align-items:center;gap:4px}
-.btn:hover{background:var(--soft)}
-.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
-.btn.primary:hover{background:#1d4ed8}
-.btn:disabled{opacity:.45;cursor:not-allowed}
-.legend{display:flex;gap:6px;padding:10px 14px 4px}
-.tchip{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;font-size:.8rem;font-weight:600;padding:6px 4px;border:1px solid var(--line);border-radius:999px;background:#fff;cursor:pointer;user-select:none}
-.tchip.off{opacity:.38;text-decoration:line-through}
-.tchip small{color:var(--muted);font-weight:500}
-.dot{width:11px;height:11px;border-radius:50%;display:inline-block;flex-shrink:0}
-.dot.national{background:var(--national)} .dot.public{background:var(--public)} .dot.private{background:var(--private)}
-.levels{display:flex;gap:4px;padding:6px 14px 10px;flex-wrap:wrap;border-bottom:1px solid var(--line)}
-.lchip{font:inherit;font-size:.76rem;padding:4px 9px;border-radius:999px;border:1px solid var(--line);background:#fff;cursor:pointer}
-.lchip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
-.lchip small{opacity:.7;margin-left:3px}
-.dist-box{padding:10px 14px;border-bottom:1px solid var(--line)}
-.dist-row{display:flex;justify-content:space-between;align-items:center;gap:8px}
-.dist-row b{font-size:.9rem}
-.dist-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-top:8px}
-.dist-grid.hide{display:none}
-.dchip{font:inherit;font-size:.72rem;padding:5px 2px;border:1px solid var(--line);border-radius:5px;background:#fff;cursor:pointer;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.dchip:hover{border-color:var(--accent)}
-.dchip.on{background:var(--accent);color:#fff;border-color:var(--accent)}
-.dchip.zero{color:#94a3b8}
-.linkbtn{font:inherit;font-size:.72rem;color:var(--accent);background:none;border:none;cursor:pointer;margin-top:6px}
-.search{padding:8px 14px 0;display:flex;gap:6px}
-.search input{flex:1;min-width:0;font:inherit;font-size:.84rem;padding:7px 10px;border:1px solid var(--line);border-radius:6px}
-.search input::-webkit-search-cancel-button{display:none}
-.search button{font:inherit;font-size:.8rem;font-weight:600;padding:0 12px;border:1px solid var(--line);border-radius:6px;background:#fff;color:var(--ink2);cursor:pointer;white-space:nowrap}
-.search button:hover{background:var(--soft)}
-.search button:disabled{opacity:.4;cursor:default}
-/* 학교 표지: 모양=설립구분(국립 네모·공립 세모·사립 동그라미), 색=학교급 */
-.sv{display:inline-flex;width:20px;height:20px;flex-shrink:0}
-.sv svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 0 1px rgba(15,23,42,.85))}
-.sv text{font-size:11px;font-weight:800;fill:#fff;text-anchor:middle;font-family:inherit}
-.lchip .sv{width:20px;height:14px;margin-right:4px;vertical-align:-2px}
-.lchip .sv svg{filter:none}
-.tchip .sv{width:15px;height:15px}
-.tchip .sv svg{filter:none}
-.s-icon{background:transparent;border:none}
-.s-icon .sv{width:24px;height:24px;cursor:pointer}
-.leaflet-tooltip.s-lbl{background:rgba(255,255,255,.92);border:1px solid rgba(15,23,42,.25);border-radius:4px;padding:1px 6px;font-size:11.5px;font-weight:700;color:#0f172a;box-shadow:0 1px 3px rgba(0,0,0,.3);white-space:nowrap}
-.leaflet-tooltip.s-lbl::before{display:none}
-.list-meta{display:flex;justify-content:space-between;padding:8px 16px 6px;font-size:.8rem;color:var(--muted);font-weight:600}
-#list{flex:1;overflow-y:auto;padding:0 14px 14px}
-.card{padding:10px 12px;margin-bottom:6px;border:1px solid var(--line);border-radius:6px;cursor:pointer;background:#fff}
-.card:hover{border-color:var(--accent);background:#f8fafc}
-.card .nm{display:flex;align-items:center;gap:8px;font-size:.9rem;font-weight:700}
-.card .sub{font-size:.75rem;color:var(--muted);margin:3px 0 0 28px}
-.card .warn{color:#b45309}
-.empty-list{font-size:.82rem;color:var(--muted);padding:16px 4px;text-align:center;line-height:1.6}
-.foot{font-size:.7rem;color:var(--muted);padding:8px 14px;border-top:1px solid var(--line);line-height:1.45}
 
-/* 지도 */
+/* 검색 */
+.search{padding:0 16px 12px}
+.sbox{position:relative;display:flex;align-items:center;height:48px;border-radius:var(--r);
+  background:rgba(2,6,23,.65);border:1px solid var(--line2);transition:border-color .2s var(--ease),box-shadow .2s var(--ease)}
+.sbox:focus-within{border-color:var(--accent);box-shadow:var(--glow)}
+.sbox > svg{width:18px;height:18px;margin:0 10px 0 14px;flex-shrink:0;color:var(--accent)}
+.sbox input{flex:1;min-width:0;height:100%;background:transparent;border:none;outline:none;color:var(--ink);font:inherit;font-size:.95rem}
+.sbox input::placeholder{color:var(--dim)}
+.sbox input::-webkit-search-cancel-button{display:none}
+.sbox kbd{font:600 .7rem/1 ui-monospace,Consolas,monospace;color:var(--muted);border:1px solid var(--line2);border-radius:5px;padding:4px 6px;margin-right:12px}
+.sbox:focus-within kbd{display:none}
+#btnQClear{display:none;width:36px;height:36px;margin-right:6px;border:none;border-radius:8px;background:rgba(148,163,184,.12);color:var(--ink2);cursor:pointer;place-items:center}
+#btnQClear:not(:disabled){display:grid}
+#btnQClear:not(:disabled) ~ kbd{display:none}
+#btnQClear:hover{background:rgba(148,163,184,.24)}
+#btnQClear svg{width:16px;height:16px}
+
+/* 필터(접힘) */
+.filters summary{list-style:none;display:flex;align-items:center;gap:10px;min-height:40px;cursor:pointer;user-select:none}
+.filters summary::-webkit-details-marker{display:none}
+.f-ttl{font-size:.82rem;font-weight:700;color:var(--ink);flex-shrink:0}
+.f-sum{flex:1;min-width:0;font-size:.76rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:right}
+.chev{width:16px;height:16px;flex-shrink:0;color:var(--muted);transition:transform .2s var(--ease)}
+details[open] > summary .chev{transform:rotate(180deg)}
+.f-body{margin-top:8px;padding-top:10px;border-top:1px solid var(--line)}
+/* 필터 */
+.filters{margin:0 16px 10px;padding:4px 12px;border-radius:var(--r);background:var(--panel);border:1px solid var(--line);backdrop-filter:blur(10px)}
+.f-row{display:grid;grid-template-columns:44px 1fr;gap:8px;align-items:start}
+.f-row + .f-row{margin-top:10px;padding-top:10px;border-top:1px dashed var(--line)}
+.f-lbl{font-size:.7rem;font-weight:700;color:var(--muted);letter-spacing:.06em;padding-top:9px}
+.legend,.levels,.insts{display:flex;flex-wrap:wrap;gap:6px}
+.chip{display:inline-flex;align-items:center;gap:6px;min-height:34px;padding:0 11px;border-radius:999px;cursor:pointer;user-select:none;
+  font-size:.8rem;font-weight:600;color:var(--ink2);background:var(--panel2);border:1px solid var(--line);
+  transition:background .18s var(--ease),border-color .18s var(--ease),color .18s var(--ease),opacity .18s}
+.chip:hover{border-color:var(--line2);color:var(--ink)}
+.chip{white-space:nowrap}
+.chip small{font-size:.72rem;font-weight:600;color:var(--muted);font-variant-numeric:tabular-nums}
+.chip.on{background:rgba(34,211,238,.14);border-color:rgba(34,211,238,.6);color:#fff}
+.chip.on small{color:var(--accent)}
+.chip.off{opacity:.42}
+.chip.off .sv{filter:grayscale(1)}
+.tchip{flex:1;justify-content:center}
+.ichip.on{background:rgba(250,204,21,.13);border-color:rgba(250,204,21,.6)}
+.ichip.on small{color:var(--star)}
+
+/* 표지(SVG): 모양=설립구분(국립 마름모·공립 동그라미·사립 네모), 색=학교급 / 별=교육행정기관 */
+.sv{display:inline-flex;width:20px;height:20px;flex-shrink:0}
+.sv svg{width:100%;height:100%;overflow:visible}
+.sv text{font-size:11px;font-weight:800;fill:#fff;text-anchor:middle;font-family:inherit}
+.chip .sv{width:16px;height:16px}
+.lchip .sv{width:22px;height:15px}
+.s-icon,.i-icon{background:transparent;border:none}
+.s-icon .sv{width:24px;height:24px;cursor:pointer;filter:drop-shadow(0 1px 1.5px rgba(0,0,0,.7))}
+.i-icon .sv{width:28px;height:28px;cursor:pointer;opacity:.85;transition:opacity .15s;filter:drop-shadow(0 1px 1.5px rgba(0,0,0,.8))}
+.i-icon.hq .sv{width:28px;height:28px}
+.i-icon:hover .sv{opacity:1}
+#map.in-district .i-icon .sv{opacity:.9}
+.leaflet-tooltip.s-lbl{background:rgba(6,11,22,.86);border:1px solid rgba(148,163,184,.35);border-radius:6px;padding:2px 7px;font-size:11.5px;font-weight:700;color:#e6edf7;box-shadow:0 2px 6px rgba(0,0,0,.4);white-space:nowrap}
+.leaflet-tooltip.s-lbl.i-lbl{border-color:rgba(250,204,21,.7);color:#fde68a}
+.leaflet-tooltip.s-lbl::before{display:none}
+
+/* 시군구 */
+.dist-box{margin:0 16px 10px}
+.dist-row{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.dist-row b{font-size:.86rem;font-weight:700;display:flex;align-items:center;gap:8px;min-width:0}
+.dist-row b::before{content:'';width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 8px var(--accent);flex-shrink:0}
+.btn{display:inline-flex;align-items:center;gap:6px;min-height:34px;padding:0 12px;border-radius:var(--r-sm);cursor:pointer;
+  font-size:.78rem;font-weight:700;color:var(--ink2);background:var(--panel2);border:1px solid var(--line2);white-space:nowrap;transition:all .18s var(--ease)}
+.btn:hover{border-color:var(--accent);color:#fff}
+.btn svg{width:14px;height:14px}
+.dist-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin-top:8px}
+.dist-grid.hide{display:none}
+.dchip{min-height:34px;font-size:.74rem;font-weight:600;padding:0 4px;border:1px solid var(--line);border-radius:var(--r-sm);background:var(--panel2);color:var(--ink2);cursor:pointer;
+  text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:all .15s var(--ease)}
+.dchip:hover{border-color:var(--accent);color:#fff}
+.dchip.on{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);font-weight:800}
+.dchip.zero{color:var(--dim)}
+.linkbtn{display:inline-flex;align-items:center;gap:4px;min-height:32px;font-size:.76rem;font-weight:600;color:var(--accent);background:none;border:none;cursor:pointer;margin-top:2px}
+.linkbtn svg{width:14px;height:14px;transition:transform .2s var(--ease)}
+.linkbtn[aria-expanded="true"] svg{transform:rotate(180deg)}
+
+/* 목록 */
+.list-meta{display:flex;justify-content:space-between;align-items:baseline;padding:8px 20px 8px;font-size:.76rem;color:var(--muted);font-weight:600;border-top:1px solid var(--line)}
+#listCount{color:var(--accent);font-variant-numeric:tabular-nums}
+#list{flex:1;overflow-y:auto;padding:0 16px 16px;scrollbar-width:thin;scrollbar-color:rgba(148,163,184,.3) transparent}
+.l-sec{display:flex;align-items:center;gap:8px;width:100%;min-height:40px;padding:0 6px;margin:6px 0 4px;background:none;border:none;border-bottom:1px solid var(--line);
+  font-size:.78rem;font-weight:700;color:var(--ink2);cursor:pointer;text-align:left}
+.l-sec small{color:var(--accent);font-variant-numeric:tabular-nums}
+.l-sec .chev{margin-left:auto}
+.l-sec[aria-expanded="true"] .chev{transform:rotate(180deg)}
+.l-sec:hover{color:#fff}
+.card{display:flex;align-items:center;gap:9px;width:100%;min-height:44px;text-align:left;padding:8px 12px;margin-bottom:4px;border:1px solid var(--line);border-radius:var(--r-sm);cursor:pointer;
+  background:rgba(15,23,42,.55);transition:border-color .15s var(--ease),background .15s var(--ease),transform .15s var(--ease)}
+.card:hover{border-color:rgba(34,211,238,.55);background:rgba(34,211,238,.07);transform:translateX(2px)}
+.card.inst:hover{border-color:rgba(250,204,21,.6);background:rgba(250,204,21,.07)}
+.card .nm{flex:1;min-width:0;font-size:.88rem;font-weight:600;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card .sub{flex-shrink:0;font-size:.72rem;color:var(--muted)}
+.card .warn{color:#fbbf24}
+.empty-list{font-size:.82rem;color:var(--muted);padding:18px 4px;text-align:center;line-height:1.6}
+.foot{font-size:.68rem;color:var(--dim);padding:6px 18px;border-top:1px solid var(--line);line-height:1.5}
+.foot summary{cursor:pointer;min-height:30px;display:flex;align-items:center;font-size:.72rem;color:var(--muted)}
+.foot p{padding:2px 0 6px}
+
+/* ===== 지도 ===== */
 #mapWrap{flex:1;position:relative;min-height:0}
-#map{width:100%;height:100%;background:#eef2f6}
-.hint{position:absolute;top:12px;left:56px;z-index:900;background:rgba(15,23,42,.85);color:#fff;padding:7px 14px;border-radius:999px;font-size:.82rem;pointer-events:none;max-width:calc(100% - 80px)}
+#map{width:100%;height:100%;background:#0b1324}
+.hint{position:absolute;top:12px;left:56px;z-index:900;display:flex;align-items:center;gap:8px;background:rgba(6,11,22,.8);backdrop-filter:blur(8px);
+  border:1px solid var(--line2);color:var(--ink);padding:8px 14px;border-radius:999px;font-size:.8rem;pointer-events:none;max-width:calc(100% - 120px)}
+.hint::before{content:'';width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 8px var(--accent);flex-shrink:0;animation:pulse 2s infinite}
+@keyframes pulse{50%{opacity:.35}}
+.map-legend{position:absolute;left:12px;bottom:26px;z-index:900;background:rgba(6,11,22,.82);backdrop-filter:blur(8px);border:1px solid var(--line2);border-radius:var(--r);
+  padding:10px 12px;font-size:.74rem;color:var(--ink2);display:grid;grid-template-columns:auto auto;gap:6px 14px;pointer-events:none}
+.map-legend div{display:flex;align-items:center;gap:6px;white-space:nowrap}
+.map-legend .sv{width:15px;height:15px}
+.map-legend .ttl{grid-column:1/-1;font-size:.66rem;font-weight:700;letter-spacing:.08em;color:var(--muted)}
 .d-icon{background:transparent;border:none}
-.d-badge{transform:translate(-50%,-50%);display:inline-block;background:#1e293b;color:#fff;border:2px solid #38bdf8;border-radius:999px;padding:4px 10px;font-size:12px;font-weight:700;white-space:nowrap;box-shadow:0 3px 8px rgba(0,0,0,.3);cursor:pointer}
-.d-badge:hover{background:#0284c7}
-.d-badge span{color:#7dd3fc;margin-left:4px}
-#emptyState{position:absolute;inset:0;z-index:950;display:none;align-items:center;justify-content:center;background:rgba(241,245,249,.88);padding:20px}
+.d-badge{transform:translate(-50%,-50%);display:inline-flex;align-items:center;gap:6px;background:rgba(6,11,22,.86);color:#fff;border:1px solid rgba(34,211,238,.7);border-radius:999px;
+  padding:5px 11px;font-size:12px;font-weight:700;white-space:nowrap;box-shadow:0 0 14px rgba(34,211,238,.3),0 3px 8px rgba(0,0,0,.4);cursor:pointer;transition:all .15s}
+.d-badge:hover{background:var(--accent);color:var(--accent-ink)}
+.d-badge span{color:var(--accent);font-variant-numeric:tabular-nums}
+.d-badge:hover span{color:var(--accent-ink)}
+.leaflet-control-zoom a,.leaflet-control-layers{background:rgba(6,11,22,.86)!important;color:var(--ink)!important;border-color:var(--line2)!important}
+.leaflet-control-layers-expanded{color:var(--ink)}
+.leaflet-bar{border:1px solid var(--line2)!important}
+#emptyState{position:absolute;inset:0;z-index:950;display:none;align-items:center;justify-content:center;background:rgba(6,11,22,.85);padding:20px}
 #emptyState.on{display:flex}
-.es-card{max-width:560px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:22px 24px;box-shadow:0 8px 24px rgba(0,0,0,.08);font-size:.86rem;line-height:1.65;color:var(--ink2)}
+.es-card{max-width:560px;background:var(--bg2);border:1px solid var(--line2);border-radius:var(--r);padding:22px 24px;font-size:.86rem;line-height:1.65;color:var(--ink2)}
 .es-card h2{font-size:1.05rem;color:var(--ink);margin-bottom:8px}
 .es-card ol{margin:8px 0 8px 18px}
-.es-card .btn{margin-top:10px}
-.maperr{padding:40px;text-align:center;color:#b91c1c;font-size:.9rem}
+.maperr{padding:40px;text-align:center;color:#fca5a5;font-size:.9rem}
 
-/* 모달 */
-.modal-ov{position:fixed;inset:0;background:rgba(15,23,42,.5);display:none;align-items:center;justify-content:center;z-index:3000;padding:16px}
+/* ===== 상세 창 ===== */
+.modal-ov{position:fixed;inset:0;background:rgba(2,6,23,.6);backdrop-filter:blur(3px);display:none;align-items:center;justify-content:center;z-index:3000;padding:16px}
 .modal-ov.on{display:flex}
-.modal{width:520px;max-width:100%;max-height:90vh;display:flex;flex-direction:column;background:#fff;border-radius:10px;box-shadow:0 10px 25px rgba(0,0,0,.2);overflow:hidden;animation:pop .18s ease-out}
-.modal.wide{width:900px}
-@keyframes pop{from{opacity:0;transform:scale(.97)}to{opacity:1;transform:scale(1)}}
-.m-head{padding:14px 20px;background:#f8fafc;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:10px}
-.m-title{display:flex;align-items:center;gap:10px;font-size:1.03rem;font-weight:700}
-.x{background:none;border:none;font-size:1.5rem;line-height:1;cursor:pointer;color:var(--muted)}
-.m-body{padding:18px 20px;overflow-y:auto}
-.m-foot{padding:12px 20px;border-top:1px solid var(--line);display:flex;justify-content:flex-end;align-items:center;gap:8px;background:#f8fafc;flex-wrap:wrap}
-.m-foot .grow{flex:1;font-size:.8rem;color:var(--ink2)}
+.modal{width:540px;max-width:100%;max-height:90vh;display:flex;flex-direction:column;background:linear-gradient(180deg,#0f1a30,#0a1222);border:1px solid var(--line2);
+  border-radius:16px;box-shadow:0 20px 50px rgba(0,0,0,.5),0 0 0 1px rgba(34,211,238,.12);overflow:hidden;animation:pop .2s var(--ease)}
+@keyframes pop{from{opacity:0;transform:translateY(6px) scale(.98)}to{opacity:1;transform:none}}
+.m-head{padding:16px 20px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:10px}
+.m-title{display:flex;align-items:center;gap:10px;font-size:1.04rem;font-weight:800;min-width:0}
+.m-title .sv{width:26px;height:26px}
+.x{width:40px;height:40px;flex-shrink:0;display:grid;place-items:center;background:rgba(148,163,184,.1);border:none;border-radius:10px;cursor:pointer;color:var(--ink2)}
+.x:hover{background:rgba(148,163,184,.22);color:#fff}
+.x svg{width:18px;height:18px}
+.m-body{padding:8px 20px 18px;overflow-y:auto}
 table.dt{width:100%;border-collapse:collapse;font-size:.9rem}
-.dt th{width:28%;text-align:left;padding:10px 8px;background:#f8fafc;border-bottom:1px solid var(--line);color:#475569;font-weight:600}
-.dt td{padding:10px 8px;border-bottom:1px solid var(--line)}
-.na{color:#94a3b8}
-a.tel{display:inline-flex;align-items:center;gap:4px;padding:6px 12px;margin:2px 4px 2px 0;border-radius:999px;background:var(--public);color:#fff;font-weight:700;text-decoration:none;font-variant-numeric:tabular-nums}
-a.tel:hover,a.tel:focus-visible{background:#047857;outline:2px solid #047857;outline-offset:2px}
+.dt th{width:28%;text-align:left;padding:11px 8px 11px 0;border-bottom:1px solid var(--line);color:var(--muted);font-weight:600;font-size:.82rem;vertical-align:top}
+.dt td{padding:11px 0;border-bottom:1px solid var(--line);color:var(--ink);word-break:keep-all}
+.na{color:var(--dim)}
+a.tel,a.web{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 14px;margin:2px 4px 2px 0;border-radius:999px;background:rgba(34,211,238,.14);border:1px solid rgba(34,211,238,.55);
+  color:#cffafe;font-weight:700;text-decoration:none;font-variant-numeric:tabular-nums;transition:all .15s}
+a.tel svg,a.web svg{width:15px;height:15px}
+a.tel:hover,a.web:hover{background:var(--accent);color:var(--accent-ink)}
 .note{font-size:.76rem;color:var(--muted);margin-top:10px;line-height:1.5}
 
-/* 불러오기 화면 */
-.guide{font-size:.8rem;color:var(--ink2);background:#f8fafc;border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin-bottom:14px;line-height:1.6}
-.fcard{border:1px solid var(--line);border-radius:8px;margin-bottom:14px}
-.fcard h3{font-size:.88rem;padding:10px 12px;background:#f8fafc;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
-.fcard h3 small{font-weight:500;color:var(--muted)}
-.mapgrid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px 14px;padding:12px}
-.mapgrid label{display:block;font-size:.75rem;font-weight:600;color:var(--ink2);margin-bottom:3px}
-.mapgrid select{width:100%;font:inherit;font-size:.78rem;padding:4px;border:1px solid var(--line);border-radius:5px;background:#fff}
-.mapgrid .smp{font-size:.7rem;color:var(--muted);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.req{color:#dc2626}
-.ferr{padding:12px;color:#b91c1c;font-size:.84rem}
-.opt{padding:0 12px 12px;font-size:.78rem;color:var(--ink2)}
-
-.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#0f172a;color:#fff;padding:12px 18px;border-radius:8px;font-size:.82rem;z-index:4000;display:none;max-width:92vw;line-height:1.55;white-space:pre-line;cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,.25)}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#0f1a30;border:1px solid var(--line2);color:var(--ink);padding:12px 18px;border-radius:10px;font-size:.82rem;z-index:4000;display:none;max-width:92vw;line-height:1.55;white-space:pre-line;cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,.4)}
 .toast.on{display:block}
+
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
 @media (max-width:820px){
   #app{flex-direction:column;height:100%}
   #mapWrap{height:42vh;flex:none;order:1}
-  /* 휴대전화: 목록 영역 전체를 스크롤하고, 검색창은 맨 위에 고정 */
-  #sidebar{width:100%;min-width:0;flex:1;order:2;border-right:none;border-top:1px solid var(--line);min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch}
-  .sb-head{order:0;padding:6px 14px 8px;position:sticky;top:0;z-index:6;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab}
-  .sb-head::before{content:'';display:block;width:42px;height:5px;border-radius:3px;background:#64748b;margin:0 auto 6px}
-  .sb-head h1{font-size:.98rem;text-align:center} .sb-head p,.sb-head .meta{display:none}
-  .sheet-hint{display:block;text-align:center;font-size:.72rem;color:#94a3b8;margin-top:3px}
-  /* 지도만 보기: 아래 패널을 제목 막대만 남기고 접음 */
+  #sidebar{width:100%;min-width:0;flex:1;order:2;border-right:none;border-top:1px solid var(--line2);min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;box-shadow:0 -8px 24px rgba(0,0,0,.4)}
+  .sb-head{order:0;padding:6px 14px 8px;position:sticky;top:0;z-index:6;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab;
+    background:#0a1222;flex-direction:column;gap:0}
+  .sb-head::before{content:'';display:block;width:42px;height:5px;border-radius:3px;background:#475569;margin:0 auto 6px}
+  .brand-mark{display:none}
+  .sb-head h1{font-size:.96rem;text-align:center} .sb-head p{display:none}
+  .sheet-hint{display:block;text-align:center;font-size:.72rem;color:var(--muted);margin-top:3px}
   #app.map-only #mapWrap{height:auto;flex:1 1 auto}
   #app.map-only #sidebar{flex:none;overflow:hidden}
   #app.map-only #sidebar > :not(.sb-head){display:none}
   #app.map-only .sb-head{padding-bottom:calc(8px + env(safe-area-inset-bottom))}
-  .search{order:1;position:sticky;top:var(--headH,0px);z-index:5;background:#fff;padding:8px 12px;border-bottom:1px solid var(--line)}
-  .search input{font-size:16px;padding:9px 10px}
-  .search button{padding:0 12px;font-size:.85rem}
-  .legend{order:2;padding:8px 12px 2px} .levels{order:3;padding:6px 12px 8px} .dist-box{order:4;padding:8px 12px}
-  .list-meta{order:5;padding:8px 14px 6px} #list{order:6;flex:none;overflow:visible;padding:0 12px 12px} .foot{order:7}
-  .mapgrid{grid-template-columns:1fr}
+  .search{order:1;position:sticky;top:var(--headH,0px);z-index:5;background:#0a1222;padding:8px 12px;border-bottom:1px solid var(--line)}
+  .sbox{height:46px} .sbox input{font-size:16px} .sbox kbd{display:none}
+  .filters{order:2;margin:10px 12px} .dist-box{order:3;margin:0 12px 10px}
+  .list-meta{order:4;padding:8px 14px 6px} #list{order:5;flex:none;overflow:visible;padding:0 12px 12px} .foot{order:6}
   .dist-grid{grid-template-columns:repeat(3,1fr)}
-  .hint{left:50px;right:10px;font-size:.72rem;padding:5px 10px;border-radius:8px}
+  .tchip{padding:0 6px;gap:4px} .f-row{grid-template-columns:38px 1fr}
+  .hint{left:50px;right:10px;font-size:.72rem;padding:6px 10px;border-radius:10px}
+  .map-legend{display:none}
 }
 </style>
 </head>
 <body>
 <div id="app">
-  <aside id="sidebar">
+  <aside id="sidebar" aria-label="학교·기관 검색">
     <div class="sb-head">
-      <h1>전남광주통합특별시 학교 현황 지도</h1>
-      <p>공립유치원 · 국·공·사립 초·중·고·특수학교 (byST)</p>
-      <div class="sheet-hint" id="sheetHint">▼ 아래로 밀면 지도만 크게 보기</div>
+      <div class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#22d3ee" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.6"/></svg></div>
+      <div class="sb-title">
+        <h1>전남광주통합특별시 학교 현황 지도</h1>
+        <p>학교 · 교육행정기관 위치 찾기 (byST)</p>
+        <div class="sheet-hint" id="sheetHint">▼ 아래로 밀면 지도만 크게 보기</div>
+      </div>
     </div>
 
+    <div class="search" role="search">
+      <label class="sr-only" for="q">학교명·기관명 검색</label>
+      <div class="sbox">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input type="search" id="q" placeholder="학교명·기관명 검색 (전체 지역)" autocomplete="off">
+        <button type="button" id="btnQClear" disabled aria-label="검색어 지우기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+        <kbd aria-hidden="true">/</kbd>
+      </div>
+    </div>
 
-    <div class="legend" id="legend"></div>
-    <div class="levels" id="levels"></div>
+    <details class="filters" id="fbox">
+      <summary><span class="f-ttl">표시 조건</span><span class="f-sum" id="fSum"></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+      <div class="f-body">
+      <div class="f-row"><span class="f-lbl">설립</span><div class="legend" id="legend"></div></div>
+      <div class="f-row"><span class="f-lbl">학교급</span><div class="levels" id="levels"></div></div>
+      <div class="f-row"><span class="f-lbl">기관</span><div class="insts" id="insts"></div></div>
+      </div>
+    </details>
 
     <div class="dist-box">
       <div class="dist-row">
         <b id="curDistrict">현재 구역: 통합특별시 전역</b>
-        <button class="btn" id="btnReset">전체 지도 보기</button>
+        <button class="btn" id="btnReset"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>전체 지도 보기</button>
       </div>
       <div class="dist-grid hide" id="distGrid"></div>
-      <button class="linkbtn" id="btnToggleGrid">시·군·구 버튼 펼치기</button>
+      <button class="linkbtn" id="btnToggleGrid" aria-expanded="false" aria-controls="distGrid"><span>시·군·구 버튼 펼치기</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
     </div>
 
-    <div class="search"><input type="search" id="q" placeholder="학교명 검색 (전체 지역)"><button type="button" id="btnQClear" disabled>검색 초기화</button></div>
-    <div class="list-meta"><span id="listTitle">관내 학교 목록</span><span id="listCount">총 0개교</span></div>
+    <div class="list-meta"><span id="listTitle">관내 학교 목록</span><span id="listCount" aria-live="polite">총 0곳</span></div>
     <div id="list"></div>
-    <div class="foot">출처: 학교알리미 2026년 공시(학교기본정보, 학년별·학급별 학생수 — 2026.4.1. 기준), 유치원알리미 2026년 1차 공시(일반현황), 공공데이터포털 전국초중등학교위치표준데이터(2026.10.1. 기준). 2026.10.11. 수집. 폐교·휴교 및 2026년 공시 실적이 없는 학교, 사립유치원은 제외. 배경지도: 브이월드(국토교통부).</div>
+    <details class="foot"><summary>자료 출처 보기</summary><p>출처: 학교알리미 2026년 공시(학교기본정보, 학년별·학급별 학생수 — 2026.4.1. 기준), 유치원알리미 2026년 1차 공시(일반현황), 공공데이터포털 전국초중등학교위치표준데이터(2026.10.1. 기준). 2026.10.11. 수집. 폐교·휴교 및 2026년 공시 실적이 없는 학교, 사립유치원은 제외. 교육행정기관: 교육청 누리집 기관 목록·카카오맵 주소, 브이월드 주소 좌표 변환(2026.12.8. 기준). 배경지도: 브이월드(국토교통부).</p></details>
   </aside>
 
   <main id="mapWrap">
     <div class="hint" id="hint">시·군·구 뱃지를 클릭하면 해당 지역 학교만 표시됩니다.</div>
     <div id="map"></div>
+    <div class="map-legend" id="mapLegend" aria-hidden="true"></div>
     <div id="emptyState">
       <div class="es-card">
         <h2>표시할 학교 데이터가 없습니다</h2>
-        좌측 <b>[데이터 불러오기]</b>로 CSV·엑셀 파일을 올려 주십시오. 여러 파일을 한 번에 선택하면 학교명(또는 학교코드)으로 자동 연결됩니다.
-        <ol>
-          <li><b>학교 위치 자료</b> — 학교명, 설립구분, 학교급, 주소, 위도·경도 포함<br>(예: 공공데이터포털 ‘전국초중등학교위치표준데이터’)</li>
-          <li><b>학급수·학생수 자료</b> — 학교명(또는 학교코드), 학급수, 학생수<br>(예: 학교알리미 공시자료 내려받기)</li>
-          <li><b>공립유치원 자료</b> — 유치원명, 설립유형, 주소, 학급수, 원아수, 전화번호<br>(예: 유치원알리미). 병설유치원에 위도·경도가 없으면 본교 위치로 표시합니다.</li>
-        </ol>
-        열 이름은 자동 인식되며, 불러오기 화면에서 직접 지정·수정할 수 있습니다. 한 번 정리한 뒤 <b>[데이터 포함 HTML 저장]</b>을 누르면 파일 하나로 다른 직원에게 배포할 수 있습니다.
+        데이터가 포함된 HTML 파일로 열어 주십시오.
       </div>
     </div>
   </main>
 </div>
 
-<!-- 학교 상세 -->
+<!-- 학교·기관 상세 -->
 <div class="modal-ov" id="schoolOv">
-  <div class="modal">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="mName">
     <div class="m-head">
-      <div class="m-title"><span class="dot" id="mDot"></span><span id="mName"></span></div>
-      <button class="x" data-close="schoolOv">&times;</button>
+      <div class="m-title"><span id="mDot"></span><span id="mName"></span></div>
+      <button class="x" data-close="schoolOv" aria-label="닫기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
     </div>
     <div class="m-body">
-      <table class="dt">
-        <tr><th>설립 구분</th><td id="mType"></td></tr>
-        <tr><th>학교 급별</th><td id="mLevel"></td></tr>
-        <tr><th>시·군·구</th><td id="mDist"></td></tr>
-        <tr><th>소재지 주소</th><td id="mAddr"></td></tr>
-        <tr><th>학급수</th><td id="mClasses"></td></tr>
-        <tr><th>학생수</th><td id="mStudents"></td></tr>
-        <tr><th>대표 연락처</th><td id="mTel"></td></tr>
-      </table>
+      <table class="dt" id="mTable"></table>
       <div class="note" id="mNote"></div>
     </div>
   </div>
@@ -247,16 +327,33 @@ const VWORLD_KEY = '2F506906-1B8B-493D-851A-6355C87B1644';
 const LABEL_ZOOM = 14;   /* 이 배율 이상 확대하면 학교명이 항상 보임 */
 const LEVEL_COLOR = {'유치원':'#db2777','초등학교':'#059669','중학교':'#2563eb','고등학교':'#ea580c','특수학교':'#7c3aed'};
 /* 모양=설립구분, 색=학교급, 글자=학교급 */
-function badge(level, typeClass){
-  const c = LEVEL_COLOR[level] || '#64748b', t = LEVEL_MARK[level] || '';
+function badge(level, typeClass, color){
+  const c = color || LEVEL_COLOR[level] || '#64748b', t = LEVEL_MARK[level] || '';
   const st = `fill="${c}" stroke="#fff" stroke-width="2" stroke-linejoin="round"`;
   if (typeClass === 'neutral')   /* 학교급 범례용 색상 표지 */
     return `<span class="sv"><svg viewBox="0 0 30 20"><rect x="1" y="1" width="28" height="18" rx="9" fill="${c}"/><text x="15" y="14.5" style="font-size:12px">${t}</text></svg></span>`;
-  const shape = typeClass === 'national' ? `<rect x="2.5" y="2.5" width="19" height="19" rx="2" ${st}/><text x="12" y="16">${t}</text>`
-              : typeClass === 'public'   ? `<polygon points="12,0.5 24,22.5 0,22.5" ${st}/><text x="12" y="20" style="font-size:10px">${t}</text>`
-              :                            `<circle cx="12" cy="12" r="10.5" ${st}/><text x="12" y="16">${t}</text>`;
+  /* 국립=마름모, 공립=동그라미, 사립=네모 */
+  const shape = typeClass === 'national' ? `<polygon points="12,0 24,12 12,24 0,12" ${st}/><text x="12" y="16" style="font-size:10px">${t}</text>`
+              : typeClass === 'public'   ? `<circle cx="12" cy="12" r="10.5" ${st}/><text x="12" y="16">${t}</text>`
+              :                            `<rect x="2" y="2" width="20" height="20" rx="2.5" ${st}/><text x="12" y="16">${t}</text>`;
   return `<span class="sv"><svg viewBox="0 0 24 24">${shape}</svg></span>`;
 }
+/* 교육행정기관 표지: 노란 별 */
+const STAR_COLOR = {청사:['#facc15','#3b2a00'], 지원청:['#38bdf8','#082f49'], 직속기관:['#a3e635','#1a2e05'], 분원:['#a3e635','#1a2e05'], 도서관:['#f472b6','#500724']};
+const STAR_MARK = {청사:'청', 지원청:'지', 직속기관:'직', 분원:'분', 도서관:'도'};
+function star(cat){
+  const [f, k] = STAR_COLOR[cat] || STAR_COLOR['청사'];
+  return `<span class="sv"><svg viewBox="0 0 24 24"><polygon points="12,1.2 15.1,8.2 22.7,8.9 17,14 18.7,21.5 12,17.6 5.3,21.5 7,14 1.3,8.9 8.9,8.2" fill="${f}" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/><text x="12" y="16" style="font-size:9.5px;fill:${k}">${STAR_MARK[cat] || '기'}</text></svg></span>`;
+}
+const INST_CATS = ['청사','지원청','직속기관','분원','도서관'];
+const INST_LABEL = {청사:'교육청 청사', 지원청:'교육지원청', 직속기관:'직속기관', 분원:'학생교육원 분원(학생수련장)', 도서관:'도서관·평생교육관'};
+const INST_CHIP = {청사:'청사', 지원청:'지원청', 직속기관:'직속기관', 분원:'분원', 도서관:'도서관'};
+/* 교육행정기관 위치(2026.12.8. 기준 — 교육청 누리집 기관 목록, 주소는 카카오맵·브이월드 확인, 좌표는 브이월드 주소 변환) */
+const INST = [{"cat":"청사","full":"전남광주통합특별시교육청 광주청사","name":"광주청사","district":"광주 서구","addr":"전남광주통합특별시 서구 화운로 93","lat":35.147577,"lng":126.879767,"url":"https://www.jge.go.kr/"},{"cat":"청사","full":"전남광주통합특별시교육청 전남청사","name":"전남청사","district":"무안군","addr":"전남광주통합특별시 무안군 삼향읍 어진누리길 10","lat":34.815667,"lng":126.469276,"url":"https://www.jge.go.kr/"},{"cat":"지원청","full":"전남광주통합특별시광주동부교육지원청","name":"광주동부교육지원청","district":"광주 북구","addr":"전남광주통합특별시 북구 서양로 111","lat":35.16898,"lng":126.91397,"url":"http://dongbu.jge.go.kr/"},{"cat":"지원청","full":"전남광주통합특별시광주서부교육지원청","name":"광주서부교육지원청","district":"광주 서구","addr":"전남광주통합특별시 서구 상무번영로 98","lat":35.158408,"lng":126.854021,"url":"https://seobu.jge.go.kr/"},{"cat":"지원청","full":"전남광주통합특별시목포교육지원청","name":"목포교육지원청","district":"목포시","addr":"전남광주통합특별시 목포시 교육로 5","lat":34.79814,"lng":126.423183,"url":"http://mped.jge.go.kr/"},{"cat":"지원청","full":"전남광주통합특별시여수교육지원청","name":"여수교육지원청","district":"여수시","addr":"전남광주통합특별시 여수시 관문동1길 39","lat":34.74273,"lng":127.746112,"url":"http://ysed.jge.go.kr/"},{"cat":"지원청","full":"전남광주통합특별시순천교육지원청","name":"순천교육지원청","district":"순천시","addr":"전남광주통합특별시 순천시 연향2로 15","lat":34.948431,"lng":127.516903,"url":"http://sced.jge.go.kr/"},{"cat":"지원청","full":"전남광주통합특별시나주교육지원청","name":"나주교육지원청","district":"나주시","addr":"전남광주통합특별시 나주시 완사천길 15","lat":35.014183,"lng":126.71177,"url":"http://njed.jge.go.kr/"},{"cat":"지원청","full":"전남광주통합특별시광양교육지원청","name":"광양교육지원청","district":"광양시","addr":"전남광주통합특별시 광양시 광양읍 우산길 3","lat":34.981231,"lng":127.589089,"url":"http://gyed.jge.go.kr/"},{"cat":"지원청","full":"전남광주통합특별시담양교육지원청","name":"담양교육지원청","district":"담양군","addr":"전남광주통합특별시 담양군 담양읍 신성길 2-8","lat":35.300478,"lng":126.978371,"url":"http://dyed.jge.go.kr/"},{"cat":"지원청","full":"전남광주통합특별시곡성교육지원청","name":"곡성교육지원청","district":"곡성군","addr":"전남광주통합특별시 곡성군 곡성읍 군청로 13","lat":35.279414,"lng":127.292506,"url":"http://gsed.jge.go.kr/"},{"cat":"지원청","full":"전남광주통합특별시구례교육지원청","name":"구례교육지원청","district":"구례군","addr":"전남광주통합특별시 구례군 구례읍 구례2길 21","lat":35.208156,"lng":127.46266,"url":"http://kred.jge.go.kr/"},{"cat":"지원청","full":"전남광주통합특별시고흥교육지원청","name":"고흥교육지원청","district":"고흥군","addr":"전남광주통합특별시 고흥군 고흥읍 백련장전길 36","lat":34.596656,"lng":127.27685,"url":"http://ghed.jge.go.kr/"},{"cat":"지원청","full":"전남광주통합특별시보성교육지원청","name":"보성교육지원청","district":"보성군","addr":"전남광주통합특별시 보성군 보성읍 새싹길 26","lat":34.770773,"lng":127.07688,"url":"http://bsed.jge.go.kr/"},{"cat":"지원청","full":"전남광주통합특별시화순교육지원청","name":"화순교육지원청","district":"화순군","addr":"전남광주통합특별시 화순군 화순읍 진각로 159","lat":35.065622,"lng":126.987012,"url":"http://hsed.jge.go.kr/"},{"cat":"지원청","full":"전남광주통합특별시장흥교육지원청","name":"장흥교육지원청","district":"장흥군","addr":"전남광주통합특별시 장흥군 장흥읍 동교로 64-17","lat":34.686606,"lng":126.905528,"url":"http://jhed.jge.go.kr/"},{"cat":"지원청","full":"전남광주통합특별시강진교육지원청","name":"강진교육지원청","district":"강진군","addr":"전남광주통합특별시 강진군 강진읍 금릉6길 8","lat":34.635,"lng":126.770589,"url":"http://gjed.jge.go.kr/"},{"cat":"지원청","full":"전남광주통합특별시해남교육지원청","name":"해남교육지원청","district":"해남군","addr":"전남광주통합특별시 해남군 해남읍 교육청길 50","lat":34.568427,"lng":126.608148,"url":"http://hned.jge.go.kr/"},{"cat":"지원청","full":"전남광주통합특별시영암교육지원청","name":"영암교육지원청","district":"영암군","addr":"전남광주통합특별시 영암군 영암읍 월출로 84","lat":34.80194,"lng":126.686348,"url":"http://yaed.jge.go.kr/"},{"cat":"지원청","full":"전남광주통합특별시무안교육지원청","name":"무안교육지원청","district":"무안군","addr":"전남광주통합특별시 무안군 무안읍 승달로 63","lat":34.988738,"lng":126.470477,"url":"http://maed.jge.go.kr/"},{"cat":"지원청","full":"전남광주통합특별시함평교육지원청","name":"함평교육지원청","district":"함평군","addr":"전남광주통합특별시 함평군 함평읍 영수길 273-17","lat":35.067395,"lng":126.522587,"url":"http://hped.jge.go.kr/"},{"cat":"지원청","full":"전남광주통합특별시영광교육지원청","name":"영광교육지원청","district":"영광군","addr":"전남광주통합특별시 영광군 영광읍 중앙로 204","lat":35.276695,"lng":126.513095,"url":"http://yged.jge.go.kr/"},{"cat":"지원청","full":"전남광주통합특별시장성교육지원청","name":"장성교육지원청","district":"장성군","addr":"전남광주통합특별시 장성군 장성읍 방울샘길 22","lat":35.304723,"lng":126.792065,"url":"http://jsed.jge.go.kr/"},{"cat":"지원청","full":"전남광주통합특별시완도교육지원청","name":"완도교육지원청","district":"완도군","addr":"전남광주통합특별시 완도군 완도읍 개포로114번길 30-12","lat":34.317542,"lng":126.74504,"url":"http://wded.jge.go.kr/"},{"cat":"지원청","full":"전남광주통합특별시진도교육지원청","name":"진도교육지원청","district":"진도군","addr":"전남광주통합특별시 진도군 진도읍 달동네길 12","lat":34.481663,"lng":126.272058,"url":"http://jded.jge.go.kr/"},{"cat":"지원청","full":"전남광주통합특별시신안교육지원청","name":"신안교육지원청","district":"신안군","addr":"전남광주통합특별시 목포시 해안로165번길 25","lat":34.784508,"lng":126.38108,"url":"http://saed.jge.go.kr/"},{"cat":"직속기관","full":"전남광주통합특별시교육청교육연구정보원","name":"교육연구정보원","district":"무안군","addr":"전남광주통합특별시 무안군 삼향읍 어진누리길 6-29","lat":34.815329,"lng":126.470598,"url":"http://jnei.jge.go.kr/"},{"cat":"직속기관","full":"전남광주통합특별시교육청전남교육연수원","name":"전남교육연수원","district":"담양군","addr":"전남광주통합특별시 담양군 가사문학면 지석길 19","lat":35.183309,"lng":127.016562,"url":"https://jeti.da.jne.kr/"},{"cat":"직속기관","full":"전남광주통합특별시교육청전남학생교육원","name":"전남학생교육원","district":"해남군","addr":"전남광주통합특별시 해남군 해남읍 해남로 175","lat":34.569594,"lng":126.625824,"url":"http://jnsei.da.jne.kr/"},{"cat":"직속기관","full":"전남광주통합특별시교육청전남학생교육문화회관","name":"전남학생교육문화회관","district":"여수시","addr":"전남광주통합특별시 여수시 대통1길 55","lat":34.780015,"lng":127.643563,"url":"http://jsecc.jge.go.kr/"},{"cat":"직속기관","full":"전남광주통합특별시교육청전남창의융합교육원","name":"전남창의융합교육원","district":"나주시","addr":"전남광주통합특별시 나주시 금천면 영산로 5695","lat":35.036819,"lng":126.75207,"url":"http://jnse.da.jne.kr/"},{"cat":"직속기관","full":"전남광주통합특별시교육청국제교육원","name":"국제교육원","district":"여수시","addr":"전남광주통합특별시 여수시 돌산읍 강남로 31","lat":34.719334,"lng":127.749046,"url":"http://jiei.da.jne.kr/"},{"cat":"직속기관","full":"전남광주통합특별시교육청전남유아교육진흥원","name":"전남유아교육진흥원","district":"순천시","addr":"전남광주통합특별시 순천시 서면 둔대수계길 35","lat":35.022975,"lng":127.452615,"url":"http://iedu.da.jne.kr/"},{"cat":"직속기관","full":"전남광주통합특별시교육청광주교육연수원","name":"광주교육연수원","district":"광주 북구","addr":"전남광주통합특별시 북구 능안로30번길 5","lat":35.190731,"lng":126.920019,"url":"https://eduup.gen.go.kr/"},{"cat":"직속기관","full":"전남광주통합특별시교육청광주유아교육진흥원","name":"광주유아교육진흥원","district":"광주 광산구","addr":"전남광주통합특별시 광산구 장덕로 34","lat":35.194996,"lng":126.812848,"url":"https://iedu.gen.go.kr/"},{"cat":"직속기관","full":"전남광주통합특별시교육청해양수련원","name":"해양수련원","district":"고흥군","addr":"전남광주통합특별시 고흥군 도화면 천마로 2733","lat":34.493286,"lng":127.356255,"url":"https://gjmtc.gen.go.kr/"},{"cat":"직속기관","full":"전남광주통합특별시교육청시민협치진흥원","name":"시민협치진흥원","district":"광주 광산구","addr":"전남광주통합특별시 광산구 왕버들로322번길 6","lat":35.195069,"lng":126.840471,"url":"https://edhc.gen.go.kr/main/main.php"},{"cat":"직속기관","full":"전남광주통합특별시교육청AI교육원","name":"AI교육원","district":"광주 북구","addr":"전남광주통합특별시 북구 능안로30번길 7","lat":35.188932,"lng":126.917531,"url":"https://ai.jge.go.kr/"},{"cat":"직속기관","full":"전남광주통합특별시교육청광주창의융합교육원","name":"광주창의융합교육원","district":"광주 동구","addr":"전남광주통합특별시 동구 의재로109번길 10","lat":35.133347,"lng":126.940161,"url":"https://gice.gen.go.kr/"},{"cat":"직속기관","full":"전남광주통합특별시교육청광주학생교육원","name":"광주학생교육원","district":"화순군","addr":"전남광주통합특별시 화순군 동면 충의로 1160-90","lat":35.020375,"lng":127.070117,"url":"https://yec.gen.go.kr/main/main.php"},{"cat":"분원","full":"전남광주통합특별시교육청전남학생교육원 월출학생수련장","name":"월출학생수련장","district":"강진군","addr":"전남광주통합특별시 강진군 성전면 백운로 148-22","lat":34.746877,"lng":126.706055,"url":"http://jnsei.da.jne.kr/"},{"cat":"분원","full":"전남광주통합특별시교육청전남학생교육원 유달학생수련장","name":"유달학생수련장","district":"무안군","addr":"전남광주통합특별시 무안군 삼향읍 수련길 176","lat":34.85972,"lng":126.439278,"url":"http://jnsei.da.jne.kr/"},{"cat":"분원","full":"전남광주통합특별시교육청전남학생교육원 백운학생수련장","name":"백운학생수련장","district":"광양시","addr":"전남광주통합특별시 광양시 옥룡면 신재로 1549-8","lat":35.086925,"lng":127.597032,"url":"http://jnsei.da.jne.kr/"},{"cat":"분원","full":"전남광주통합특별시교육청전남학생교육원 송호학생수련장","name":"송호학생수련장","district":"해남군","addr":"전남광주통합특별시 해남군 송지면 땅끝해안로 1823","lat":34.314905,"lng":126.519513,"url":"http://jnsei.da.jne.kr/"},{"cat":"분원","full":"전남광주통합특별시교육청전남학생교육원 지리산학생수련장","name":"지리산학생수련장","district":"구례군","addr":"전남광주통합특별시 구례군 광의면 매천로 244","lat":35.246673,"lng":127.463961,"url":"http://jnsei.da.jne.kr/"},{"cat":"분원","full":"전남광주통합특별시교육청전남학생교육원 나로도학생수련장","name":"나로도학생수련장","district":"고흥군","addr":"전남광주통합특별시 고흥군 봉래면 신금길 32-6","lat":34.471142,"lng":127.468173,"url":"http://jnsei.da.jne.kr/"},{"cat":"분원","full":"전남광주통합특별시교육청광주학생교육원 청풍수련장","name":"청풍수련장","district":"광주 북구","addr":"전남광주통합특별시 북구 석곡로 118","lat":35.171996,"lng":126.965345,"url":"https://yec.gen.go.kr/main/main.php"},{"cat":"분원","full":"전남광주통합특별시교육청광주학생교육원 본량수련장","name":"본량수련장","district":"광주 광산구","addr":"전남광주통합특별시 광산구 본동로 476","lat":35.195349,"lng":126.682416,"url":"https://yec.gen.go.kr/main/main.php"},{"cat":"도서관","full":"전남광주통합특별시교육청목포도서관","name":"목포도서관","district":"목포시","addr":"전남광주통합특별시 목포시 원산주택로3번길 6","lat":34.807302,"lng":126.376228,"url":"http://mplib.jge.go.kr/"},{"cat":"도서관","full":"전남광주통합특별시교육청나주도서관","name":"나주도서관","district":"나주시","addr":"전남광주통합특별시 나주시 남고문로 51","lat":35.028912,"lng":126.716267,"url":"http://njlib.jge.go.kr/"},{"cat":"도서관","full":"전남광주통합특별시교육청남평도서관","name":"남평도서관","district":"나주시","addr":"전남광주통합특별시 나주시 남평읍 남평3로 14-13","lat":35.042592,"lng":126.844797,"url":"http://nplib.jge.go.kr/"},{"cat":"도서관","full":"전남광주통합특별시교육청영암도서관","name":"영암도서관","district":"영암군","addr":"전남광주통합특별시 영암군 영암읍 교동로 89-5","lat":34.797985,"lng":126.693644,"url":"http://yalib.jge.go.kr/"},{"cat":"도서관","full":"전남광주통합특별시교육청광양도서관","name":"광양도서관","district":"광양시","addr":"전남광주통합특별시 광양시 중마로 262","lat":34.947827,"lng":127.690929,"url":"http://gylib.jge.go.kr/"},{"cat":"도서관","full":"전남광주통합특별시교육청구례도서관","name":"구례도서관","district":"구례군","addr":"전남광주통합특별시 구례군 구례읍 중앙초등길 14","lat":35.205433,"lng":127.46527,"url":"http://grlib.jge.go.kr/"},{"cat":"도서관","full":"전남광주통합특별시교육청보성도서관","name":"보성도서관","district":"보성군","addr":"전남광주통합특별시 보성군 보성읍 현충로 140","lat":34.771137,"lng":127.084553,"url":"http://bslib.jge.go.kr/"},{"cat":"도서관","full":"전남광주통합특별시교육청벌교도서관","name":"벌교도서관","district":"보성군","addr":"전남광주통합특별시 보성군 벌교읍","lat":34.844437,"lng":127.342757,"url":"http://bglib.jge.go.kr/"},{"cat":"도서관","full":"전남광주통합특별시교육청화순도서관","name":"화순도서관","district":"화순군","addr":"전남광주통합특별시 화순군 화순읍 도서관길 15","lat":35.062348,"lng":126.981963,"url":"http://hslib.jge.go.kr/"},{"cat":"도서관","full":"전남광주통합특별시교육청장흥도서관","name":"장흥도서관","district":"장흥군","addr":"전남광주통합특별시 장흥군 장흥읍 중앙로2길 33","lat":34.681454,"lng":126.910404,"url":"http://jhlib.jge.go.kr/"},{"cat":"도서관","full":"전남광주통합특별시교육청해남도서관","name":"해남도서관","district":"해남군","addr":"전남광주통합특별시 해남군 해남읍 서성1길 33","lat":34.574719,"lng":126.594837,"url":"http://hnlib.jge.go.kr/"},{"cat":"도서관","full":"전남광주통합특별시교육청무안도서관","name":"무안도서관","district":"무안군","addr":"전남광주통합특별시 무안군 무안읍 교촌길 42","lat":34.988273,"lng":126.468481,"url":"http://malib.jge.go.kr/"},{"cat":"도서관","full":"전남광주통합특별시교육청함평도서관","name":"함평도서관","district":"함평군","addr":"전남광주통합특별시 함평군 함평읍 신기산길 46-12","lat":35.067019,"lng":126.518881,"url":"http://hplib.jge.go.kr/"},{"cat":"도서관","full":"전남광주통합특별시교육청영광도서관","name":"영광도서관","district":"영광군","addr":"전남광주통합특별시 영광군 영광읍 천년로13길 2-16","lat":35.2726,"lng":126.506002,"url":"http://yglib.jge.go.kr/"},{"cat":"도서관","full":"전남광주통합특별시교육청신안도서관","name":"신안도서관","district":"신안군","addr":"전남광주통합특별시 신안군 지도읍 해제지도로 1329","lat":35.060389,"lng":126.20285,"url":"http://salib.jge.go.kr/"},{"cat":"도서관","full":"전남광주통합특별시교육청장성도서관","name":"장성도서관","district":"장성군","addr":"전남광주통합특별시 장성군 장성읍 청운7길 22","lat":35.304562,"lng":126.784585,"url":"http://jslib.jge.go.kr/"},{"cat":"도서관","full":"전남광주통합특별시교육청진도도서관","name":"진도도서관","district":"진도군","addr":"전남광주통합특별시 진도군 진도읍 철마길 12","lat":34.484893,"lng":126.264512,"url":"http://jdlib.jge.go.kr/"},{"cat":"도서관","full":"전남광주통합특별시교육청광양평생교육관","name":"광양평생교육관","district":"광양시","addr":"전남광주통합특별시 광양시 안산길 23","lat":34.961663,"lng":127.717337,"url":"http://gylife.jge.go.kr/"},{"cat":"도서관","full":"전남광주통합특별시교육청고흥평생교육관","name":"고흥평생교육관","district":"고흥군","addr":"전남광주통합특별시 고흥군 고흥읍 고흥로 1647-13","lat":34.601738,"lng":127.277172,"url":"http://ghlife.jge.go.kr/"},{"cat":"도서관","full":"전남광주통합특별시교육청곡성교육문화회관","name":"곡성교육문화회관","district":"곡성군","addr":"전남광주통합특별시 곡성군 곡성읍 읍내7길 21","lat":35.281697,"lng":127.289968,"url":"http://gslib.jge.go.kr/"},{"cat":"도서관","full":"전남광주통합특별시교육청중앙도서관","name":"중앙도서관","district":"광주 동구","addr":"전남광주통합특별시 동구 장동로 23-16","lat":35.148561,"lng":126.925516,"url":"https://lib.jge.go.kr/jungang/"},{"cat":"도서관","full":"전남광주통합특별시교육청최상준도서관","name":"최상준도서관","district":"광주 북구","addr":"전남광주통합특별시 북구 설죽로315번길 8","lat":35.188365,"lng":126.897881,"url":"https://lib.jge.go.kr/seokbong/"},{"cat":"도서관","full":"전남광주통합특별시교육청송정다가치문화도서관","name":"송정다가치문화도서관","district":"광주 광산구","addr":"전남광주통합특별시 광산구 송정공원로 8-13","lat":35.144927,"lng":126.799782,"url":"https://lib.jge.go.kr/songjung/"},{"cat":"도서관","full":"전남광주통합특별시교육청학생독립운동기념회관","name":"학생독립운동기념회관","district":"광주 서구","addr":"전남광주통합특별시 서구 학생독립로 30","lat":35.140588,"lng":126.865021,"url":"https://lib.jge.go.kr/student/"},{"cat":"도서관","full":"전남광주통합특별시교육청금호평생교육관","name":"금호평생교육관","district":"광주 남구","addr":"전남광주통합특별시 남구 중앙로 15","lat":35.145268,"lng":126.900546,"url":"https://lib.jge.go.kr/geumho/"},{"cat":"도서관","full":"전남광주통합특별시교육청광주학생교육문화회관","name":"광주학생교육문화회관","district":"광주 서구","addr":"전남광주통합특별시 서구 상무민주로 61","lat":35.155785,"lng":126.858551,"url":"https://lib.jge.go.kr/gecs/"}];
+INST.forEach((o, i) => o.iid = i);
+const ICON_X = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">';
+const ICON_TEL = ICON_X + '<path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>';
+const ICON_WEB = ICON_X + '<circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></svg>';
 const TYPES = ['국립','공립','사립'];
 const TYPE_COLOR = {국립:'#2563eb', 공립:'#059669', 사립:'#ea580c'};
 const TYPE_CLASS = {국립:'national', 공립:'public', 사립:'private'};
@@ -282,8 +379,9 @@ const FIELDS = [
 ];
 
 /* ================= 상태 ================= */
-const state = { schools:[], meta:{sources:[], savedAt:null}, district:null, types:new Set(TYPES), level:'전체', query:'', gridOpen:false };
-let map = null, badgeLayer = null, markerLayer = null, canvasRenderer = null;
+const state = { schools:[], meta:{sources:[], savedAt:null}, district:null, types:new Set(TYPES), level:'전체', query:'', gridOpen:false, inst:new Set(INST_CATS), secInst:false, secSchool:true };
+let map = null, badgeLayer = null, markerLayer = null, instLayer = null, canvasRenderer = null;
+const instMarkers = [];
 const markerByUid = new Map();
 let pending = [];
 
@@ -688,6 +786,7 @@ function initMap(){
   map.on('zoomend', () => applyLabels(false));
   badgeLayer = L.layerGroup().addTo(map);
   markerLayer = L.layerGroup().addTo(map);
+  instLayer = L.layerGroup().addTo(map);
   setTimeout(() => map.invalidateSize(), 250);
   window.addEventListener('resize', () => { if (!isMobile()) setSheet(false); updateHeadH(); map.invalidateSize(); });
 }
@@ -702,19 +801,29 @@ function fitDistrict(d){
   if (pts.length === 1) map.setView(pts[0], 14);
   else if (pts.length) map.fitBounds(pts, {padding:[40, 40], maxZoom:15});
 }
-function renderMap(scope, distCounts){
+function renderMap(scope, distCounts, insts){
   if (!map) return;
   badgeLayer.clearLayers(); markerLayer.clearLayers(); markerByUid.clear();
+  instLayer.clearLayers(); instMarkers.length = 0;
+  $('map').classList.toggle('in-district', !!state.district);
+  insts.forEach(o => {
+    const hq = o.cat === '청사', sz = 28;
+    const m = L.marker([o.lat, o.lng], {zIndexOffset: hq ? 2000 : 1000, keyboard:true, title:o.name,
+      icon: L.divIcon({className:'i-icon' + (hq ? ' hq' : ''), iconSize:[sz, sz], iconAnchor:[sz/2, sz/2], html: star(o.cat)})})
+      .on('click', () => openInstModal(o));
+    m._inst = o; instLayer.addLayer(m); instMarkers.push(m);
+  });
   if (!state.district){
     for (const d of DISTRICTS){
       const pts = state.schools.filter(s => s.district === d && s.lat != null);
       if (!pts.length) continue;
       const lat = pts.reduce((a, s) => a + s.lat, 0) / pts.length, lng = pts.reduce((a, s) => a + s.lng, 0) / pts.length;
       const label = d.replace('광주 ', '');
-      L.marker([lat, lng], {icon: L.divIcon({className:'d-icon', iconSize:[0, 0],
+      L.marker([lat, lng], {zIndexOffset:5000, icon: L.divIcon({className:'d-icon', iconSize:[0, 0],
         html:`<div class="d-badge" title="${esc(d)}">${esc(label)}<span>${distCounts[d] || 0}</span></div>`})})
         .on('click', () => selectDistrict(d)).addTo(badgeLayer);
     }
+    applyLabels(true);
   } else {
     scope.filter(s => s.lat != null).forEach(s => {
       const m = L.marker([s.lat, s.lng], {icon: L.divIcon({className:'s-icon', iconSize:[24,24], iconAnchor:[12,12], html: badge(s.level, TYPE_CLASS[s.type])}), title: s.name})
@@ -732,6 +841,11 @@ function applyLabels(force){
   const on = map.getZoom() >= LABEL_ZOOM;
   if (!force && on === labelsOn) return;
   labelsOn = on;
+  instMarkers.forEach(m => {
+    const o = m._inst; m.unbindTooltip();
+    if (on) m.bindTooltip(esc(o.name), {permanent:true, direction:'right', offset:[12,0], className:'s-lbl i-lbl'});
+    else m.bindTooltip(`<b>${esc(o.name)}</b><br>[${esc(INST_LABEL[o.cat])}]`, {direction:'top', offset:[0,-10]});
+  });
   markerByUid.forEach(m => {
     const s = m._school; if (!s) return;
     m.unbindTooltip();
@@ -760,44 +874,79 @@ function render(){
   }
   if (!q) listScope = scope;
 
-  $('legend').innerHTML = TYPES.map(t => `<div class="tchip ${state.types.has(t) ? '' : 'off'}" data-type="${t}" title="클릭하여 표시/숨김">${badge('', TYPE_CLASS[t])}${t}<small>${tCount[t]}</small></div>`).join('');
-  $('levels').innerHTML = ['전체', ...LEVELS].map(l => `<button class="lchip ${state.level === l ? 'on' : ''}" data-level="${l}">${l === '전체' ? '' : badge(l, 'neutral')}${LEVEL_SHORT[l]}<small>${lCount[l] || 0}</small></button>`).join('');
+  /* 교육행정기관: 검색어·구역·기관 구분 적용 */
+  const iCount = {}; const insts = [];
+  for (const o of INST){
+    if (q && !normName(o.full).includes(q) && !normName(o.name).includes(q)) continue;
+    if (!q && state.district && o.district !== state.district) continue;
+    iCount[o.cat] = (iCount[o.cat] || 0) + 1;
+    if (state.inst.has(o.cat)) insts.push(o);
+  }
+  const mapInsts = q ? insts : insts;
+
+  $('legend').innerHTML = TYPES.map(t => `<button class="chip tchip ${state.types.has(t) ? 'on' : 'off'}" data-type="${t}" aria-pressed="${state.types.has(t)}" title="클릭하여 표시/숨김">${badge('', TYPE_CLASS[t], '#cbd5e1')}${t}<small>${tCount[t]}</small></button>`).join('');
+  $('levels').innerHTML = ['전체', ...LEVELS].map(l => `<button class="chip lchip ${state.level === l ? 'on' : ''}" data-level="${l}" aria-pressed="${state.level === l}">${l === '전체' ? '' : badge(l, 'neutral')}${LEVEL_SHORT[l]}<small>${lCount[l] || 0}</small></button>`).join('');
+  const tSum = state.types.size === 3 ? '국·공·사립' : ([...state.types].join('·') || '설립 없음');
+  const iSum = state.inst.size === INST_CATS.length ? '기관 전체' : (state.inst.size ? '기관 ' + [...state.inst].map(c => INST_CHIP[c]).join('·') : '기관 숨김');
+  $('fSum').textContent = `${tSum} · ${state.level === '전체' ? '전 학교급' : state.level} · ${iSum}`;
+  $('insts').innerHTML = INST_CATS.map(c => `<button class="chip ichip ${state.inst.has(c) ? 'on' : 'off'}" data-inst="${c}" aria-pressed="${state.inst.has(c)}" title="${INST_LABEL[c]} 표시/숨김">${star(c)}${INST_CHIP[c]}<small>${iCount[c] || 0}</small></button>`).join('');
   $('distGrid').innerHTML = DISTRICTS.map(d => `<button class="dchip ${state.district === d ? 'on' : ''} ${dCount[d] ? '' : 'zero'}" data-dist="${d}" title="${d}">${d.replace('광주 ', '광주·')} ${dCount[d] || 0}</button>`).join('');
   $('distGrid').classList.toggle('hide', !state.gridOpen);
-  $('btnToggleGrid').textContent = state.gridOpen ? '시·군·구 버튼 접기' : '시·군·구 버튼 펼치기';
+  $('btnToggleGrid').firstElementChild.textContent = state.gridOpen ? '시·군·구 버튼 접기' : '시·군·구 버튼 펼치기';
+  $('btnToggleGrid').setAttribute('aria-expanded', state.gridOpen);
 
   $('curDistrict').textContent = state.district ? `선택 구역: ${state.district}` : '현재 구역: 통합특별시 전역';
-  $('listTitle').textContent = q ? `'${state.query.trim()}' 검색 결과 (전체 지역)` : (state.district ? `${state.district} 관내 학교` : '통합특별시 전체 학교');
-  $('listCount').textContent = `총 ${listScope.length.toLocaleString()}개교`;
+  $('listTitle').textContent = q ? `'${state.query.trim()}' 검색 결과 (전체 지역)` : (state.district ? `${state.district} 관내 학교·기관` : '통합특별시 전체 학교·기관');
+  $('listCount').textContent = `학교 ${listScope.length.toLocaleString()}곳 · 기관 ${insts.length}곳`;
   const onMap = scope.filter(s => s.lat != null).length;
   $('hint').textContent = state.district
     ? `${state.district} · 지도 표시 ${onMap}개교 — 학교 점이나 목록의 학교명을 클릭하면 상세정보가 열립니다.`
-    : '시·군·구 뱃지(또는 좌측 시·군·구 버튼)를 클릭하면 해당 지역 학교만 표시됩니다.';
+    : '시·군·구 뱃지를 누르면 해당 지역 학교가 표시됩니다 · 별은 교육행정기관';
 
   $('emptyState').classList.toggle('on', !state.schools.length);
 
-  renderList(listScope);
-  renderMap(scope, dCount);
+  renderList(listScope, insts);
+  renderMap(scope, dCount, mapInsts);
 }
 
-function renderList(scope){
+function renderList(scope, insts){
   const box = $('list'); box.innerHTML = '';
-  if (!scope.length){
-    box.innerHTML = `<div class="empty-list">${state.schools.length ? '조건에 맞는 학교가 없습니다.' : '데이터를 불러오면 학교 목록이 표시됩니다.'}</div>`;
+  if (!scope.length && !insts.length){
+    box.innerHTML = `<div class="empty-list">조건에 맞는 학교·기관이 없습니다.<br>검색어나 표시 조건을 바꿔 보십시오.</div>`;
     return;
   }
   const frag = document.createDocumentFragment();
-  for (const s of scope){
-    const el = document.createElement('div'); el.className = 'card';
-    el.innerHTML = `<div class="nm">${badge(s.level, TYPE_CLASS[s.type])}<span>${esc(s.name)}</span></div>
-      <div class="sub">[${esc(s.type)} · ${esc(s.level)}] ${esc(s.district)}${s.lat == null ? ' · <span class="warn">위치정보 없음</span>' : ''}</div>`;
-    el.addEventListener('click', () => { if (isMobile()) setSheet(true); openSchool(s); });
-    frag.appendChild(el);
+  const searching = !!normName(state.query);
+  const sec = (key, label, n) => {
+    const open = searching || state[key];
+    const h = document.createElement('button'); h.type = 'button'; h.className = 'l-sec';
+    h.setAttribute('aria-expanded', open);
+    h.innerHTML = `${esc(label)} <small>${n.toLocaleString()}</small><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>`;
+    if (!searching) h.addEventListener('click', () => { state[key] = !state[key]; render(); });
+    frag.appendChild(h); return open;
+  };
+  if (insts.length && sec('secInst', '교육행정기관', insts.length)){
+    for (const o of insts){
+      const el = document.createElement('button'); el.type = 'button'; el.className = 'card inst';
+      el.title = `${o.full} — 누르면 상세정보`;
+      el.innerHTML = `${star(o.cat)}<span class="nm">${esc(o.name)}</span><span class="sub">${esc(o.district)}</span>`;
+      el.addEventListener('click', () => { if (isMobile()) setSheet(true); openInst(o); });
+      frag.appendChild(el);
+    }
+  }
+  if (scope.length && sec('secSchool', '학교', scope.length)){
+    for (const s of scope){
+      const el = document.createElement('button'); el.type = 'button'; el.className = 'card';
+      el.title = `[${s.type} · ${s.level}] 누르면 상세정보`;
+      el.innerHTML = `${badge(s.level, TYPE_CLASS[s.type])}<span class="nm">${esc(s.name)}</span><span class="sub">${s.lat == null ? '<span class="warn">위치 없음</span> · ' : ''}${esc(s.district)}</span>`;
+      el.addEventListener('click', () => { if (isMobile()) setSheet(true); openSchool(s); });
+      frag.appendChild(el);
+    }
   }
   box.appendChild(frag);
 }
 
-function selectDistrict(d){ state.district = d; render(); fitDistrict(d); }
+function selectDistrict(d){ state.district = d; state.gridOpen = false; render(); fitDistrict(d); }
 function resetOverview(){ state.district = null; render(); fitAll(); }
 function openSchool(s){
   if (state.district !== s.district){ state.district = s.district; render(); }
@@ -825,23 +974,51 @@ function telHtml(raw, district){
   const uniq = [...new Set(nums)];
   const fmt = d => d.startsWith('02') ? d.replace(/^(02)(\d{3,4})(\d{4})$/, '$1-$2-$3')
                                       : d.replace(/^(0\d{2})(\d{3,4})(\d{4})$/, '$1-$2-$3');
-  const btns = uniq.map(d => `<a class="tel" href="tel:${d}">📞 ${fmt(d)}</a>`).join(' ');
+  const btns = uniq.map(d => `<a class="tel" href="tel:${d}">${ICON_TEL}${fmt(d)}</a>`).join(' ');
   if (!btns) return esc(raw);
   return btns + (uniq.length === 1 && fmt(uniq[0]) === String(raw).trim() ? '' : `<div class="na" style="font-size:.75rem;margin-top:4px">공시 표기: ${esc(raw)}</div>`);
 }
-function openModal(s){
-  $('mDot').outerHTML = `<span id="mDot">${badge(s.level, TYPE_CLASS[s.type])}</span>`;
-  $('mName').textContent = s.name;
-  $('mType').textContent = s.type + (s.level === '유치원' ? ' 유치원' : '학교');
-  $('mLevel').textContent = s.level + (s.sub ? ' (' + s.sub + ')' : '');
-  $('mDist').textContent = s.district;
-  $('mAddr').innerHTML = s.addr ? esc(s.addr) : '<span class="na">자료 없음</span>';
-  $('mClasses').innerHTML = fmtNum(s.classes, '학급');
-  $('mStudents').innerHTML = fmtNum(s.students, '명') + (s.level === '유치원' ? ' <span class="na">(원아수)</span>' : '');
-  $('mTel').innerHTML = s.tel ? telHtml(s.tel, s.district) : '<span class="na">자료 없음</span>';
-  $('mNote').textContent = s.approx ? `※ 위치정보가 없어 본교(${s.approx}) 위치에 표시했습니다.`
-    : (s.lat == null ? '※ 위치정보(위도·경도)가 없어 지도에는 표시되지 않습니다.' : '');
+function fillModal(icon, name, rows, note){
+  $('mDot').innerHTML = icon;
+  $('mName').textContent = name;
+  $('mTable').innerHTML = rows.map(([k, v]) => `<tr><th scope="row">${k}</th><td>${v}</td></tr>`).join('');
+  $('mNote').textContent = note || '';
   $('schoolOv').classList.add('on');
+  setTimeout(() => document.querySelector('#schoolOv .x').focus(), 30);
+}
+function openModal(s){
+  const na = '<span class="na">자료 없음</span>';
+  fillModal(badge(s.level, TYPE_CLASS[s.type]), s.name, [
+    ['설립 구분', esc(s.type + (s.level === '유치원' ? ' 유치원' : '학교'))],
+    ['학교 급별', esc(s.level + (s.sub ? ' (' + s.sub + ')' : ''))],
+    ['시·군·구', esc(s.district)],
+    ['소재지 주소', s.addr ? esc(s.addr) : na],
+    ['학급수', fmtNum(s.classes, '학급')],
+    ['학생수', fmtNum(s.students, '명') + (s.level === '유치원' ? ' <span class="na">(원아수)</span>' : '')],
+    ['대표 연락처', s.tel ? telHtml(s.tel, s.district) : na]
+  ], s.approx ? `※ 위치정보가 없어 본교(${s.approx}) 위치에 표시했습니다.`
+    : (s.lat == null ? '※ 위치정보(위도·경도)가 없어 지도에는 표시되지 않습니다.' : ''));
+}
+function openInstModal(o){
+  fillModal(star(o.cat), o.name, [
+    ['기관 구분', esc(INST_LABEL[o.cat])],
+    ['공식 명칭', esc(o.full)],
+    ['관할·소재', esc(o.district)],
+    ['소재지 주소', esc(o.addr)],
+    ['누리집', `<a class="web" href="${esc(o.url)}" target="_blank" rel="noopener">${ICON_WEB}누리집 열기</a>`]
+  ], o.cat === '지원청' && o.name === '신안교육지원청' ? '※ 신안교육지원청 청사는 목포시에 있습니다.' : '');
+}
+function openInst(o){
+  if (map){ map.setView([o.lat, o.lng], Math.max(map.getZoom(), 15)); const mk = instMarkers.find(m => m._inst === o); if (mk) mk.openTooltip(); }
+  openInstModal(o);
+}
+function buildMapLegend(){
+  const el = $('mapLegend'); if (!el) return;
+  const g = '#cbd5e1';
+  el.innerHTML = `<div class="ttl">범례 · 모양=설립 · 색=학교급</div>
+    <div>${badge('', 'national', g)}국립</div><div>${badge('', 'public', g)}공립</div>
+    <div>${badge('', 'private', g)}사립</div><div>${star('청사')}교육청 청사</div>
+    <div>${star('지원청')}교육지원청</div><div>${star('직속기관')}직속기관</div><div>${star('분원')}학생교육원 분원</div><div>${star('도서관')}도서관·평생교육관</div>`;
 }
 
 /* ================= 이벤트 ================= */
@@ -854,12 +1031,20 @@ function bindUI(){
   });
   $('levels').addEventListener('click', e => { const c = e.target.closest('[data-level]'); if (c){ state.level = c.dataset.level; render(); } });
   $('distGrid').addEventListener('click', e => { const c = e.target.closest('[data-dist]'); if (c) selectDistrict(c.dataset.dist); });
+  $('insts').addEventListener('click', e => {
+    const c = e.target.closest('[data-inst]'); if (!c) return;
+    const t = c.dataset.inst; state.inst.has(t) ? state.inst.delete(t) : state.inst.add(t); render();
+  });
   let qt = null;
   $('q').addEventListener('input', e => { $('btnQClear').disabled = !e.target.value; clearTimeout(qt); qt = setTimeout(() => { state.query = e.target.value; render(); }, 150); });
   $('btnQClear').addEventListener('click', () => { clearTimeout(qt); $('q').value = ''; state.query = ''; $('btnQClear').disabled = true; render(); $('q').focus(); });
   document.querySelectorAll('[data-close]').forEach(b => b.addEventListener('click', () => $(b.dataset.close).classList.remove('on')));
   ['schoolOv'].forEach(id => $(id).addEventListener('click', e => { if (e.target.id === id) $(id).classList.remove('on'); }));
-  document.addEventListener('keydown', e => { if (e.key === 'Escape') $('schoolOv').classList.remove('on'); });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') $('schoolOv').classList.remove('on');
+    /* '/' 키로 검색창 바로 이동 */
+    if (e.key === '/' && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)){ e.preventDefault(); $('q').focus(); }
+  });
   $('toast').addEventListener('click', () => $('toast').classList.remove('on'));
 }
 
@@ -900,7 +1085,7 @@ function boot(){
   try { const t = $('embedded-data').textContent.trim(); if (t && t !== 'null') payload = JSON.parse(t); } catch(e){}
   if (!payload){ try { const t = localStorage.getItem(STORE_KEY); if (t) payload = JSON.parse(t); } catch(e){} }
   if (payload) setData(payload, false);
-  bindUI(); bindSheet(); render(); fitAll(); updateHeadH();
+  bindUI(); bindSheet(); buildMapLegend(); render(); fitAll(); updateHeadH();
 }
 window.addEventListener('load', boot);
 </script>
