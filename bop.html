@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>오찬·만찬 장소 지도</title>
+<title>교육감 오찬·만찬 장소 지도</title>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <style>
 :root{--ink:#1d232b;--sub:#5d6875;--line:#dde2e8;--soft:#f4f6f8;--lunch:#e8742a;--dinner:#24408e;--mix:#7a4fa3}
@@ -39,12 +39,12 @@ li .p{font-weight:600}
 .lbl:before{display:none}
 .legend{background:#fff;padding:6px 10px;border-radius:6px;box-shadow:0 1px 4px rgba(0,0,0,.3);font-size:13px;line-height:1.8}
 .legend i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px}
-@media(max-width:800px){body{grid-template-columns:1fr;grid-template-rows:50vh 1fr}#map{height:50vh;grid-row:1}aside{grid-row:2;border-right:0;border-top:1px solid var(--line)}}
+@media(max-width:800px){body{grid-template-columns:1fr;grid-template-rows:50vh 1fr}main{grid-row:1}#map{height:50vh}aside{grid-row:2;border-right:0;border-top:1px solid var(--line)}}
 </style>
 </head>
 <body>
 <aside>
-  <div class="hd"><h1>오찬·만찬 장소 지도</h1><p>2026. 7. 1.~12. 8. · 99건 · 상호명을 누르면 네이버지도에서 열림</p></div>
+  <div class="hd"><h1>교육감 오찬·만찬 장소 지도</h1><p>2026. 7. 1.~12. 8. · 99건 · 지도: 브이월드 · 상호명을 누르면 네이버지도</p></div>
   <div class="ctl">
     <label><input type="checkbox" id="fL" checked><span class="tag t-점심">점심</span></label>
     <label><input type="checkbox" id="fD" checked><span class="tag t-저녁">저녁</span></label>
@@ -54,7 +54,7 @@ li .p{font-weight:600}
   <div id="stat"></div>
   <ol id="list"></ol>
 </aside>
-<div id="map"></div>
+<main style="position:relative;min-height:0"><div id="map"></div><div id="toast" hidden style="position:absolute;left:56px;top:12px;right:60px;z-index:1100;max-width:440px;padding:9px 12px;border-radius:8px;background:#fbeee4;border:1px solid #eccbb0;color:#8a3f12;font-size:13px"></div></main>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script>
@@ -68,15 +68,41 @@ const rows=DATA.map(([d,k,p,a,lat,lng,nq],i)=>{const[y,m,dd]=d.split('-').map(Nu
   return{i,m,k,p,a,nq,ll:[lat,lng],label:`${y}. ${m}. ${dd}.(${W[dt.getDay()]})`}});
 
 const map=L.map('map',{preferCanvas:false}).setView([35.0,126.8],9);
+/* 배경지도: 학교지도와 같은 브이월드(국토교통부) WMTS. 인증키 오류·접속 차단 시 예비 지도로 자동 전환 */
+const VWORLD_KEY='2F506906-1B8B-493D-851A-6355C87B1644';
+const vw=(layer,ext)=>L.tileLayer(`https://api.vworld.kr/req/wmts/1.0.0/${VWORLD_KEY}/${layer}/{z}/{y}/{x}.${ext}`,{minZoom:6,maxZoom:19,attribution:'&copy; 브이월드(국토교통부)'});
 const bases={
-  '위성 사진':L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{maxZoom:19,attribution:'Tiles &copy; Esri'}),
-  '일반 지도':L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}',{maxZoom:19,attribution:'Tiles &copy; Esri'}),
-  'OpenStreetMap':L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; OpenStreetMap contributors'})
+  '브이월드 위성 사진':vw('Satellite','jpeg'),
+  '브이월드 일반 지도':vw('Base','png'),
+  '브이월드 백지도':vw('white','png'),
+  '예비: 위성 사진(Esri)':L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{maxZoom:19,attribution:'Tiles &copy; Esri'}),
+  '예비: OpenStreetMap':L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; OpenStreetMap contributors'})
 };
-const labels=L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}',{maxZoom:19,pane:'overlayPane'});
-bases['위성 사진'].addTo(map);labels.addTo(map);
-let tileErr=0;bases['위성 사진'].on('tileerror',()=>{if(++tileErr===6&&map.hasLayer(bases['위성 사진'])){map.removeLayer(bases['위성 사진']);map.removeLayer(labels);bases['OpenStreetMap'].addTo(map)}});
-L.control.layers(bases,{'지명·경계 표시':labels},{position:'topright',collapsed:true}).addTo(map);
+const FALLBACK={'브이월드 위성 사진':'예비: 위성 사진(Esri)','브이월드 일반 지도':'예비: OpenStreetMap','브이월드 백지도':'예비: OpenStreetMap','예비: 위성 사진(Esri)':'예비: OpenStreetMap'};
+const LABELS={
+  '브이월드 위성 사진':L.tileLayer(`https://api.vworld.kr/req/wmts/1.0.0/${VWORLD_KEY}/Hybrid/{z}/{y}/{x}.png`,{minZoom:6,maxZoom:19,pane:'overlayPane'}),
+  '예비: 위성 사진(Esri)':L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}',{maxZoom:19,pane:'overlayPane'})
+};
+const labels=L.layerGroup().addTo(map);
+const syncLabels=name=>{labels.clearLayers();if(LABELS[name])labels.addLayer(LABELS[name])};
+let cur='브이월드 위성 사진',errs=0,loaded=0;
+bases[cur].addTo(map);syncLabels(cur);
+L.control.layers(bases,{'지명·도로 표시(위성 사진)':labels},{position:'topright',collapsed:true}).addTo(map);
+const toast=msg=>{const el=$('toast');el.textContent=msg;el.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>{el.hidden=true},7000)};
+Object.keys(bases).forEach(k=>{
+  bases[k].on('tileload',()=>{if(k===cur)loaded++});
+  bases[k].on('tileerror',()=>{
+    if(k!==cur)return;
+    errs++;
+    if(errs>=6&&loaded===0&&FALLBACK[cur]){
+      const from=cur,to=FALLBACK[cur];
+      map.removeLayer(bases[from]);cur=to;errs=0;loaded=0;
+      bases[to].addTo(map);syncLabels(to);
+      if(from.startsWith('브이월드'))toast('브이월드 지도를 불러오지 못해 예비 지도로 전환했습니다. (인증키 유효기간·등록 서비스 URL 또는 인터넷 연결을 확인하십시오.)');
+    }
+  });
+});
+map.on('baselayerchange',e=>{cur=e.name;errs=0;loaded=0;syncLabels(cur)});
 const lg=L.control({position:'bottomright'});
 lg.onAdd=()=>{const d=L.DomUtil.create('div','legend');d.innerHTML='<i style="background:#e8742a"></i>점심<br><i style="background:#24408e"></i>저녁<br><i style="background:#7a4fa3"></i>점심·저녁 모두<br><span style="color:#5d6875">숫자: 방문 횟수<br>상호명을 누르면 네이버지도</span>';return d};
 lg.addTo(map);
