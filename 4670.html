@@ -1766,6 +1766,10 @@ var EDU = {
   base:'https://sevendog7.github.io/edu/',
   api:'https://api.github.com/repos/sevendog7/sevendog7.github.io/contents/edu',   // 폴더 파일 목록
   api2:'https://api.github.com/repos/sevendog7/edu/contents',                        // edu가 별도 저장소인 경우
+  tree:'https://api.github.com/repos/sevendog7/sevendog7.github.io/git/trees/HEAD?recursive=1',   // 하위 폴더까지 전체 목록(한 번에)
+  tree2:'https://api.github.com/repos/sevendog7/edu/git/trees/HEAD?recursive=1',
+  raw:'https://raw.githubusercontent.com/sevendog7/sevendog7.github.io/HEAD/edu/',
+  maxFiles:600,      // 한 번에 읽을 문서 수 상한
   ttl:6*60*60*1000   // 색인 보관 시간(6시간)
 };
 var ICONS = {
@@ -1885,31 +1889,60 @@ var ICON_OF = {feature:'star', chatbot:'chat', search:'search', policy:'doc', au
   var TITLE_OF = {};   // 파일명 → 이 페이지의 메뉴 이름
   MENU.forEach(function(m){ if(m.u.indexOf(EDU.base)===0){ var f=m.u.slice(EDU.base.length).split(/[?#]/)[0]; if(!TITLE_OF[f]) TITLE_OF[f]=m.t; } });
 
-  var IDX=null, building=null, KEY='kbs-edu-idx', lastErr='';
+  var IDX=null, building=null, KEY='kbs-edu-idx2', lastErr='';
   try{ var c=JSON.parse(localStorage.getItem(KEY)||'null'); if(c && Date.now()-c.t < EDU.ttl && c.pages && c.pages.length) IDX=c.pages; }catch(e){}
   function status(t){ $('idx-st').textContent=t||''; }
   if(IDX) status('문서 '+IDX.length+'개');
 
-  /* 파일 목록: ① GitHub API(sevendog7.github.io 저장소의 edu 폴더) ② GitHub API(edu 저장소) ③ 이 페이지에 등록된 edu 링크 */
+  /* 파일 목록(하위 폴더 포함): ① GitHub 트리 API로 edu 폴더 전체를 한 번에 ② 안 되면 폴더를 하나씩 내려가며 읽기
+     ③ edu가 별도 저장소인 경우 ④ 이 페이지에 등록된 edu 링크 */
   function getJSON(u){ return fetch(u).then(function(r){ if(!r.ok) throw r.status; return r.json(); }); }
+  function encPath(p){ return p.split('/').map(encodeURIComponent).join('/'); }
   function listFiles(){
     var map={};
     Object.keys(TITLE_OF).forEach(function(f){ if(/\.html?$/i.test(f)) map[f]={name:f, alt:[]}; });
-    function add(arr){
-      (arr||[]).forEach(function(f){
-        if(f.type!=='file' || !/\.html?$/i.test(f.name)) return;
-        var e=map[f.name] || (map[f.name]={name:f.name, alt:[]});
-        if(f.download_url) e.alt.push(f.download_url);
+    function put(path, alt){
+      if(!/\.html?$/i.test(path)) return;
+      if(/(^|\/)(node_modules|\.git|\.github)\//.test(path)) return;
+      var e=map[path] || (map[path]={name:path, alt:[]});
+      if(alt && e.alt.indexOf(alt)<0) e.alt.push(alt);
+    }
+    /* ① 트리 API: 저장소 전체 목록에서 edu/ 아래 html만 */
+    function fromTree(url, prefix, rawBase){
+      return getJSON(url).then(function(d){
+        var n=0;
+        (d.tree||[]).forEach(function(t){
+          if(t.type!=='blob' || t.path.indexOf(prefix)!==0) return;
+          var p=t.path.slice(prefix.length); if(!/\.html?$/i.test(p)) return;
+          put(p, rawBase+encPath(p)); n++;
+        });
+        if(!n) throw 'empty';
       });
     }
-    return getJSON(EDU.api).then(add, function(){ return getJSON(EDU.api2).then(add, function(){}); })
-      .then(function(){ return Object.keys(map).map(function(k){ return map[k]; }); });
+    /* ② 폴더별 목록 API로 하위 폴더를 차례로 내려가며(깊이 5단계까지) */
+    function walk(url, prefix, depth){
+      return getJSON(url).then(function(arr){
+        var subs=[];
+        (arr||[]).forEach(function(f){
+          if(f.type==='file') put(prefix+f.name, f.download_url);
+          else if(f.type==='dir' && depth<5 && !/^(node_modules|\.git|\.github)$/.test(f.name)) subs.push(f);
+        });
+        return Promise.all(subs.map(function(f){ return walk(f.url, prefix+f.name+'/', depth+1).catch(function(){}); }));
+      });
+    }
+    return fromTree(EDU.tree, 'edu/', EDU.raw)
+      .catch(function(){ return walk(EDU.api, '', 0); })
+      .catch(function(){ return fromTree(EDU.tree2, '', 'https://raw.githubusercontent.com/sevendog7/edu/HEAD/'); })
+      .catch(function(){ return walk(EDU.api2, '', 0); })
+      .catch(function(){})
+      .then(function(){ return Object.keys(map).sort().slice(0, EDU.maxFiles).map(function(k){ return map[k]; }); });
   }
   /* 문서 읽기: 누리집 주소 → 원본 파일(raw) → jsDelivr 순으로 시도 */
   function fetchDoc(e){
-    var urls=[EDU.base+e.name].concat(e.alt, [
-      'https://cdn.jsdelivr.net/gh/sevendog7/sevendog7.github.io/edu/'+e.name,
-      'https://cdn.jsdelivr.net/gh/sevendog7/edu/'+e.name
+    var p=encPath(e.name);
+    var urls=[EDU.base+p].concat(e.alt, [
+      'https://cdn.jsdelivr.net/gh/sevendog7/sevendog7.github.io/edu/'+p,
+      'https://cdn.jsdelivr.net/gh/sevendog7/edu/'+p
     ]);
     var i=0;
     function next(){
@@ -2025,7 +2058,7 @@ var ICON_OF = {feature:'star', chatbot:'chat', search:'search', policy:'doc', au
       h+='<span class="n">'+hits.length+'</span></div>';
       if(!hits.length) h+='<div class="empty">edu 문서에서 "'+esc(raw)+'"을(를) 찾지 못했습니다.</div>';
       hits.slice(0,30).forEach(function(x){
-        var url=EDU.base+x.p.f+'#:~:text='+encodeURIComponent(raw.split(/\s+/)[0]);
+        var url=EDU.base+encPath(x.p.f)+'#:~:text='+encodeURIComponent(raw.split(/\s+/)[0]);
         var sn=snippets(x.p.text, toks, 2);
         h+='<a class="doc" href="'+esc(url)+'"'+EXT+'><div class="d-top"><span class="d-title">'+hl(x.p.title,toks)+'</span><span class="d-file">'+esc(x.p.f)+'</span><span class="d-cnt">'+x.cnt+'곳 일치 ↗</span></div>'+
           sn.map(function(s){ return '<div class="d-snip">'+hl(s,toks)+'</div>'; }).join('')+'</a>';
