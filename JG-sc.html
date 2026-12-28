@@ -46,9 +46,25 @@ button{font:inherit;color:inherit}
 .sb-head h1{font-size:1.06rem;font-weight:800;letter-spacing:-.01em;line-height:1.3}
 .sb-head p{font-size:.76rem;color:var(--muted);margin-top:2px}
 .sheet-hint{display:none}
-.sb-link{display:inline-block;margin-top:3px;font-size:.72rem;font-weight:600;color:var(--accent);text-decoration:none}
+.sb-ttl{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.sb-sub{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin-top:2px}
+.sb-sub p{margin-top:0!important}
+.help-btn{display:inline-flex;align-items:center;gap:4px;height:24px;padding:0 9px;border-radius:999px;border:1px solid rgba(34,211,238,.55);background:rgba(34,211,238,.12);color:#cffafe;font-size:.7rem;font-weight:700;cursor:pointer;white-space:nowrap;touch-action:manipulation;flex-shrink:0}
+.help-btn:hover{background:var(--accent);color:var(--accent-ink)}
+.help-btn svg{width:13px;height:13px}
+.sb-link{display:inline-block;font-size:.72rem;font-weight:600;color:var(--accent);text-decoration:none}
 .sb-link:hover{text-decoration:underline}
-.sb-link{touch-action:manipulation;padding:4px 6px;margin-left:-6px}
+.sb-link{touch-action:manipulation;padding:2px 6px;margin-left:-6px}
+.help .m-body{line-height:1.65;font-size:.88rem;color:var(--ink2)}
+.help h3{font-size:.9rem;color:#fff;margin:14px 0 6px;display:flex;align-items:center;gap:8px}
+.help h3:first-child{margin-top:6px}
+.help h3 b{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:6px;background:rgba(34,211,238,.18);color:var(--accent);font-size:.72rem}
+.help ul{margin:0 0 0 20px}
+.help li{margin:2px 0}
+.help kbd{font:600 .72rem ui-monospace,Consolas,monospace;border:1px solid var(--line2);border-radius:4px;padding:1px 5px}
+.help .lg{display:flex;flex-wrap:wrap;gap:4px 14px;margin:4px 0 0}
+.help .lg span{display:inline-flex;align-items:center;gap:5px}
+.help .lg .sv{width:16px;height:16px}
 
 /* 검색 */
 .search{padding:0 16px 12px}
@@ -218,6 +234,8 @@ a.tel:hover,a.web:hover{background:var(--accent);color:var(--accent-ink)}
   .sb-head::before{content:'';display:block;width:42px;height:5px;border-radius:3px;background:#475569;margin:0 auto 6px}
   .brand-mark{display:none}
   .sb-head h1{font-size:.96rem;text-align:center} .sb-head p{display:none}
+  .sb-ttl{justify-content:center}
+  .sb-sub{justify-content:center}
   .sb-link{display:block;text-align:center;margin-top:1px}
   .sheet-hint{display:block;text-align:center;font-size:.72rem;color:var(--muted);margin-top:3px}
   #app.map-only #mapWrap{height:auto;flex:1 1 auto}
@@ -241,9 +259,8 @@ a.tel:hover,a.web:hover{background:var(--accent);color:var(--accent-ink)}
     <div class="sb-head">
       <div class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#22d3ee" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.6"/></svg></div>
       <div class="sb-title">
-        <h1>전남광주통합특별시 학교 현황 지도</h1>
-        <p>학교 · 교육행정기관 위치 찾기 (byST)</p>
-        <a class="sb-link" href="https://sevendog7.github.io/edu/school-corp.html" target="_blank" rel="noopener">학교법인별 검색 ↗</a>
+        <div class="sb-ttl"><h1>전남광주통합특별시 학교 현황 지도</h1><button type="button" class="help-btn" id="btnHelp" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg>사용법</button></div>
+        <div class="sb-sub"><p>학교 · 교육행정기관 위치 찾기 (byST)</p><a class="sb-link" href="https://sevendog7.github.io/edu/school-corp.html" target="_blank" rel="noopener">학교법인별 검색 ↗</a></div>
         <div class="sheet-hint" id="sheetHint">▼ 아래로 밀면 지도만 크게 보기</div>
       </div>
     </div>
@@ -308,6 +325,48 @@ a.tel:hover,a.web:hover{background:var(--accent);color:var(--accent-ink)}
   </div>
 </div>
 
+<!-- 사용법 -->
+<div class="modal-ov help" id="helpOv">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="helpTtl">
+    <div class="m-head">
+      <div class="m-title"><span class="sv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg></span><span id="helpTtl">학교 현황 지도 사용법</span></div>
+      <button class="x" data-close="helpOv" aria-label="닫기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </div>
+    <div class="m-body">
+      <h3><b>1</b>검색</h3>
+      <ul>
+        <li>검색창에 학교명이나 기관명 일부를 넣으면 지역과 관계없이 바로 찾습니다(예: 각화, 교육지원청).</li>
+        <li>PC에서는 <kbd>/</kbd> 키를 누르면 검색창으로 바로 이동합니다. 오른쪽 ✕ 단추로 검색어를 지웁니다.</li>
+        <li>사립학교는 학교명 뒤에 학교법인명이 함께 나옵니다. 법인별로 보려면 위쪽 '학교법인별 검색'을 누릅니다.</li>
+      </ul>
+      <h3><b>2</b>표시 조건</h3>
+      <ul>
+        <li>'표시 조건'을 누르면 설립(국립·공립·사립), 학교급, 기관 단추가 펼쳐집니다.</li>
+        <li>설립·기관 단추는 눌러서 켜고 끕니다. 학교급은 하나를 고르면 그 학교급만 보입니다.</li>
+      </ul>
+      <h3><b>3</b>지도 연동</h3>
+      <ul>
+        <li>지도의 시·군·구 뱃지(학교 수)나 '시·군·구 버튼 펼치기'에서 지역을 고르면 그 지역 학교만 지도와 목록에 나옵니다.</li>
+        <li>목록에서 학교·기관을 누르면 지도가 그 위치로 이동하고 상세 창이 열립니다. 지도의 표지를 눌러도 같습니다.</li>
+        <li>지도를 크게 확대하면 학교·기관 이름이 표지 옆에 항상 보입니다.</li>
+        <li>'전체 지도 보기'를 누르면 통합특별시 전역으로 돌아갑니다. 지도 오른쪽 위 단추로 위성 사진과 일반 지도를 바꿉니다.</li>
+      </ul>
+      <h3><b>4</b>상세 창과 카카오맵 연결</h3>
+      <ul>
+        <li>상세 창에서 주소, 학급·학생수, 대표 연락처, 홈페이지를 봅니다. 휴대전화에서는 전화번호를 누르면 바로 전화가 걸립니다.</li>
+        <li>'카카오맵'을 누르면 카카오맵에서 그 위치를 엽니다. '길찾기'를 누르면 그곳을 도착지로 한 길찾기 화면이 열리고, 카카오맵 앱이 있으면 앱으로 열릴 수 있습니다.</li>
+        <li>홈페이지는 창을 열 때 나이스 자료에서 찾아 연결합니다. 병설유치원은 본교 홈페이지로 연결합니다.</li>
+      </ul>
+      <h3><b>5</b>표지 보는 법</h3>
+      <div class="lg" id="helpLegend"></div>
+      <h3><b>6</b>휴대전화에서</h3>
+      <ul>
+        <li>제목 부분을 아래로 밀거나 가볍게 누르면 지도만 크게 보고, 다시 누르거나 위로 밀면 검색 화면이 열립니다.</li>
+        <li>목록에서 학교를 누르면 자동으로 지도 화면으로 바뀝니다.</li>
+      </ul>
+    </div>
+  </div>
+</div>
 
 <div class="toast" id="toast"></div>
 
@@ -1104,9 +1163,17 @@ function bindUI(){
   $('q').addEventListener('input', e => { $('btnQClear').disabled = !e.target.value; clearTimeout(qt); qt = setTimeout(() => { state.query = e.target.value; render(); }, 150); });
   $('btnQClear').addEventListener('click', () => { clearTimeout(qt); $('q').value = ''; state.query = ''; $('btnQClear').disabled = true; render(); $('q').focus(); });
   document.querySelectorAll('[data-close]').forEach(b => b.addEventListener('click', () => $(b.dataset.close).classList.remove('on')));
-  ['schoolOv'].forEach(id => $(id).addEventListener('click', e => { if (e.target.id === id) $(id).classList.remove('on'); }));
+  $('btnHelp').addEventListener('click', () => {
+    const g = '#cbd5e1';
+    $('helpLegend').innerHTML = `<span>${badge('', 'national', g)}국립</span><span>${badge('', 'public', g)}공립</span><span>${badge('', 'private', g)}사립</span>` +
+      LEVELS.map(l => `<span>${badge(l, 'public')}${l}</span>`).join('') +
+      `<span>${star('청사')}청사</span><span>${star('지원청')}교육지원청</span><span>${star('직속기관')}직속기관</span><span>${star('분원')}분원</span><span>${star('도서관')}도서관</span>`;
+    $('helpOv').classList.add('on');
+    setTimeout(() => document.querySelector('#helpOv .x').focus(), 30);
+  });
+  ['schoolOv', 'helpOv'].forEach(id => $(id).addEventListener('click', e => { if (e.target.id === id) $(id).classList.remove('on'); }));
   document.addEventListener('keydown', e => {
-    if (e.key === 'Escape') $('schoolOv').classList.remove('on');
+    if (e.key === 'Escape'){ $('schoolOv').classList.remove('on'); $('helpOv').classList.remove('on'); }
     /* '/' 키로 검색창 바로 이동 */
     if (e.key === '/' && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)){ e.preventDefault(); $('q').focus(); }
   });
@@ -1131,7 +1198,7 @@ function setSheet(collapsed){
 function bindSheet(){
   const head = document.querySelector('.sb-head');
   let y0 = null, t0 = 0;
-  head.addEventListener('touchstart', e => { if (e.target.closest('a')) { y0 = null; return; } y0 = e.touches[0].clientY; t0 = Date.now(); }, {passive:true});
+  head.addEventListener('touchstart', e => { if (e.target.closest('a, button')) { y0 = null; return; } y0 = e.touches[0].clientY; t0 = Date.now(); }, {passive:true});
   head.addEventListener('touchmove', e => { if (y0 != null) e.preventDefault(); }, {passive:false});
   head.addEventListener('touchend', e => {
     if (y0 == null || !isMobile()) { y0 = null; return; }
