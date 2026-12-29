@@ -348,7 +348,7 @@ a.tel:hover,a.web:hover{background:var(--accent);color:var(--accent-ink)}
       <ul>
         <li>지도의 시·군·구 뱃지(학교 수)나 '시·군·구 버튼 펼치기'에서 지역을 고르면 그 지역 학교만 지도와 목록에 나옵니다.</li>
         <li>목록에서 학교·기관을 누르면 지도가 그 위치로 이동하고 상세 창이 열립니다. 지도의 표지를 눌러도 같습니다.</li>
-        <li>지도를 크게 확대하면 학교·기관 이름이 표지 옆에 항상 보입니다.</li>
+        <li>시·군·구를 고르지 않아도 지도를 어느 정도 확대하면 화면 안의 학교 표지가 바로 나타납니다. 더 크게 확대하면 학교·기관 이름이 표지 옆에 항상 보입니다.</li>
         <li>'전체 지도 보기'를 누르면 통합특별시 전역으로 돌아갑니다. 지도 오른쪽 위 단추로 위성 사진과 일반 지도를 바꿉니다.</li>
       </ul>
       <h3><b>4</b>상세 창과 카카오맵 연결</h3>
@@ -388,7 +388,8 @@ const LEVEL_MARK = {'유치원':'유','초등학교':'초','중학교':'중','�
 const LEVEL_SHAPE = {'유치원':' kg','특수학교':' sp'};
 /* 브이월드(국토교통부 공간정보 오픈플랫폼) 인증키 — 만료·재발급 시 이 값만 바꾸면 됨 */
 const VWORLD_KEY = '2F506906-1B8B-493D-851A-6355C87B1644';
-const LABEL_ZOOM = 14;   /* 이 배율 이상 확대하면 학교명이 항상 보임 */
+const LABEL_ZOOM = 14;
+const SCHOOL_ZOOM = 12;  /* 시·군·구를 고르지 않아도 이 배율 이상 확대하면 화면 안의 학교 표지를 표시 */   /* 이 배율 이상 확대하면 학교명이 항상 보임 */
 const LEVEL_COLOR = {'유치원':'#db2777','초등학교':'#059669','중학교':'#2563eb','고등학교':'#ea580c','특수학교':'#7c3aed','각종학교':'#0891b2'};
 /* 모양=설립구분, 색=학교급, 글자=학교급 */
 function badge(level, typeClass, color){
@@ -852,6 +853,8 @@ function initMap(){
   map.on('baselayerchange', e => { cur = e.name; errs = 0; loaded = 0; syncLabels(cur); });
   canvasRenderer = L.canvas({padding:0.3});
   map.on('zoomend', () => applyLabels(false));
+  /* 전체 지도 상태에서 확대·이동하면 뱃지 ↔ 학교 표지 전환, 화면 안 학교만 다시 그림 */
+  map.on('moveend', () => { if (!state.district && lastMap) drawOverview(); });
   badgeLayer = L.layerGroup().addTo(map);
   markerLayer = L.layerGroup().addTo(map);
   instLayer = L.layerGroup().addTo(map);
@@ -869,8 +872,40 @@ function fitDistrict(d){
   if (pts.length === 1) map.setView(pts[0], 14);
   else if (pts.length) map.fitBounds(pts, {padding:[40, 40], maxZoom:15});
 }
+let lastMap = null;
+function addSchoolMarkers(list){
+  list.forEach(s => {
+    const m = L.marker([s.lat, s.lng], {icon: L.divIcon({className:'s-icon', iconSize:[24,24], iconAnchor:[12,12], html: badge(s.level, TYPE_CLASS[s.type])}), title: dispName(s)})
+      .on('click', () => openModal(s));
+    m._school = s;
+    markerLayer.addLayer(m); markerByUid.set(s.uid, m);
+  });
+}
+/* 전체 지도(시·군·구 미선택): 낮은 배율은 시·군·구 뱃지, SCHOOL_ZOOM 이상은 화면 안 학교 표지 */
+function drawOverview(){
+  const {scope, distCounts} = lastMap;
+  badgeLayer.clearLayers(); markerLayer.clearLayers(); markerByUid.clear();
+  const near = map.getZoom() >= SCHOOL_ZOOM;
+  $('map').classList.toggle('in-district', near);
+  if (near){
+    const b = map.getBounds().pad(0.25);
+    addSchoolMarkers(scope.filter(s => s.lat != null && b.contains([s.lat, s.lng])));
+  } else {
+    for (const d of DISTRICTS){
+      const pts = state.schools.filter(s => s.district === d && s.lat != null);
+      if (!pts.length) continue;
+      const lat = pts.reduce((a, s) => a + s.lat, 0) / pts.length, lng = pts.reduce((a, s) => a + s.lng, 0) / pts.length;
+      const label = d.replace('광주 ', '');
+      L.marker([lat, lng], {zIndexOffset:5000, icon: L.divIcon({className:'d-icon', iconSize:[0, 0],
+        html:`<div class="d-badge" title="${esc(d)}">${esc(label)}<span>${distCounts[d] || 0}</span></div>`})})
+        .on('click', () => selectDistrict(d)).addTo(badgeLayer);
+    }
+  }
+  applyLabels(true);
+}
 function renderMap(scope, distCounts, insts){
   if (!map) return;
+  lastMap = {scope, distCounts};
   badgeLayer.clearLayers(); markerLayer.clearLayers(); markerByUid.clear();
   instLayer.clearLayers(); instMarkers.length = 0;
   $('map').classList.toggle('in-district', !!state.district);
@@ -881,26 +916,8 @@ function renderMap(scope, distCounts, insts){
       .on('click', () => openInstModal(o));
     m._inst = o; instLayer.addLayer(m); instMarkers.push(m);
   });
-  if (!state.district){
-    for (const d of DISTRICTS){
-      const pts = state.schools.filter(s => s.district === d && s.lat != null);
-      if (!pts.length) continue;
-      const lat = pts.reduce((a, s) => a + s.lat, 0) / pts.length, lng = pts.reduce((a, s) => a + s.lng, 0) / pts.length;
-      const label = d.replace('광주 ', '');
-      L.marker([lat, lng], {zIndexOffset:5000, icon: L.divIcon({className:'d-icon', iconSize:[0, 0],
-        html:`<div class="d-badge" title="${esc(d)}">${esc(label)}<span>${distCounts[d] || 0}</span></div>`})})
-        .on('click', () => selectDistrict(d)).addTo(badgeLayer);
-    }
-    applyLabels(true);
-  } else {
-    scope.filter(s => s.lat != null).forEach(s => {
-      const m = L.marker([s.lat, s.lng], {icon: L.divIcon({className:'s-icon', iconSize:[24,24], iconAnchor:[12,12], html: badge(s.level, TYPE_CLASS[s.type])}), title: dispName(s)})
-        .on('click', () => openModal(s));
-      m._school = s;
-      markerLayer.addLayer(m); markerByUid.set(s.uid, m);
-    });
-    applyLabels(true);
-  }
+  if (!state.district) drawOverview();
+  else { addSchoolMarkers(scope.filter(s => s.lat != null)); applyLabels(true); }
 }
 /* 확대 배율에 따라 학교명 상시 표시 / 마우스 올릴 때만 표시 전환 */
 let labelsOn = null;
@@ -969,7 +986,7 @@ function render(){
   const onMap = scope.filter(s => s.lat != null).length;
   $('hint').textContent = state.district
     ? `${state.district} · 지도 표시 ${onMap}개교 — 학교 점이나 목록의 학교명을 클릭하면 상세정보가 열립니다.`
-    : '시·군·구 뱃지를 누르면 해당 지역 학교가 표시됩니다 · 별은 교육행정기관';
+    : '시·군·구 뱃지를 누르거나 지도를 크게 확대하면 학교가 표시됩니다 · 별은 교육행정기관';
 
   $('emptyState').classList.toggle('on', !state.schools.length);
 
