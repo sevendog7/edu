@@ -1237,6 +1237,82 @@ function setView(v){ try{ if(v==='pc') localStorage.setItem('kbs-view','pc'); el
   html.pcview .view-mo{ display:inline-flex; align-items:center; position:fixed; right:24px; bottom:24px; z-index:200; height:96px; padding:0 40px; border:0; border-radius:999px;
     background:#141414; color:#eef25a; font-size:38px; font-weight:800; box-shadow:0 12px 30px rgba(0,0,0,.4); }
   @media (prefers-color-scheme:dark){ html.lite .view-pc, html.pcview .view-mo{ background:#eef25a; color:#141414; } }
+  /* =====================================================================
+     휴대전화 앱 화면(html.lite) — 업무용 앱 구성
+     ① 주요자료(아이콘 격자) ② 바로가기(목록) ③ 업무메뉴(펼침 목록) ④ 소식
+     원래 PC 화면 구조(.main)는 숨기고, 업무메뉴·소식은 그대로 옮겨 와서 씀
+     ===================================================================== */
+  html.lite{ --a-bg:#f2f4f8; --a-card:#ffffff; --a-ink:#141a24; --a-sub:#5b6472; --a-line:#e6e9ef; --a-pri:#1e4fb4; --a-pri-ink:#ffffff; --a-soft:#eef3fc; --a-red:#c8352a; --a-green:#1d8a52; }
+  @media (prefers-color-scheme:dark){ html.lite{ --a-bg:#0d0f13; --a-card:#171a20; --a-ink:#eef1f6; --a-sub:#a3abb8; --a-line:#262a33; --a-pri:#7aa7ff; --a-pri-ink:#0d0f13; --a-soft:#1c2433; --a-red:#ff8a7e; --a-green:#5fd39a; } }
+  html.lite body{ background:var(--a-bg) !important; color:var(--a-ink); font-family:"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif; -webkit-text-size-adjust:100%; }
+  html.lite .main, html.lite .tabbar{ display:none !important; }
+  #mapp{ display:none; }
+  html.lite #mapp{ display:block; padding-bottom:calc(84px + env(safe-area-inset-bottom)); }
+  /* 상단 앱 막대 */
+  .ma-bar{ position:sticky; top:0; z-index:20; display:flex; align-items:center; gap:10px; padding:calc(10px + env(safe-area-inset-top)) 16px 10px; background:var(--a-bg); }
+  .ma-bar.scrolled{ box-shadow:0 1px 0 var(--a-line); }
+  .ma-ttl{ flex:1; min-width:0; }
+  .ma-ttl b{ display:block; font-size:20px; font-weight:800; letter-spacing:-.03em; color:var(--a-ink); }
+  .ma-ttl small{ display:block; font-size:12.5px; color:var(--a-sub); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  html.lite .ma-bar .view-pc{ position:static; display:inline-flex; align-items:center; gap:6px; flex:none; height:40px; padding:0 14px; border:1px solid var(--a-line); border-radius:12px; background:var(--a-card); color:var(--a-ink); font-size:13.5px; font-weight:700; }
+  .ma-bar .view-pc svg{ width:18px; height:18px; }
+  /* 카드형 구역 */
+  .ma-sec{ margin:0 12px 12px; padding:16px; border-radius:20px; background:var(--a-card); scroll-margin-top:72px; }
+  .ma-h{ display:flex; align-items:baseline; gap:8px; margin:0 2px 14px; font-size:17px; font-weight:800; letter-spacing:-.02em; color:var(--a-ink); }
+  .ma-h small{ font-size:12.5px; font-weight:600; color:var(--a-sub); }
+  /* ① 주요자료: 4칸 아이콘 격자 */
+  .ma-grid{ display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:14px 4px; }
+  .ma-grid a{ display:flex; flex-direction:column; align-items:center; gap:7px; min-height:80px; padding:4px 0; border-radius:14px; color:var(--a-ink); text-align:center; -webkit-tap-highlight-color:transparent; }
+  .ma-grid a i{ display:grid; place-items:center; width:48px; height:48px; border-radius:15px; background:var(--c); color:#fff; transition:transform .12s; }
+  .ma-grid a i svg{ width:24px; height:24px; }
+  .ma-grid a span{ max-width:100%; font-size:13px; font-weight:600; line-height:1.3; letter-spacing:-.04em; word-break:keep-all; }
+  .ma-grid a:active i{ transform:scale(.92); }
+  /* ② 바로가기: 2칸 목록 */
+  .ma-list{ display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+  .ma-list a{ display:flex; align-items:center; gap:10px; min-height:56px; padding:8px 10px; border-radius:14px; background:var(--a-soft); color:var(--a-ink); -webkit-tap-highlight-color:transparent; transition:background .12s; }
+  .ma-list a i{ flex:none; display:grid; place-items:center; width:36px; height:36px; border-radius:11px; background:var(--a-card); color:var(--a-pri); }
+  .ma-list a i svg{ width:20px; height:20px; }
+  .ma-list a span{ min-width:0; font-size:14.5px; font-weight:700; line-height:1.3; letter-spacing:-.03em; word-break:keep-all; }
+  .ma-list a:active{ background:var(--a-line); }
+  .ma-list a.wide{ grid-column:1 / -1; }
+  /* ③ 업무메뉴: 기존 메뉴를 펼침 목록으로 */
+  #mapp .nav{ display:flex !important; position:static; flex-direction:column; align-items:stretch; gap:0; padding:0; margin:0; max-height:none; overflow:visible; background:none; border:0; box-shadow:none; }
+  #mapp .nav::before{ display:none !important; }
+  #mapp .dd{ position:static; }
+  #mapp .dd + .dd{ border-top:1px solid var(--a-line); }
+  #mapp .dd-btn{ display:flex; align-items:center; gap:12px; width:100%; height:54px; padding:0 4px; border:0; border-radius:0; background:none !important; box-shadow:none !important; color:var(--a-ink) !important; font-size:16px; font-weight:700; }
+  #mapp .dd-btn svg{ width:20px; height:20px; color:var(--a-sub) !important; }
+  #mapp .dd-btn .chev{ margin-left:auto; width:12px; height:12px; transform:none !important; transition:transform .2s; }
+  #mapp .dd.open .dd-btn{ color:var(--a-pri) !important; }
+  #mapp .dd.open .dd-btn svg{ color:var(--a-pri) !important; }
+  #mapp .dd.open .dd-btn .chev{ transform:rotate(180deg) !important; }
+  #mapp .dd-panel{ position:static !important; display:none; width:auto !important; padding:2px 0 14px; margin:0; background:none !important; border:0; box-shadow:none !important; opacity:1; visibility:visible; transform:none !important; transition:none; backdrop-filter:none; -webkit-backdrop-filter:none; }
+  #mapp .dd.open .dd-panel{ display:block; }
+  #mapp .dd-head, #mapp .dd-more, #mapp .dd-panel::before{ display:none !important; }
+  #mapp .dd-grid{ display:grid; grid-template-columns:1fr 1fr; gap:6px; }
+  #mapp .dd-grid a, #mapp .dd-grid a:hover{ display:flex; align-items:center; gap:8px; min-height:48px; padding:8px 10px; border-radius:12px; background:var(--a-soft) !important; color:var(--a-ink) !important; box-shadow:none !important; font-size:14.5px; font-weight:600; line-height:1.3; word-break:keep-all; }
+  #mapp .dd-grid a i{ flex:none; width:24px; height:20px; display:grid; place-items:center; border-radius:6px; background:var(--a-card) !important; color:var(--a-sub) !important; font:600 10.5px/1 system-ui,sans-serif; }
+  #mapp .dd-grid a:active{ background:var(--a-line) !important; }
+  /* ④ 소식 */
+  #mapp .p-news{ display:block; padding:0 !important; margin:0; background:none !important; border:0 !important; box-shadow:none !important; border-radius:0; backdrop-filter:none; -webkit-backdrop-filter:none; }
+  #mapp .news-line{ display:grid; grid-template-columns:62px minmax(0,1fr) auto; grid-template-areas:"b t t" "b s m"; align-items:start; gap:4px 8px; min-height:0; padding:14px 0; }
+  #mapp .news-line + .news-line{ border-top:1px solid var(--a-line); }
+  #mapp .news-badge{ grid-area:b; justify-self:start; min-width:0; margin-top:1px; padding:3px 8px; border-radius:8px; font-size:12.5px; font-weight:700; line-height:1.3; box-shadow:none !important; background:var(--a-soft) !important; color:var(--a-pri) !important; }
+  #mapp .news-badge:not(.latest):not(.region):not(.moe):not(.jg){ background:var(--a-red) !important; color:#fff !important; }
+  #mapp .news-badge.jg2{ color:var(--a-green) !important; }
+  #mapp a.news-title{ grid-area:t; font-size:15.5px; font-weight:600; line-height:1.5; color:var(--a-ink); -webkit-line-clamp:2; text-decoration:none; }
+  #mapp .news-empty{ color:var(--a-sub) !important; font-weight:500 !important; }
+  #mapp .news-src{ grid-area:s; display:block; font-size:12.5px; color:var(--a-sub); }
+  #mapp .news-time{ grid-area:m; display:block; font-size:12.5px; color:var(--a-sub); font-variant-numeric:tabular-nums; }
+  #mapp .news-ctrl{ display:none; }
+  /* 아래 탭 막대 */
+  .ma-tab{ position:fixed; left:0; right:0; bottom:0; z-index:30; display:grid; grid-template-columns:repeat(4,1fr); padding:6px 8px calc(6px + env(safe-area-inset-bottom)); background:var(--a-card); box-shadow:0 -1px 0 var(--a-line); }
+  .ma-tab a{ display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3px; min-height:52px; border-radius:12px; color:var(--a-sub); font-size:12px; font-weight:600; -webkit-tap-highlight-color:transparent; }
+  .ma-tab a svg{ width:23px; height:23px; }
+  .ma-tab a.on{ color:var(--a-pri); }
+  .ma-tab a.on svg{ stroke-width:2.2; }
+  #mapp a:focus-visible, #mapp button:focus-visible{ outline:3px solid var(--a-pri); outline-offset:2px; }
+  @media (prefers-reduced-motion:reduce){ #mapp *{ transition:none !important; } }
   @media (prefers-reduced-motion:reduce){ *{ transition:none !important; animation:none !important; } html{ scroll-behavior:auto; } }
   /* 교육여건 추이 위젯은 PC 설정과 관계없이 움직임 유지 */
   @media (prefers-reduced-motion:reduce){
@@ -1714,7 +1790,6 @@ var SECTIONS = [
     ['식당이용현황','https://sevendog7.github.io/edu/bop.html'],    
     ['자치법규','https://sevendog7.github.io/edu/law.html'],
     ['학교검색','https://sevendog7.github.io/edu/JG-sc.html'],
-    ['학교법인','https://sevendog7.github.io/edu/school-corp.html'],    
     ['어린이집검색(광주)','https://sevendog7.github.io/edu/jgai.html'],
     ['관사폐교현황','https://sevendog7.github.io/edu/gwansa.html'],
     ['예산편성지침','https://sevendog7.github.io/edu/budget.html'],
@@ -2938,5 +3013,100 @@ var REPORTS = [["2027-01-05", "광주", "14:00", "14:50", "홍보담당관"], ["
 })();
 </script>
 <button type="button" class="view-btn view-mo" onclick="setView('mobile')">휴대전화 화면으로</button>
+<script>
+/* ===== 휴대전화 앱 화면 구성: 주요자료 → 바로가기 → 업무메뉴 → 소식 =====
+   항목 주소는 위쪽 메뉴 자료(QUICK·SECTIONS·KEYLINKS)에서 이름으로 찾아 씀(메뉴 주소를 고치면 함께 바뀜) */
+var M_MAIN = [ // [화면 이름, 메뉴에서 찾을 이름들, 아이콘, 색]
+  ['직원&분장검색', ['직원&분장검색'], 'person', '#1e4fb4'],
+  ['학교검색', ['학교검색'], 'school', '#0f7b6c'],
+  ['2027본예산', ['2027본예산','27 본예산'], 'coin', '#c77700'],
+  ['예산편성지침', ['예산편성지침'], 'wallet', '#8a5a00'],
+  ['주요업무', ['27주요업무','2027주요업무'], 'flag', '#3a4aa8'],
+  ['공약사업', ['공약사업'], 'target', '#c24a1a'],
+  ['의회일정', ['27의회일정'], 'cal', '#5b6fd6'],
+  ['의원현황', ['의원현황'], 'people', '#2e7d8c']
+];
+var M_LINK = [
+  ['2027 신년사', ['2027신년사'], 'mic'],
+  ['식단표', ['식단표'], 'meal'],
+  ['지방공무원 복무', ['지방공무원 복무'], 'badge'],
+  ['자치법규', ['자치법규'], 'scale'],
+  ['교육청', ['교육청누리집'], 'building'],
+  ['교육감', ['교육감에게 바란다'], 'user'],
+  ['공직선거법', ['공직선거법'], 'vote'],
+  ['업무추진비', ['업무추진비'], 'receipt']
+];
+(function(){
+  if(!LITE) return;
+  var P={
+    person:'<circle cx="11" cy="8" r="3.6"/><path d="M4 20c.7-3.6 3.4-5.8 7-5.8 1.4 0 2.6.3 3.6.9"/><circle cx="17.5" cy="17.5" r="2.6"/><path d="M19.5 19.5l2 2"/>',
+    school:'<path d="M3 10l9-5 9 5-9 5z"/><path d="M7 12.2V17c1.4 1.3 3 2 5 2s3.6-.7 5-2v-4.8M21 10v5"/>',
+    coin:'<ellipse cx="12" cy="6.5" rx="7" ry="2.8"/><path d="M5 6.5v5c0 1.5 3.1 2.8 7 2.8s7-1.3 7-2.8v-5M5 11.5v5c0 1.5 3.1 2.8 7 2.8s7-1.3 7-2.8v-5"/>',
+    meal:'<path d="M7 3v7a2 2 0 0 0 2 2v9M11 3v7a2 2 0 0 1-2 2M17 21V3c-2 1.5-3 4-3 7v3h3"/>',
+    flag:'<path d="M6 21V4M6 4h11l-2 4 2 4H6"/>',
+    target:'<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/>',
+    cal:'<rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M8.5 3v4M15.5 3v4M8 14h3"/>',
+    people:'<circle cx="9" cy="8" r="3.2"/><path d="M3 19.5c.6-3.3 3-5.2 6-5.2s5.4 1.9 6 5.2"/><circle cx="17" cy="9" r="2.6"/><path d="M16.5 14.4c2.4.2 4 1.8 4.5 4.6"/>',
+    mic:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"/>',
+    grid:'<rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/>',
+    link:'<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>',
+    menu:'<path d="M4 7h16M4 12h16M4 17h16"/>',
+    news:'<rect x="4" y="5" width="13" height="15" rx="2"/><path d="M17 9h3v9a2 2 0 0 1-2 2M8 9h5M8 13h5M8 16h3"/>',
+    pc:'<rect x="3" y="4.5" width="18" height="12" rx="2"/><path d="M8.5 20h7M12 16.5V20"/>'
+  };
+  function ic(n){ var p=P[n] || (window.ICONS && ICONS[n]) || P.link; return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+p+'</svg>'; }
+  function esc(t){ return String(t).replace(/[&<>"]/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+  /* 이름 → 주소: 바로가기 8개, 업무 메뉴 전체, 주요 자료에서 찾음 */
+  var POOL=[]; (window.QUICK||[]).forEach(function(q){ POOL.push(q); });
+  (window.SECTIONS||[]).forEach(function(sec){ sec.items.forEach(function(it){ POOL.push(it); }); });
+  (window.KEYLINKS||[]).forEach(function(k){ POOL.push(k); });
+  function url(names){ for(var i=0;i<names.length;i++){ for(var j=0;j<POOL.length;j++){ if(POOL[j][0]===names[i]) return POOL[j][1]; } } return ''; }
+  function card(id, title, sub){ var s=document.createElement('section'); s.className='ma-sec'; s.id=id; s.innerHTML='<h2 class="ma-h">'+title+(sub?'<small>'+sub+'</small>':'')+'</h2>'; return s; }
+
+  var app=document.createElement('div'); app.id='mapp';
+  /* 상단 막대 */
+  var bar=document.createElement('header'); bar.className='ma-bar';
+  bar.innerHTML='<div class="ma-ttl"><b>K-교육특별시 비서실</b><small>UBUNTU·4670 · 전남광주통합특별시교육청</small></div>';
+  var pcb=document.querySelector('.view-pc'); if(pcb){ pcb.innerHTML=ic('pc')+'PC화면'; pcb.setAttribute('aria-label','PC화면으로 보기'); bar.appendChild(pcb); }
+  app.appendChild(bar);
+  /* ① 주요자료 */
+  var s1=card('m-main','주요자료'), g=document.createElement('div'); g.className='ma-grid';
+  M_MAIN.forEach(function(m){ var u=url(m[1]); if(!u) return;
+    g.insertAdjacentHTML('beforeend','<a href="'+esc(u)+'" target="_blank" rel="noopener" style="--c:'+m[3]+'"><i>'+ic(m[2])+'</i><span>'+esc(m[0])+'</span></a>'); });
+  s1.appendChild(g); app.appendChild(s1);
+  /* ② 바로가기 */
+  var s2=card('m-link','바로가기'), l=document.createElement('div'); l.className='ma-list'; var n=0;
+  M_LINK.forEach(function(m){ var u=url(m[1]); if(!u) return; n++;
+    l.insertAdjacentHTML('beforeend','<a href="'+esc(u)+'" target="_blank" rel="noopener"><i>'+ic(m[2])+'</i><span>'+esc(m[0])+'</span></a>'); });
+  if(n%2) l.lastElementChild.classList.add('wide');
+  s2.appendChild(l); app.appendChild(s2);
+  /* ③ 업무메뉴: 기존 메뉴(링크·하위 도구 그대로)를 옮겨 옴 */
+  var s3=card('m-menu','업무메뉴','누르면 세부 도구가 열립니다'), nav=document.getElementById('nav');
+  if(nav){ s3.appendChild(nav); }
+  app.appendChild(s3);
+  /* ④ 소식: 기존 뉴스 5줄을 옮겨 옴(자동 갱신 그대로) */
+  var s4=card('m-news','소식','6초마다 다음 기사'), news=document.querySelector('.p-news');
+  [['news-line','뉴시스'],['local-line','뉴시스 · 전남광주'],['moe-line','교육부 보도자료'],['jg-line','전남광주교육 통 · 본청'],['jg2-line','전남광주교육 통 · 기관·학교']].forEach(function(x){
+    var e=document.getElementById(x[0]), sp=e&&e.querySelector('.news-src'); if(sp) sp.textContent=x[1]; });
+  if(news){ s4.appendChild(news); }
+  app.appendChild(s4);
+  /* 아래 탭 막대 */
+  var tab=document.createElement('nav'); tab.className='ma-tab'; tab.setAttribute('aria-label','구역 이동');
+  [['m-main','주요자료','grid'],['m-link','바로가기','link'],['m-menu','업무메뉴','menu'],['m-news','소식','news']].forEach(function(t,i){
+    tab.insertAdjacentHTML('beforeend','<a href="#'+t[0]+'" data-t="'+t[0]+'"'+(i?'':' class="on" aria-current="true"')+'>'+ic(t[2])+'<span>'+t[1]+'</span></a>'); });
+  app.appendChild(tab);
+  (document.querySelector('.app')||document.body).appendChild(app);
+  /* 탭: 해당 구역으로 이동, 화면 위치에 따라 선택 표시 */
+  var tabs=[].slice.call(tab.querySelectorAll('a'));
+  function mark(id){ tabs.forEach(function(a){ var on=a.getAttribute('data-t')===id; a.classList.toggle('on',on); if(on) a.setAttribute('aria-current','true'); else a.removeAttribute('aria-current'); }); }
+  tab.addEventListener('click',function(e){ var a=e.target.closest('a'); if(!a) return; e.preventDefault(); e.stopPropagation();
+    var t=document.getElementById(a.getAttribute('data-t')); if(t){ t.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth', block:'start'}); mark(t.id); } });
+  var secs=[s1,s2,s3,s4], tm=null;
+  window.addEventListener('scroll',function(){ bar.classList.toggle('scrolled', scrollY>4); clearTimeout(tm); tm=setTimeout(function(){
+    var cur=secs[0]; secs.forEach(function(s){ if(s.getBoundingClientRect().top < innerHeight*0.4) cur=s; });
+    if(innerHeight+scrollY >= document.documentElement.scrollHeight-4) cur=secs[secs.length-1];
+    mark(cur.id); },60); },{passive:true});
+})();
+</script>
 </body>
 </html>
