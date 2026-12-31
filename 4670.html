@@ -1352,9 +1352,9 @@ function setView(v){ try{ if(v==='pc') localStorage.setItem('kbs-view','pc'); el
 .stage{ display:contents; }
 @media (min-width:761px) and (min-height:501px), (min-width:761px) and (pointer:fine){
   html:not(.lite){
-    --bg:#f5f6f7; --ink:#15181d; --ink-2:#3b414b; --mute:#646b77; --faint:#6f7683; --line:#d9dce1;
+    --bg:#f6f7f8; --surf:#fff; --soft:#f3f5f7; --tint:#edf2fe; --stg:#eceef1; --bd:#b9bfc8; --ring:#c3c8cf; --rim:#dfe3e7; --face:#fff; --fill:#1f55e0; --ink:#15181d; --ink-2:#3b414b; --mute:#646b77; --faint:#6f7683; --line:#d9dce1;
     --panel:#fff; --card:#eff1f3; --card-h:#e5e8ec; --dark:#15181d; --on-dark:#fff;
-    --blue:#1f55e0; --lime:#1f55e0; --gloss:#1f55e0; --gloss-ink:#fff; --gloss-mute:rgba(255,255,255,.75); --gloss-tile:rgba(255,255,255,.18); --gloss-line:transparent; --gloss-shadow:none;
+    --blue:#1f55e0; --lime:#1f55e0; --gloss:var(--fill); --gloss-ink:#fff; --gloss-mute:rgba(255,255,255,.75); --gloss-tile:rgba(255,255,255,.18); --gloss-line:transparent; --gloss-shadow:none;
     --shadow:0 1px 2px rgba(24,32,48,.05), 0 18px 40px -22px rgba(24,32,48,.22); --shadow-sm:none;
     --serif:'Noto Serif KR','Noto Serif CJK KR','Nanum Myeongjo',Batang,serif;
     --side-w:264px; --gap:28px;
@@ -1391,11 +1391,11 @@ function setView(v){ try{ if(v==='pc') localStorage.setItem('kbs-view','pc'); el
   html:not(.lite) .crumb .main-t{ font-weight:inherit; }
   html:not(.lite) .crumb{ font:900 30px/1 var(--serif); letter-spacing:-.06em; word-break:keep-all; }
   html:not(.lite) .crumb .num{ background:none; box-shadow:none; padding:0; color:var(--blue); font:600 12.5px/1 var(--num); letter-spacing:.02em; }
-  html:not(.lite) .crumb .num::before{ background:var(--blue); animation:none; }
+  html:not(.lite) .crumb .num::before{ background:var(--fill); animation:none; }
   html:not(.lite) .dd-btn{ border-radius:0; font-weight:500; color:var(--ink); }
   html:not(.lite) .dd-btn.on{ background:none; box-shadow:none; color:var(--blue); font-weight:700; }
   html:not(.lite) .dd-btn.on svg{ color:var(--blue); }
-  html:not(.lite) .dd-panel{ background:#fff; border:1px solid var(--line); border-radius:6px; backdrop-filter:none; -webkit-backdrop-filter:none; box-shadow:0 30px 60px -28px rgba(24,32,48,.35); padding:18px; }
+  html:not(.lite) .dd-panel{ background:var(--surf); border:1px solid var(--line); border-radius:6px; backdrop-filter:none; -webkit-backdrop-filter:none; box-shadow:0 30px 60px -28px rgba(24,32,48,.35); padding:18px; }
   html:not(.lite) .dd-head{ font:700 21px/1.1 var(--serif); letter-spacing:-.04em; padding:0 6px 12px; }
   html:not(.lite) .dd-head .cap{ font-family:'Noto Sans KR',sans-serif; font-size:12px; letter-spacing:0; color:var(--mute); }
   html:not(.lite) .dd-head .n, html:not(.lite) .r-head .n{ background:none; padding:0; color:var(--blue); }
@@ -1410,7 +1410,7 @@ function setView(v){ try{ if(v==='pc') localStorage.setItem('kbs-view','pc'); el
   html:not(.lite) .feat-quick a.qk + a.qk{ border-left:1px solid var(--line); }
   html:not(.lite) .feat-quick a.qk .g{ width:auto; height:auto; background:none; color:var(--blue); font:700 17px/1 var(--serif); }
   html:not(.lite) .feat-quick a.qk .t{ font-size:14px; font-weight:600; }
-  html:not(.lite) .feat-quick a.qk:hover, html:not(.lite) .feat-quick a.qk:focus-visible{ background:var(--blue); color:#fff; }
+  html:not(.lite) .feat-quick a.qk:hover, html:not(.lite) .feat-quick a.qk:focus-visible{ background:var(--fill); color:#fff; }
   html:not(.lite) .feat-quick a.qk:hover .g, html:not(.lite) .feat-quick a.qk:focus-visible .g{ background:none; color:#fff; }
   html:not(.lite) .feat-quick a.qk:focus-visible{ outline:2px solid var(--ink); outline-offset:-4px; }
 
@@ -1420,12 +1420,12 @@ function setView(v){ try{ if(v==='pc') localStorage.setItem('kbs-view','pc'); el
   html:not(.lite) .stage-t{ display:block; margin-bottom:13px; font:700 30px/1.08 var(--serif); letter-spacing:-.045em; word-break:keep-all; color:var(--ink); }
   html:not(.lite) .stage-t br{ display:none; }
   html:not(.lite) .info .p-mg{ position:relative; flex:none; align-self:center; width:78%; min-height:0; aspect-ratio:16/9.35; display:block; padding:9px 9px 11px !important; overflow:visible; border-radius:13px 13px 3px 3px; background:#1b1e23;
-    box-shadow:0 0 0 1px #c3c8cf, 0 44px 50px -30px rgba(24,32,48,.45), 0 14px 24px -14px rgba(24,32,48,.22); }
+    box-shadow:0 0 0 1px var(--ring), 0 44px 50px -30px rgba(24,32,48,.45), 0 14px 24px -14px rgba(24,32,48,.22); }
   html:not(.lite) .mg-frame{ min-height:0; border-radius:4px; }
   html:not(.lite) .info .p-mg::after{ content:""; position:absolute; left:-5%; right:-5%; top:100%; height:13px; border-radius:2px 2px 14px 14px;
     background:linear-gradient(90deg, transparent 43%, #b9bfc7 43%, #b9bfc7 57%, transparent 57%) top/100% 4px no-repeat, linear-gradient(180deg, #f3f5f7, #c5cad1); box-shadow:0 22px 26px -14px rgba(24,32,48,.38); }
-  html:not(.lite) .p-rc{ position:relative; flex:none; order:2; align-self:stretch; width:228px; min-height:366px; padding:0 !important; border:7px solid #1b1e23; border-radius:30px; background:#fff; overflow:hidden;
-    box-shadow:0 0 0 1px #c3c8cf, 0 46px 54px -28px rgba(24,32,48,.5), 0 16px 26px -14px rgba(24,32,48,.25); }
+  html:not(.lite) .p-rc{ position:relative; flex:none; order:2; align-self:stretch; width:228px; min-height:366px; padding:0 !important; border:7px solid #1b1e23; border-radius:30px; background:var(--surf); overflow:hidden;
+    box-shadow:0 0 0 1px var(--ring), 0 46px 54px -28px rgba(24,32,48,.5), 0 16px 26px -14px rgba(24,32,48,.25); }
   html:not(.lite) .p-rc::before{ content:""; position:absolute; z-index:4; left:50%; top:8px; width:46px; height:5px; margin-left:-23px; border-radius:9px; background:#1b1e23; }
   html:not(.lite) .p-rc .rc-slide, html:not(.lite) .p-rc .rc-slide:first-child, html:not(.lite) .p-rc .rc-slide:first-child:not(.on){ position:absolute; inset:0; }
   html:not(.lite) .rc{ min-height:0; gap:9px; padding:26px 15px 28px; }
@@ -1435,7 +1435,7 @@ function setView(v){ try{ if(v==='pc') localStorage.setItem('kbs-view','pc'); el
   html:not(.lite) .rc:hover .rc-go, html:not(.lite) .rc:focus-visible .rc-go{ background:none; color:var(--blue); text-decoration:underline; text-underline-offset:3px; }
   html:not(.lite) .rc-sum{ order:3; flex-basis:100%; font-weight:500; }
   html:not(.lite) .rc-sum .gj{ color:var(--blue); } html:not(.lite) .rc-sum .jn{ color:var(--ink); }
-  html:not(.lite) .rc-next{ margin:0; padding:9px 11px; border-radius:4px; background:var(--blue); color:#fff; white-space:normal; line-height:1.45; word-break:keep-all; }
+  html:not(.lite) .rc-next{ margin:0; padding:9px 11px; border-radius:4px; background:var(--fill); color:#fff; white-space:normal; line-height:1.45; word-break:keep-all; }
   html:not(.lite) .rc-next b{ display:block; color:#fff; font:600 14.5px var(--num); }
   html:not(.lite) .rc-grid{ display:none; }
   html:not(.lite) .rc-list{ flex:1; min-height:0; display:flex; flex-direction:column; list-style:none; overflow:hidden; }
@@ -1448,14 +1448,14 @@ function setView(v){ try{ if(v==='pc') localStorage.setItem('kbs-view','pc'); el
   html:not(.lite) .rc-list b{ font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
   html:not(.lite) .rc-map{ background:#e9ecef; }
   html:not(.lite) .rc-cover{ align-items:flex-end; justify-content:center; padding:0 0 28px; }
-  html:not(.lite) .rc-chip, html:not(.lite) .rc-cover:hover .rc-chip{ background:var(--blue); color:#fff; border-radius:3px; padding:4px 11px; font-size:12.5px; }
+  html:not(.lite) .rc-chip, html:not(.lite) .rc-cover:hover .rc-chip{ background:var(--fill); color:#fff; border-radius:3px; padding:4px 11px; font-size:12.5px; }
   html:not(.lite) .rc-dots{ bottom:5px; }
-  html:not(.lite) .rc-dots button.on i, html:not(.lite) #rc-s2.on ~ .rc-dots button.on i{ background:var(--blue); }
+  html:not(.lite) .rc-dots button.on i, html:not(.lite) #rc-s2.on ~ .rc-dots button.on i{ background:var(--fill); }
   html:not(.lite) .rc-dots i, html:not(.lite) #rc-s2.on ~ .rc-dots button:not(.on) i{ background:#aab0b9; }
   /* 주석: 파란 점 → 가는 선 → 설명 */
   html:not(.lite) .note-c{ position:relative; display:block; margin-top:13px; padding:10px 0 0 14px; font-size:12.5px; line-height:1.45; color:var(--mute); word-break:keep-all; }
-  html:not(.lite) .note-c::before{ content:""; position:absolute; left:0; top:-2px; bottom:0; width:1px; background:var(--blue); }
-  html:not(.lite) .note-c::after{ content:""; position:absolute; left:-3px; top:-5px; width:7px; height:7px; border-radius:50%; background:var(--blue); }
+  html:not(.lite) .note-c::before{ content:""; position:absolute; left:0; top:-2px; bottom:0; width:1px; background:var(--fill); }
+  html:not(.lite) .note-c::after{ content:""; position:absolute; left:-3px; top:-5px; width:7px; height:7px; border-radius:50%; background:var(--fill); }
   html:not(.lite) .note-c b{ display:block; font-size:13.5px; font-weight:700; color:var(--ink); }
   html:not(.lite) .note-1{ margin-left:12%; }
   html:not(.lite) .st-rc{ flex-direction:row; justify-content:center; gap:0; overflow:hidden; }
@@ -1464,7 +1464,7 @@ function setView(v){ try{ if(v==='pc') localStorage.setItem('kbs-view','pc'); el
   html:not(.lite) .note-2::after{ left:auto; right:-4px; top:-3px; z-index:5; }
 
   /* 시계·달력 */
-  html:not(.lite) .p-clock{ background:#fff; border-radius:4px; box-shadow:var(--shadow); padding:15px 20px 13px; display:block; }
+  html:not(.lite) .p-clock{ background:var(--surf); border-radius:4px; box-shadow:var(--shadow); padding:15px 20px 13px; display:block; }
   html:not(.lite) .clock-body{ display:grid; grid-template-columns:auto minmax(0,1fr); grid-template-rows:auto minmax(146px,1fr); gap:10px 20px; height:100%; align-items:center; }
   html:not(.lite) .cal-side{ display:contents; }
   html:not(.lite) .p-clock .cal-side .eyebrow{ grid-column:1 / -1; grid-row:1; display:flex; height:auto; margin:0; padding-bottom:10px; border-bottom:1px solid var(--line); font:700 clamp(21px, 1.5vw, 26px)/1.1 var(--serif); letter-spacing:-.05em; color:var(--ink); }
@@ -1472,17 +1472,17 @@ function setView(v){ try{ if(v==='pc') localStorage.setItem('kbs-view','pc'); el
   html:not(.lite) .p-clock .cal-side .gcal, html:not(.lite) .p-clock .cal-side .gcal:hover{ padding:0; border:0; background:none; color:var(--blue); font:600 12.5px 'Noto Sans KR',sans-serif; }
   html:not(.lite) .gcal:hover{ text-decoration:underline; text-underline-offset:3px; }
   html:not(.lite) .aclock{ width:clamp(104px, 7.4vw, 136px); height:auto; filter:drop-shadow(0 12px 14px rgba(24,32,48,.16)); }
-  html:not(.lite) .aclock > circle:nth-of-type(1){ fill:#dfe3e7; } html:not(.lite) .aclock > circle:nth-of-type(2), html:not(.lite) .aclock > circle:nth-of-type(3){ fill:#fff; }
+  html:not(.lite) .aclock > circle:nth-of-type(1){ fill:var(--rim); } html:not(.lite) .aclock > circle:nth-of-type(2), html:not(.lite) .aclock > circle:nth-of-type(3){ fill:var(--face); }
   html:not(.lite) .aclock > circle:nth-of-type(4){ stroke:none; }
-  html:not(.lite) #ck-ticks line{ stroke:#15181d; } html:not(.lite) #ck-nums{ fill:#15181d; font-family:var(--serif); }
-  html:not(.lite) #ck-h path, html:not(.lite) #ck-m path{ fill:#15181d; }
+  html:not(.lite) #ck-ticks line{ stroke:var(--ink); } html:not(.lite) #ck-nums{ fill:var(--ink); font-family:var(--serif); }
+  html:not(.lite) #ck-h path, html:not(.lite) #ck-m path{ fill:var(--ink); }
   html:not(.lite) #ck-s line{ stroke:var(--blue); } html:not(.lite) #ck-s circle, html:not(.lite) .aclock > circle:nth-of-type(6){ fill:var(--blue); }
   html:not(.lite) .p-clock button.mini-cal{ height:100%; max-height:236px; padding:0; border:0; border-radius:3px; background:none; font:500 12px/1 var(--num); color:var(--ink); }
   html:not(.lite) .p-clock button.mini-cal:hover{ background:var(--card); }
   html:not(.lite) .mini-cal span{ max-height:28px; }
   html:not(.lite) .p-clock .mini-cal .dow{ font-size:11.5px; color:var(--mute); }
   html:not(.lite) .p-clock .mini-cal .sun, html:not(.lite) .p-clock .mini-cal .sat, html:not(.lite) .cal-grid .sun, html:not(.lite) .cal-grid .sat{ color:#7a818d; }
-  html:not(.lite) .p-clock .mini-cal .today, html:not(.lite) .cal-grid .today{ background:var(--blue); color:#fff; border-radius:3px; }
+  html:not(.lite) .p-clock .mini-cal .today, html:not(.lite) .cal-grid .today{ background:var(--fill); color:#fff; border-radius:3px; }
 
   /* 웹 검색 */
   html:not(.lite) .p-ws{ display:flex; flex-direction:column; justify-content:flex-start; gap:11px; padding:0; }
@@ -1490,8 +1490,8 @@ function setView(v){ try{ if(v==='pc') localStorage.setItem('kbs-view','pc'); el
   html:not(.lite) .p-ws .ws:focus-within{ border-color:var(--blue); }
   html:not(.lite) .p-ws .ws input{ font-size:16px; } html:not(.lite) .ws input::placeholder{ color:var(--mute); }
   html:not(.lite) .ws-btns, html:not(.lite) .ws-links{ gap:8px; }
-  html:not(.lite) .p-ws .ws-btns button{ height:38px; border:1px solid var(--line); border-radius:3px; background:#fff; color:var(--ink); }
-  html:not(.lite) .p-ws .ws-btns button:hover{ background:var(--blue); border-color:var(--blue); color:#fff; } html:not(.lite) .ws-btns button:hover svg{ color:#fff; }
+  html:not(.lite) .p-ws .ws-btns button{ height:38px; border:1px solid var(--line); border-radius:3px; background:var(--surf); color:var(--ink); }
+  html:not(.lite) .p-ws .ws-btns button:hover{ background:var(--fill); border-color:var(--blue); color:#fff; } html:not(.lite) .ws-btns button:hover svg{ color:#fff; }
   html:not(.lite) .p-ws .ws-links::before{ display:none; }
   html:not(.lite) .p-ws .ws-links a{ height:34px; padding:0; border-radius:3px; background:none; color:var(--ink); font-size:13px; font-weight:600; justify-content:center; }
   html:not(.lite) .ws-links a span{ flex:none; }
@@ -1506,17 +1506,17 @@ function setView(v){ try{ if(v==='pc') localStorage.setItem('kbs-view','pc'); el
   html:not(.lite) .p-news a.news-title{ grid-row:2; grid-column:1 / -1; }
   html:not(.lite) .news-line + .news-line{ border-top:1px solid var(--line); }
   html:not(.lite) .news-badge, html:not(.lite) .news-badge.latest, html:not(.lite) .news-badge.region, html:not(.lite) .news-badge.moe, html:not(.lite) .news-badge.jg, html:not(.lite) .news-badge.jg2, html:not(.lite) .news-badge.jg:not(.jg2){ width:auto; min-width:0; padding:0; background:none; box-shadow:none; border-radius:0; text-align:left; font-size:12.5px; font-weight:700; color:var(--blue); }
-  html:not(.lite) .news-badge:not(.latest):not(.region):not(.moe):not(.jg){ width:auto; padding:2px 8px; margin-right:0; background:var(--blue); color:#fff; border-radius:2px; }
+  html:not(.lite) .news-badge:not(.latest):not(.region):not(.moe):not(.jg){ width:auto; padding:2px 8px; margin-right:0; background:var(--fill); color:#fff; border-radius:2px; }
   html:not(.lite) a.news-title{ font-size:14.5px; font-weight:500; -webkit-line-clamp:2; line-height:1.36; word-break:keep-all; }
   html:not(.lite) .news-empty{ color:var(--mute) !important; }
   html:not(.lite) .news-ctrl button{ border-radius:3px; width:26px; height:22px; }
 
   /* 이전·현재 비교 + 추이 */
-  html:not(.lite) .edw{ --edw-panel:#fff; --edw-gj:#15181d; --edw-jn:#9aa2ae; --edw-tot:#1f55e0; --edw-nat:#6f7683; --edw-el:#1f55e0; --edw-se:#15181d; --edw-grid:#e3e6ea;
+  html:not(.lite) .edw{ --edw-panel:var(--surf); --edw-gj:var(--ink); --edw-jn:#9aa2ae; --edw-tot:var(--blue); --edw-nat:#6f7683; --edw-el:var(--blue); --edw-se:var(--ink); --edw-grid:var(--line);
     display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); grid-template-rows:auto 1fr; gap:16px 28px; height:auto; padding:0; border:0; border-radius:0; background:none; box-shadow:none; overflow:visible; }
   html:not(.lite) .ba{ grid-column:1 / -1; display:grid; grid-template-columns:auto minmax(0,1fr) 34px minmax(0,1fr); align-items:stretch; }
   html:not(.lite) .ba .ed-h{ align-self:center; padding-right:26px; }
-  html:not(.lite) .ba-c{ padding:13px 18px 14px; border-radius:4px; background:#fff; box-shadow:var(--shadow); min-width:0; }
+  html:not(.lite) .ba-c{ padding:13px 18px 14px; border-radius:4px; background:var(--surf); box-shadow:var(--shadow); min-width:0; }
   html:not(.lite) .ba-c.now{ box-shadow:inset 0 2px 0 var(--blue), var(--shadow); }
   html:not(.lite) .ba-y{ display:flex; gap:7px; font-size:12.5px; color:var(--mute); white-space:nowrap; } html:not(.lite) .ba-y b{ color:var(--ink); }
   html:not(.lite) .ba-y em{ margin-left:auto; font:700 12.5px var(--num); font-style:normal; color:var(--blue); }
@@ -1525,7 +1525,7 @@ function setView(v){ try{ if(v==='pc') localStorage.setItem('kbs-view','pc'); el
   html:not(.lite) .ba-c.now .ba-v{ color:var(--blue); }
   html:not(.lite) .ba-s{ font-size:12px; color:var(--mute); word-break:keep-all; }
   html:not(.lite) .ba-a{ position:relative; }
-  html:not(.lite) .ba-a::before{ content:""; position:absolute; left:4px; right:5px; top:50%; height:1px; background:var(--blue); }
+  html:not(.lite) .ba-a::before{ content:""; position:absolute; left:4px; right:5px; top:50%; height:1px; background:var(--fill); }
   html:not(.lite) .ba-a::after{ content:""; position:absolute; right:5px; top:50%; width:7px; height:7px; margin-top:-3px; border:solid var(--blue); border-width:1px 1px 0 0; transform:rotate(45deg); }
   html:not(.lite) .edw-div{ display:none; }
   html:not(.lite) .edw-sec{ flex-direction:column; gap:8px; border-top:1px solid var(--line); padding-top:11px; }
@@ -1536,7 +1536,7 @@ function setView(v){ try{ if(v==='pc') localStorage.setItem('kbs-view','pc'); el
   html:not(.lite) .edw-raw, html:not(.lite) .edw-raw:hover{ grid-column:3; grid-row:1; align-self:center; justify-self:end; margin:0; padding:0; background:none; color:var(--blue); font-size:12px; }
   html:not(.lite) .edw-raw:hover{ text-decoration:underline; text-underline-offset:3px; }
   html:not(.lite) .edw-dots{ grid-column:3; grid-row:2; margin:0; }
-  html:not(.lite) .edw-dots button{ width:20px; background:#cdd2d9; } html:not(.lite) .edw-dots button.on::after{ background:var(--blue); }
+  html:not(.lite) .edw-dots button{ width:20px; background:#cdd2d9; } html:not(.lite) .edw-dots button.on::after{ background:var(--fill); }
   html:not(.lite) .edw-key{ display:inline; margin-left:8px; } html:not(.lite) .edw-key i{ display:inline-block; width:8px; height:8px; margin:0 4px 0 6px; background:var(--edw-gj); } html:not(.lite) .edw-key i + i, html:not(.lite) .edw-key .j{ background:var(--edw-jn); }
   html:not(.lite) .edw-chart{ flex:1 1 auto; height:132px; min-height:132px; }
   html:not(.lite) .edw-tip{ background:#15181d; border:0; border-radius:4px; }
@@ -1546,28 +1546,28 @@ function setView(v){ try{ if(v==='pc') localStorage.setItem('kbs-view','pc'); el
   html:not(.lite) #tools .hub-sec{ padding:0 26px; } html:not(.lite) #tools .hub-sec:first-child{ padding-left:0; } html:not(.lite) #tools .hub-sec:last-child{ padding-right:0; }
   html:not(.lite) #tools .eyebrow{ margin:0; font-size:14px; }
   html:not(.lite) #tools .dday-num{ font:900 54px/.9 var(--serif); letter-spacing:-.06em; color:var(--blue); }
-  html:not(.lite) .dd-mid{ margin:0; } html:not(.lite) .dday-bar{ height:2px; margin:0; background:var(--line); border-radius:0; } html:not(.lite) .dday-bar i{ background:var(--blue); border-radius:0; }
+  html:not(.lite) .dd-mid{ margin:0; } html:not(.lite) .dday-bar{ height:2px; margin:0; background:var(--line); border-radius:0; } html:not(.lite) .dday-bar i{ background:var(--fill); border-radius:0; }
   html:not(.lite) .hub-menu .eyebrow{ font:700 22px/1.1 var(--serif) !important; letter-spacing:-.05em; }
-  html:not(.lite) .find-btn{ height:44px; padding:0 12px; border:1px solid #b9bfc8; border-radius:3px; background:#fff; }
-  html:not(.lite) .find-btn:hover{ background:#fff; border-color:var(--blue); } html:not(.lite) .find-btn .ph{ color:var(--mute); }
+  html:not(.lite) .find-btn{ height:44px; padding:0 12px; border:1px solid var(--bd); border-radius:3px; background:var(--surf); }
+  html:not(.lite) .find-btn:hover{ background:var(--surf); border-color:var(--blue); } html:not(.lite) .find-btn .ph{ color:var(--mute); }
   html:not(.lite) kbd, html:not(.lite) .find-btn kbd{ background:var(--card); border-radius:3px; }
   html:not(.lite) #tools .hub-grid{ gap:4px 8px; }
   html:not(.lite) a.hub-tile{ height:38px; padding:0 12px 0 6px; border:0; border-radius:3px; background:none; }
   html:not(.lite) a.hub-tile .hi, html:not(.lite) a.hub-tile:hover .hi{ width:24px; background:none; color:var(--blue); }
   html:not(.lite) a.hub-tile .hi svg{ width:18px; height:18px; } html:not(.lite) a.hub-tile .ht b{ font-size:14px; }
-  html:not(.lite) a.hub-tile:hover{ background:var(--blue); color:#fff; } html:not(.lite) a.hub-tile:hover .hi{ color:#fff; }
+  html:not(.lite) a.hub-tile:hover{ background:var(--fill); color:#fff; } html:not(.lite) a.hub-tile:hover .hi{ color:#fff; }
   html:not(.lite) .site-foot{ padding:10px 0 0; border-top:1px solid var(--line); text-align:right; }
 
   /* 통합검색 창·확대 달력·전환 단추 */
-  html:not(.lite) .cmd-box, html:not(.lite) .cal-box{ background:#fff; border:0; border-radius:6px; backdrop-filter:none; -webkit-backdrop-filter:none; }
+  html:not(.lite) .cmd-box, html:not(.lite) .cal-box{ background:var(--surf); border:0; border-radius:6px; backdrop-filter:none; -webkit-backdrop-filter:none; }
   html:not(.lite) .cal-head{ font:700 26px/1.1 var(--serif); letter-spacing:-.05em; } html:not(.lite) .cal-head button{ font-family:'Noto Sans KR',sans-serif; border-radius:3px; }
-  html:not(.lite) a.row, html:not(.lite) .doc{ border-radius:3px; border:1px solid var(--line); background:#fff; }
+  html:not(.lite) a.row, html:not(.lite) .doc{ border-radius:3px; border:1px solid var(--line); background:var(--surf); }
   html:not(.lite) a.row .chip{ background:none; padding:0; color:var(--blue); }
-  html:not(.lite) a.row:hover{ background:var(--blue); transform:none; } html:not(.lite) a.row:hover .chip{ background:none; color:#fff; }
+  html:not(.lite) a.row:hover{ background:var(--fill); transform:none; } html:not(.lite) a.row:hover .chip{ background:none; color:#fff; }
   html:not(.lite) .cmd-list a.sel{ outline:2px solid var(--blue); }
-  html:not(.lite) .note{ background:#edf2fe; border-radius:3px; } html:not(.lite) mark{ background:#d5e1ff; color:var(--ink); }
+  html:not(.lite) .note{ background:var(--tint); border-radius:3px; } html:not(.lite) mark{ background:#d5e1ff; color:var(--ink); }
   html:not(.lite) a.row:hover mark{ color:#15181d; }
-  html.pcview .view-mo, html:not(.lite) .mg-close:hover, html:not(.lite) .mg-close:focus-visible{ background:var(--blue); color:#fff; }
+  html.pcview .view-mo, html:not(.lite) .mg-close:hover, html:not(.lite) .mg-close:focus-visible{ background:var(--fill); color:#fff; }
 }
 /* 넓은 PC: 왼쪽에 큰 제목과 업무 메뉴 목차 */
 @media (min-width:1181px){
@@ -1704,27 +1704,27 @@ function setView(v){ try{ if(v==='pc') localStorage.setItem('kbs-view','pc'); el
    ===================================================================== */
 @media (min-width:761px) and (min-height:501px), (min-width:761px) and (pointer:fine){
   /* 검색창: 아래 '메뉴 검색'과 같은 네모 칸 */
-  html:not(.lite) .p-ws .ws{ padding:0 12px; border:1px solid #b9bfc8; border-radius:3px; background:#fff; }
+  html:not(.lite) .p-ws .ws{ padding:0 12px; border:1px solid var(--bd); border-radius:3px; background:var(--surf); }
   html:not(.lite) .p-ws .ws:hover, html:not(.lite) .p-ws .ws:focus-within{ border-color:var(--blue); }
   html:not(.lite) .p-ws .ws input{ font-size:14px; }
   /* 파랑은 선택·다음 일정·현재 수치에만 */
-  html:not(.lite) body{ background:#f6f7f8; }
+  html:not(.lite) body{ background:var(--bg); }
   html:not(.lite) .feat-quick a.qk .g, html:not(.lite) .ws-links a svg, html:not(.lite) a.hub-tile .hi{ color:var(--mute); }
   html:not(.lite) .ws-links a:hover svg, html:not(.lite) .ws-links a:focus-visible svg{ color:var(--blue); }
   html:not(.lite) .news-badge.latest, html:not(.lite) .news-badge.region, html:not(.lite) .news-badge.moe, html:not(.lite) .news-badge.jg, html:not(.lite) .news-badge.jg2, html:not(.lite) .news-badge.jg:not(.jg2){ color:var(--ink); }
   html:not(.lite) .p-clock{ box-shadow:none; border:1px solid var(--line); }
   html:not(.lite) .aclock{ filter:none; }
-  html:not(.lite) .stage{ background:#eceef1; }
-  html:not(.lite) .p-rc{ box-shadow:0 0 0 1px #c3c8cf, 0 14px 24px -18px rgba(24,32,48,.35); }
-  html:not(.lite) .info .p-mg{ box-shadow:0 0 0 1px #c3c8cf; } html:not(.lite) .info .p-mg::after{ box-shadow:0 10px 14px -10px rgba(24,32,48,.3); }
-  html:not(.lite) .rc-next{ background:#edf2fe; color:var(--ink-2); } html:not(.lite) .rc-next b{ color:var(--blue); }
+  html:not(.lite) .stage{ background:var(--stg); }
+  html:not(.lite) .p-rc{ box-shadow:0 0 0 1px var(--ring), 0 14px 24px -18px rgba(24,32,48,.35); }
+  html:not(.lite) .info .p-mg{ box-shadow:0 0 0 1px var(--ring); } html:not(.lite) .info .p-mg::after{ box-shadow:0 10px 14px -10px rgba(24,32,48,.3); }
+  html:not(.lite) .rc-next{ background:var(--tint); color:var(--ink-2); } html:not(.lite) .rc-next b{ color:var(--blue); }
   html:not(.lite) .rc-list em.gj{ color:var(--ink); }
   html:not(.lite) .rc-list em, html:not(.lite) .rc-list em.gj{ font-weight:500; }
   html:not(.lite) .note-c b{ font-weight:600; font-size:13px; color:var(--ink-2); }
   /* 전후 비교: 한 줄 */
   html:not(.lite) .ba .ed-h br{ display:none; } html:not(.lite) .ba .ed-h{ padding-right:20px; white-space:nowrap; }
-  html:not(.lite) .ba-c, html:not(.lite) .ba-c.now{ display:flex; align-items:baseline; gap:9px; padding:5px 13px 6px; background:#f3f5f7; box-shadow:none; border-radius:3px; }
-  html:not(.lite) .ba-c.now{ background:#edf2fe; }
+  html:not(.lite) .ba-c, html:not(.lite) .ba-c.now{ display:flex; align-items:baseline; gap:9px; padding:5px 13px 6px; background:var(--soft); box-shadow:none; border-radius:3px; }
+  html:not(.lite) .ba-c.now{ background:var(--tint); }
   html:not(.lite) .ba-y{ display:contents; } html:not(.lite) .ba-y b{ margin-right:-4px; } html:not(.lite) .ba-y em{ order:3; }
   html:not(.lite) .ba-v{ order:1; margin:0; font-size:22px; line-height:1.15; } html:not(.lite) .ba-s{ order:2; font-size:12px; white-space:nowrap; }
   html:not(.lite) #lchart path[fill-opacity]{ fill-opacity:.08; }
@@ -1732,7 +1732,7 @@ function setView(v){ try{ if(v==='pc') localStorage.setItem('kbs-view','pc'); el
 @media (min-width:1181px){
   html:not(.lite) .main{ grid-template-rows:0 auto auto minmax(0,1.22fr) minmax(0,1fr) auto auto; }
   /* 교육통계 구역: 노트북과 추이를 하나의 흰 판으로 묶음 */
-  html:not(.lite) .main::before{ content:""; grid-column:1 / -1; grid-row:5; background:#fff; border:1px solid var(--line); border-top:2px solid var(--ink); border-radius:0 0 4px 4px; }
+  html:not(.lite) .main::before{ content:""; grid-column:1 / -1; grid-row:5; background:var(--surf); border:1px solid var(--line); border-top:2px solid var(--ink); border-radius:0 0 4px 4px; }
   html:not(.lite) .st-mg{ background:none; padding:13px 20px 11px; }
   html:not(.lite) .edw{ margin:13px 22px 11px 0; padding-left:22px; border-left:1px solid var(--line); row-gap:9px; }
   html:not(.lite) .edw-sec{ border-top:0; padding-top:0; }
@@ -1783,20 +1783,45 @@ function setView(v){ try{ if(v==='pc') localStorage.setItem('kbs-view','pc'); el
   html:not(.lite) .brand{ margin:20px 0 18px; }
 }
 @media (min-width:1181px) and (max-height:850px){ html:not(.lite) .crumb{ font-size:22px; } html:not(.lite) .brand{ margin:15px 0 13px; } html:not(.lite) .dd-btn{ height:36px; } html:not(.lite) .bar-ci{ width:66px; margin-top:27px; } }
+/* =====================================================================
+   PC 다크 모드: 컴퓨터(윈도·맥)의 화면 모드 설정을 그대로 따름
+   ===================================================================== */
+@media (prefers-color-scheme:dark) and (min-width:761px){
+  html:not(.lite){ color-scheme:dark;
+    --bg:#14161a; --ink:#eceef1; --ink-2:#c3c8d0; --mute:#9aa1ad; --faint:#8a919d; --line:#31353d;
+    --panel:#1d2026; --card:#282c33; --card-h:#323740; --dark:#eceef1; --on-dark:#14161a;
+    --surf:#1d2026; --soft:#282c33; --tint:#202c49; --stg:#1a1d22; --bd:#4b515c; --ring:#555c68; --rim:#3a3f49; --face:#23272e;
+    --blue:#86a9ff; --fill:#2f62e6; --lime:#86a9ff; }
+  html:not(.lite) .p-rc, html:not(.lite) .rc-map{ background:var(--surf); }
+  html:not(.lite) .info .p-mg::after{ background:linear-gradient(90deg, transparent 43%, #565d68 43%, #565d68 57%, transparent 57%) top/100% 4px no-repeat, linear-gradient(180deg, #858c97, #4d535e); }
+  html:not(.lite) .p-rc::before{ background:#5b626e; }
+  html:not(.lite) .rc-dots i, html:not(.lite) #rc-s2.on ~ .rc-dots button:not(.on) i, html:not(.lite) .edw-dots button{ background:#525965; }
+  html:not(.lite) .p-clock .mini-cal .sun, html:not(.lite) .p-clock .mini-cal .sat, html:not(.lite) .cal-grid .sun, html:not(.lite) .cal-grid .sat{ color:#8f97a4; }
+  html:not(.lite) .p-clock .mini-cal .today, html:not(.lite) .cal-grid .today{ color:#fff; } html:not(.lite) .cal-grid .out{ color:#565d68; }
+  html:not(.lite) .edw{ --edw-jn:#747c89; --edw-nat:#9aa1ad; } html:not(.lite) #lchart path[fill-opacity]{ fill-opacity:.14; }
+  html:not(.lite) .edw-tip{ background:#0c0d10; border:1px solid #454b56; }
+  html:not(.lite) mark{ background:#2f4579; color:#fff; } html:not(.lite) a.row:hover mark{ background:#fff; color:#15181d; }
+  html:not(.lite) .cmd, html:not(.lite) .cal-modal{ background:rgba(0,0,0,.6); }
+  html:not(.lite) .cmd-x:hover, html:not(.lite) .cmd-foot button:hover, html:not(.lite) .r-head button:hover, html:not(.lite) .cal-head button:hover{ background:var(--card); }
+  html:not(.lite) .mg-frame, html:not(.lite) .rc-map iframe{ color-scheme:light; }   /* 불러오기 전 흰 화면 방지 */
+  html:not(.lite) .p-rc{ border-color:#30353e; } html:not(.lite) .info .p-mg{ background:#30353e; }
+  /* 로고 색은 바꾸지 않고 흰 바탕을 깔아 표시(CI 규정) */
+  html:not(.lite) .bar-slogan{ padding:9px 10px 8px; background:#fff; border-radius:4px; }
+  html:not(.lite) .bar-ci{ padding:9px; background:#fff; border-radius:14px; box-sizing:content-box; }
+}
 </style>
 <script>
-/* PC 화면은 흰색·옅은 회색 디자인으로 고정: 컴퓨터가 다크 모드여도 밝게 표시(휴대전화는 기기 설정을 그대로 따름) */
+/* PC 다크 모드는 위 pc-editorial 스타일에 따로 있으므로, 예전 다크 모드 색은 좁은 창(760px 이하)에서만 적용 */
 if(!LITE) (function(){
-  function off(rules){ [].forEach.call(rules, function(r){ if(r.media && /prefers-color-scheme:\s*dark/.test(r.media.mediaText)) r.media.mediaText='not all'; else if(r.media && r.cssRules) off(r.cssRules); }); }
-  [].forEach.call(document.styleSheets, function(s){ try{ if(!s.href) off(s.cssRules); }catch(e){} });
+  function narrow(rules){ [].forEach.call(rules, function(r){ if(r.media && /prefers-color-scheme:\s*dark/.test(r.media.mediaText)) r.media.mediaText='(prefers-color-scheme:dark) and (max-width:760px)'; else if(r.media && r.cssRules) narrow(r.cssRules); }); }
+  [].forEach.call(document.styleSheets, function(s){ try{ if(!s.href && s.ownerNode.id!=='pc-editorial') narrow(s.cssRules); }catch(e){} });
   /* 높이 700px보다 낮은 화면은 전체를 조금 축소해 한 화면에 맞춤 */
   function fitPage(){
     var h=window.innerHeight, wide=window.matchMedia('(min-width:1181px)').matches && !PCVIEW, z=wide ? Math.max(.72, Math.min(1, h/700)) : 1, e=document.documentElement;
     e.style.setProperty('--vh', (h/z)+'px'); e.style.zoom = z<1 ? z : '';
   }
   fitPage(); window.addEventListener('resize', fitPage);
-  document.querySelector('meta[name="color-scheme"]').content='light';
-  [].forEach.call(document.querySelectorAll('meta[name="theme-color"]'), function(m){ m.removeAttribute('media'); m.content='#f5f6f7'; });
+  [].forEach.call(document.querySelectorAll('meta[name="theme-color"]'), function(m){ m.content=/dark/.test(m.getAttribute('media')) ? '#14161a' : '#f6f7f8'; });
 })();
 </script>
 </head>
