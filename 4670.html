@@ -633,7 +633,7 @@ function setView(v){ try{ if(v==='pc') localStorage.setItem('kbs-view','pc'); el
     .dd.open .dd-panel{ transform:none; }
     .dd-panel::before{ left:-18px; right:auto; top:0; bottom:0; width:18px; height:auto; }
     .dd:nth-last-child(-n+3) .dd-panel{ top:auto; bottom:-12px; }
-    .bar::after{ content:"[UBUNTU·V3] [byST]"; margin-top:auto; padding:14px 12px 2px; border-top:1px solid var(--line); font-size:11.5px; line-height:1.5; color:var(--mute); }
+    .bar::after{ content:"[UBUNTU·V4] [byST·蒼穹]"; margin-top:auto; padding:14px 12px 2px; border-top:1px solid var(--line); font-size:11.5px; line-height:1.5; color:var(--mute); }
     .head{ padding-top:16px; }
     .site-foot .foot-warn{ display:none; }
     .p-clock{ z-index:auto; }
@@ -1814,6 +1814,16 @@ function setView(v){ try{ if(v==='pc') localStorage.setItem('kbs-view','pc'); el
 @media (min-width:761px){ html:not(.lite) .p-clock .cal-side .eyebrow{ gap:0; } html:not(.lite) .p-clock .cal-side .gcal{ white-space:nowrap; } html:not(.lite) .gcal-w + .gcal{ margin-left:14px; } }
 @media (min-width:1181px) and (max-width:1420px){ html:not(.lite) .p-clock .cal-side .eyebrow{ font-size:18px; } html:not(.lite) .p-clock .cal-side .gcal{ font-size:11.5px; letter-spacing:-.05em; } html:not(.lite) .gcal-w + .gcal{ margin-left:8px; } }
 @media (min-width:1181px) and (max-width:1270px){ html:not(.lite) .p-clock .cal-side .eyebrow{ font-size:15.5px; } html:not(.lite) .p-clock .cal-side .gcal{ font-size:11px; } }
+/* 자주 쓰는 누리집: 업무포털은 (광주)·(전남)으로 나눠 연결 */
+.ws-pt{ display:flex; align-items:center; gap:6px; white-space:nowrap; } .ws-pt b{ display:flex; align-items:center; gap:5px; font-size:13px; font-weight:600; } .ws-pt svg{ width:16px; height:16px; }
+@media (max-width:760px){ .ws-links{ grid-template-columns:repeat(3, minmax(0,1fr)); } .ws-pt{ grid-column:1 / -1; order:-1; } .ws-pt a{ flex:1; } }
+@media (min-width:761px){
+  html:not(.lite) .ws-links{ display:flex; justify-content:space-between; gap:0; padding-inline:8px; }
+  html:not(.lite) .ws-pt{ gap:0; } html:not(.lite) .ws-pt b{ color:var(--ink); } html:not(.lite) .ws-pt b svg{ color:var(--mute); }
+  html:not(.lite) .p-ws .ws-pt a{ padding:0 3px; color:var(--blue); }
+}
+@media (min-width:1181px) and (max-width:1599px){ html:not(.lite) .ws-pt b{ letter-spacing:-.05em; } html:not(.lite) .ws-links{ padding-inline:2px; } }
+@media (min-width:1181px) and (max-width:1420px){ html:not(.lite) .ws-links svg{ display:none; } }
 </style>
 <script>
 /* PC 다크 모드는 위 pc-editorial 스타일에 따로 있으므로, 예전 다크 모드 색은 좁은 창(760px 이하)에서만 적용 */
@@ -1863,7 +1873,7 @@ if(!LITE) (function(){
         </div>
         <div class="ws-links" aria-label="자주 쓰는 누리집">
           <a href="https://www.jge.go.kr/jgemain/main.do" target="_blank" rel="noopener" title="전남광주통합특별시교육청 누리집"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3.5" width="14" height="17" rx="2"/><path d="M9 8h2M13 8h2M9 12h2M13 12h2M10 20.5v-4h4v4"/></svg><span>교육청</span></a>
-          <a href="https://gen.eduptl.kr/bpm_lgn_lg00_001.do?noEpSession" target="_blank" rel="noopener" title="업무포털(광주)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4.5" width="17" height="12" rx="2"/><path d="M8.5 20h7M12 16.5V20"/></svg><span>업무포털</span></a>
+          <span class="ws-pt"><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4.5" width="17" height="12" rx="2"/><path d="M8.5 20h7M12 16.5V20"/></svg>업무포털</b><a href="https://gen.eduptl.kr/bpm_lgn_lg00_001.do?noEpSession" target="_blank" rel="noopener" title="업무포털(광주)" aria-label="업무포털(광주)">(광주)</a><a href="https://jne.eduptl.kr/bpm_lgn_lg00_001.do?noEpSession" target="_blank" rel="noopener" title="업무포털(전남)" aria-label="업무포털(전남)">(전남)</a></span>
           <a href="https://mail.korea.kr/" target="_blank" rel="noopener" title="공직자 통합메일"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5.5" width="17" height="13" rx="2"/><path d="M4 7l8 6 8-6"/></svg><span>공직메일</span></a>
           <a href="https://www.jge.go.kr/jgemain/na/ntt/selectNttList.do?mi=3017&amp;bbsId=1106" target="_blank" rel="noopener" title="교육감에게 바란다"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.8"/><path d="M4.5 20.5c.8-4 3.8-6.2 7.5-6.2s6.7 2.2 7.5 6.2"/></svg><span>교육감</span></a>
         </div>
@@ -2073,8 +2083,7 @@ var SECTIONS = [
   { id:'chatbot', nav:'챗봇', title:'챗봇', cap:'업무별 챗봇', icon:'chat', items:[
     ['복무 챗봇','https://notebook.google.com/notebook/ad1f4045-0d32-4bed-9d77-e1f2a45659b0/preview'],
     ['업무추진비 챗봇','https://notebook.google.com/notebook/168efab2-d9a6-449d-8060-db14aef62f72/preview'],
-    ['선거법 챗봇','https://notebook.google.com/notebook/0e342cf9-37ba-45c1-93f9-7c35361e08f1/preview'],
-    ['사무분장과 조직개편 챗봇','https://notebook.google.com/notebook/90e57148-a283-4981-849c-c8f0c148af23/preview']
+    ['선거법 챗봇','https://notebook.google.com/notebook/0e342cf9-37ba-45c1-93f9-7c35361e08f1/preview']
   ]},
   { id:'search', nav:'검색', title:'검색', cap:'직원·법규·학교·예산 검색자료', icon:'search', items:[
     ['직원&분장검색','https://sevendog7.github.io/edu/jikweon.html'],
@@ -2093,7 +2102,6 @@ var SECTIONS = [
     ['인재원 평가원','https://sevendog7.github.io/edu/injae.html'],    
     ['2027주요업무','https://sevendog7.github.io/edu/2027juyo.html'],
     ['공약사업','https://sevendog7.github.io/edu/ggs.html'],
-    ['광주정책질의','https://sevendog7.github.io/edu/QA.html'],
     ['2026교육통계','https://claude.ai/artifact/QLhMWB5CuvAtuA2YiHGFZq'],
     ['정책제안서','https://sevendog7.github.io/edu/jean.html'],
     ['준비위원회','https://sevendog7.github.io/edu/junbi.html'],
@@ -2107,7 +2115,6 @@ var SECTIONS = [
     ['교육청누리집','https://www.jge.go.kr/jgemain/main.do'],
     ['국가법령정보','https://www.law.go.kr/main.html'],
     ['각종위원회','https://claude.ai/artifact/Q9Q9CCbPrJBD6wtTLMjVUX'],    
-    ['전결규정','https://sevendog7.github.io/edu/jggj.html'],        
     ['자치법규','https://www.elis.go.kr/edulaw/eduLawList']
   ]},
   { id:'civil', nav:'지방공무원', title:'지방공무원', cap:'복무·정원·연수·문서검색', icon:'user', items:[
