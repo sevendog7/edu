@@ -1809,6 +1809,11 @@ function setView(v){ try{ if(v==='pc') localStorage.setItem('kbs-view','pc'); el
   html:not(.lite) .bar-slogan{ padding:9px 10px 8px; background:#fff; border-radius:4px; }
   html:not(.lite) .bar-ci{ padding:9px; background:#fff; border-radius:14px; box-sizing:content-box; }
 }
+/* 달력 제목줄: 주요간부일정 · 구글캘린더 */
+@media (max-width:760px){ .gcal-w{ display:none; } }
+@media (min-width:761px){ html:not(.lite) .p-clock .cal-side .eyebrow{ gap:0; } html:not(.lite) .p-clock .cal-side .gcal{ white-space:nowrap; } html:not(.lite) .gcal-w + .gcal{ margin-left:14px; } }
+@media (min-width:1181px) and (max-width:1420px){ html:not(.lite) .p-clock .cal-side .eyebrow{ font-size:18px; } html:not(.lite) .p-clock .cal-side .gcal{ font-size:11.5px; letter-spacing:-.05em; } html:not(.lite) .gcal-w + .gcal{ margin-left:8px; } }
+@media (min-width:1181px) and (max-width:1270px){ html:not(.lite) .p-clock .cal-side .eyebrow{ font-size:15.5px; } html:not(.lite) .p-clock .cal-side .gcal{ font-size:11px; } }
 </style>
 <script>
 /* PC 다크 모드는 위 pc-editorial 스타일에 따로 있으므로, 예전 다크 모드 색은 좁은 창(760px 이하)에서만 적용 */
@@ -1883,7 +1888,7 @@ if(!LITE) (function(){
             <circle cx="100" cy="100" r="6" fill="#2b2f38"/><circle cx="100" cy="100" r="2.6" fill="#c9a14a"/>
           </svg>
           <div class="cal-side">
-            <span class="eyebrow"><span class="live"></span><span id="now-date-txt"></span><a class="gcal" href="https://calendar.google.com/calendar/" target="_blank" rel="noopener" title="구글캘린더 열기">구글캘린더 ↗</a></span>
+            <span class="eyebrow"><span class="live"></span><span id="now-date-txt"></span><a class="gcal gcal-w" href="https://weekly-major-schedule.pages.dev/" target="_blank" rel="noopener" title="주요간부일정 열기">주요간부일정 ↗</a><a class="gcal" href="https://calendar.google.com/calendar/" target="_blank" rel="noopener" title="구글캘린더 열기">구글캘린더 ↗</a></span>
             <button type="button" class="mini-cal" id="mini-cal" aria-haspopup="dialog" title="달력 크게 보기" aria-label="달력 크게 보기"></button>
           </div>
         </div>
