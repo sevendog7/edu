@@ -2,7 +2,7 @@
    - 설치할 때 앱 파일을 모두 저장해 인터넷 없이도 실행
    - 화면(HTML)은 온라인이면 새 버전을 받고, 3초 안에 응답이 없거나 오프라인이면 저장본 사용
    - 앱을 고친 뒤에는 아래 CACHE 이름의 숫자를 올려야 사용자 기기에 반영됨 */
-const CACHE = 'kart-race-office-v13';
+const CACHE = 'kart-race-office-v15';
 const ASSETS = [
   './',
   './index.html',
